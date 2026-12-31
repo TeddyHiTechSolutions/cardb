@@ -1,0 +1,1 @@
+{"result.license_id":"cc-by","result.license_title":"Creative Commons Attribution","result.license_url":"http://www.opendefinition.org/licenses/cc-by","result.isopen":true}

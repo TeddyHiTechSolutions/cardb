@@ -1,0 +1,4219 @@
+[
+  {
+    "id": "acma",
+    "slug": "acma",
+    "name": "Acma",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "adler",
+    "slug": "adler",
+    "name": "Adler",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "aeon",
+    "slug": "aeon",
+    "name": "Aeon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "aj",
+    "slug": "aj",
+    "name": "Aj",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "ajp",
+    "slug": "ajp",
+    "name": "AJP",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "ajs",
+    "slug": "ajs",
+    "name": "AJS",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "alpha-motors",
+    "slug": "alpha-motors",
+    "name": "Alpha Motors",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "aprilia",
+    "slug": "aprilia",
+    "name": "Aprilia",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "arena",
+    "slug": "arena",
+    "name": "Arena",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "ua"
+    ]
+  },
+  {
+    "id": "ariel",
+    "slug": "ariel",
+    "name": "Ariel",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "askoll",
+    "slug": "askoll",
+    "name": "Askoll",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "awo",
+    "slug": "awo",
+    "name": "AWO",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "bajaj",
+    "slug": "bajaj",
+    "name": "Bajaj",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "in",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "baotian",
+    "slug": "baotian",
+    "name": "Baotian",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "bashan",
+    "slug": "bashan",
+    "name": "Bashan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "benda",
+    "slug": "benda",
+    "name": "Benda",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "benelli",
+    "slug": "benelli",
+    "name": "Benelli",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "beta",
+    "slug": "beta",
+    "name": "Beta",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "big-dog",
+    "slug": "big-dog",
+    "name": "Big Dog",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "bimota",
+    "slug": "bimota",
+    "name": "Bimota",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "lu",
+      "nl",
+      "nz"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "bisan-lifan",
+    "slug": "bisan-lifan",
+    "name": "Bisan-Lifan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "bluroc",
+    "slug": "bluroc",
+    "name": "Bluroc",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "bluroc-motorcycles",
+    "slug": "bluroc-motorcycles",
+    "name": "Bluroc Motorcycles",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "bmw",
+    "slug": "bmw",
+    "name": "BMW",
+    "aliases": [
+      "Beemer",
+      "Bimmer"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "bombardier",
+    "slug": "bombardier",
+    "name": "Bombardier",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "boom",
+    "slug": "boom",
+    "name": "Boom",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "boss-hoss",
+    "slug": "boss-hoss",
+    "name": "Boss Hoss",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "braaap",
+    "slug": "braaap",
+    "name": "Braaap",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au"
+    ]
+  },
+  {
+    "id": "brammo",
+    "slug": "brammo",
+    "name": "Brammo",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "brixton",
+    "slug": "brixton",
+    "name": "Brixton",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "at",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "brp",
+    "slug": "brp",
+    "name": "BRP",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "lu",
+      "nl"
+    ],
+    "country": "ca",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "bsa",
+    "slug": "bsa",
+    "name": "BSA",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "buell",
+    "slug": "buell",
+    "name": "Buell",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "bullit",
+    "slug": "bullit",
+    "name": "Bullit",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "bullit-motorcycles",
+    "slug": "bullit-motorcycles",
+    "name": "Bullit Motorcycles",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "bultaco",
+    "slug": "bultaco",
+    "name": "Bultaco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "es",
+    "country_tier": "archive"
+  },
+  {
+    "id": "cagiva",
+    "slug": "cagiva",
+    "name": "Cagiva",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "cake",
+    "slug": "cake",
+    "name": "Cake",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "th"
+    ],
+    "country": "se",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "calthorpe",
+    "slug": "calthorpe",
+    "name": "Calthorpe",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "can-am",
+    "slug": "can-am",
+    "name": "Can-Am",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "caofen",
+    "slug": "caofen",
+    "name": "Caofen",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "carver",
+    "slug": "carver",
+    "name": "Carver",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "ccm",
+    "slug": "ccm",
+    "name": "CCM",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "cecotec",
+    "slug": "cecotec",
+    "name": "Cecotec",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "cfmoto",
+    "slug": "cfmoto",
+    "name": "Cfmoto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "chang-jiang",
+    "slug": "chang-jiang",
+    "name": "Chang Jiang",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "cineco",
+    "slug": "cineco",
+    "name": "Cineco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "th"
+    ]
+  },
+  {
+    "id": "condor",
+    "slug": "condor",
+    "name": "Condor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "cpi",
+    "slug": "cpi",
+    "name": "CPI",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb"
+    ]
+  },
+  {
+    "id": "cyclone",
+    "slug": "cyclone",
+    "name": "Cyclone",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "th",
+      "ua"
+    ]
+  },
+  {
+    "id": "cz",
+    "slug": "cz",
+    "name": "ČZ",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "cz",
+    "country_tier": "archive"
+  },
+  {
+    "id": "daelim",
+    "slug": "daelim",
+    "name": "Daelim",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "dayi-motor",
+    "slug": "dayi-motor",
+    "name": "Dayi Motor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "deco",
+    "slug": "deco",
+    "name": "Deco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "derbi",
+    "slug": "derbi",
+    "name": "Derbi",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "dkw",
+    "slug": "dkw",
+    "name": "DKW",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "dnepr",
+    "slug": "dnepr",
+    "name": "Dnepr",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "douglas",
+    "slug": "douglas",
+    "name": "Douglas",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "ducati",
+    "slug": "ducati",
+    "name": "Ducati",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "e-max",
+    "slug": "e-max",
+    "name": "E-Max",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "former_slugs": [
+      "emax"
+    ]
+  },
+  {
+    "id": "e-ride-pro",
+    "slug": "e-ride-pro",
+    "name": "E Ride Pro",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "e-tuk-factory",
+    "slug": "e-tuk-factory",
+    "name": "E-Tuk Factory",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "easy-rider",
+    "slug": "easy-rider",
+    "name": "Easy Rider",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "easy-trike",
+    "slug": "easy-trike",
+    "name": "Easy Trike",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "ebr",
+    "slug": "ebr",
+    "name": "EBR",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "ebroh",
+    "slug": "ebroh",
+    "name": "Ebroh",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "efun",
+    "slug": "efun",
+    "name": "Efun",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb"
+    ]
+  },
+  {
+    "id": "electric-motion",
+    "slug": "electric-motion",
+    "name": "Electric Motion",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "em",
+    "slug": "em",
+    "name": "Em",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "eml",
+    "slug": "eml",
+    "name": "Eml",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "energica",
+    "slug": "energica",
+    "name": "Energica",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "excelsior",
+    "slug": "excelsior",
+    "name": "Excelsior",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "fantic-motor",
+    "slug": "fantic-motor",
+    "name": "Fantic Motor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "fecht",
+    "slug": "fecht",
+    "name": "Fecht",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "felo",
+    "slug": "felo",
+    "name": "Felo",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "th"
+    ],
+    "former_slugs": [
+      "felq"
+    ]
+  },
+  {
+    "id": "fn",
+    "slug": "fn",
+    "name": "FN",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "forte",
+    "slug": "forte",
+    "name": "Forte",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "francis-barnett",
+    "slug": "francis-barnett",
+    "name": "Francis-Barnett",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "frisian-motors",
+    "slug": "frisian-motors",
+    "name": "Frisian Motors",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "gas-gas",
+    "slug": "gas-gas",
+    "name": "Gas Gas",
+    "aliases": [
+      "GASGAS"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "generic",
+    "slug": "generic",
+    "name": "Generic",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb"
+    ],
+    "country": "at",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "geon",
+    "slug": "geon",
+    "name": "Geon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "gilera",
+    "slug": "gilera",
+    "name": "Gilera",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "golden-lion",
+    "slug": "golden-lion",
+    "name": "Golden Lion",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "govecs",
+    "slug": "govecs",
+    "name": "Govecs",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "gpx",
+    "slug": "gpx",
+    "name": "GPX",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ],
+    "country": "th",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "hanway",
+    "slug": "hanway",
+    "name": "Hanway",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "harley-davidson",
+    "slug": "harley-davidson",
+    "name": "Harley-Davidson",
+    "aliases": [
+      "HD",
+      "Harley"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "heinkel",
+    "slug": "heinkel",
+    "name": "Heinkel",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl",
+      "nz"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "henderson",
+    "slug": "henderson",
+    "name": "Henderson",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "hensim",
+    "slug": "hensim",
+    "name": "Hensim",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "herald",
+    "slug": "herald",
+    "name": "Herald",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "hercules",
+    "slug": "hercules",
+    "name": "Hercules",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "hero",
+    "slug": "hero",
+    "name": "Hero",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb"
+    ]
+  },
+  {
+    "id": "hesketh",
+    "slug": "hesketh",
+    "name": "Hesketh",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "honda",
+    "slug": "honda",
+    "name": "Honda",
+    "aliases": [
+      "ホンダ"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "horex",
+    "slug": "horex",
+    "name": "Horex",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "horwin",
+    "slug": "horwin",
+    "name": "Horwin",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "huatian",
+    "slug": "huatian",
+    "name": "Huatian",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "huoniao",
+    "slug": "huoniao",
+    "name": "Huoniao",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "husaberg",
+    "slug": "husaberg",
+    "name": "Husaberg",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "se",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "husqvarna",
+    "slug": "husqvarna",
+    "name": "Husqvarna",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "se",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "hyosung",
+    "slug": "hyosung",
+    "name": "Hyosung",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "i-motor",
+    "slug": "i-motor",
+    "name": "I-Motor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "ifa",
+    "slug": "ifa",
+    "name": "IFA",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "indian",
+    "slug": "indian",
+    "name": "Indian",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "us",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "italjet",
+    "slug": "italjet",
+    "name": "Italjet",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "gb",
+      "nl",
+      "nz",
+      "th"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "izh",
+    "slug": "izh",
+    "name": "IZh",
+    "aliases": [
+      "ИЖ"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "james",
+    "slug": "james",
+    "name": "James",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "jawa",
+    "slug": "jawa",
+    "name": "Jawa",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "former_slugs": [
+      "jawa-cz"
+    ],
+    "country": "cz",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "jiajue",
+    "slug": "jiajue",
+    "name": "Jiajue",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb"
+    ]
+  },
+  {
+    "id": "jialing",
+    "slug": "jialing",
+    "name": "Jialing",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "jianshe",
+    "slug": "jianshe",
+    "name": "Jianshe",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "ua"
+    ]
+  },
+  {
+    "id": "jincheng",
+    "slug": "jincheng",
+    "name": "Jincheng",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "jinlun",
+    "slug": "jinlun",
+    "name": "Jinlun",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "jonway",
+    "slug": "jonway",
+    "name": "Jonway",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "jzr",
+    "slug": "jzr",
+    "name": "Jzr",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "kawasaki",
+    "slug": "kawasaki",
+    "name": "Kawasaki",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "keeway",
+    "slug": "keeway",
+    "name": "Keeway",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th"
+    ],
+    "country": "hu",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kinroad",
+    "slug": "kinroad",
+    "name": "Kinroad",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "kl",
+    "slug": "kl",
+    "name": "Kl",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "kl-service",
+    "slug": "kl-service",
+    "name": "Kl Service",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "kmz",
+    "slug": "kmz",
+    "name": "KMZ",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "kove",
+    "slug": "kove",
+    "name": "Kove",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kovi",
+    "slug": "kovi",
+    "name": "Kovi",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "kreidler",
+    "slug": "kreidler",
+    "name": "Kreidler",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "lu",
+      "nl"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "ksr-moto",
+    "slug": "ksr-moto",
+    "name": "KSR Moto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "at",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "ktm",
+    "slug": "ktm",
+    "name": "KTM",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "at",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kyburz",
+    "slug": "kyburz",
+    "name": "Kyburz",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au"
+    ],
+    "former_slugs": [
+      "kyburz-switzerland"
+    ],
+    "country": "ch",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kymco",
+    "slug": "kymco",
+    "name": "Kymco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "tw",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "lambretta",
+    "slug": "lambretta",
+    "name": "Lambretta",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "laverda",
+    "slug": "laverda",
+    "name": "Laverda",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "lehman",
+    "slug": "lehman",
+    "name": "Lehman",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "leonart",
+    "slug": "leonart",
+    "name": "Leonart",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "letbe",
+    "slug": "letbe",
+    "name": "Letbe",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "lexmoto",
+    "slug": "lexmoto",
+    "name": "Lexmoto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "lifan",
+    "slug": "lifan",
+    "name": "Lifan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "gb",
+      "nz",
+      "th",
+      "ua"
+    ]
+  },
+  {
+    "id": "linhai",
+    "slug": "linhai",
+    "name": "Linhai",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "lion",
+    "slug": "lion",
+    "name": "Lion",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "livewire",
+    "slug": "livewire",
+    "name": "Livewire",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "lml",
+    "slug": "lml",
+    "name": "LML",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "loncin",
+    "slug": "loncin",
+    "name": "Loncin",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "longjia",
+    "slug": "longjia",
+    "name": "Longjia",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "lvneng",
+    "slug": "lvneng",
+    "name": "Lvneng",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "macbor",
+    "slug": "macbor",
+    "name": "Macbor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "maeving",
+    "slug": "maeving",
+    "name": "Maeving",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "magni",
+    "slug": "magni",
+    "name": "Magni",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "maico",
+    "slug": "maico",
+    "name": "Maico",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "malaguti",
+    "slug": "malaguti",
+    "name": "Malaguti",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "masai",
+    "slug": "masai",
+    "name": "Masai",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "mash",
+    "slug": "mash",
+    "name": "Mash",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "matchless",
+    "slug": "matchless",
+    "name": "Matchless",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "lu",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "mbk",
+    "slug": "mbk",
+    "name": "MBK",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "nl"
+    ]
+  },
+  {
+    "id": "megelli",
+    "slug": "megelli",
+    "name": "Megelli",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "messerschmitt",
+    "slug": "messerschmitt",
+    "name": "Messerschmitt",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "mgb",
+    "slug": "mgb",
+    "name": "MGB",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "mikilon",
+    "slug": "mikilon",
+    "name": "Mikilon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "miku",
+    "slug": "miku",
+    "name": "Miku",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "mitt",
+    "slug": "mitt",
+    "name": "MITT",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "modyak",
+    "slug": "modyak",
+    "name": "Modyak",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "mondial",
+    "slug": "mondial",
+    "name": "Mondial",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "archive"
+  },
+  {
+    "id": "montesa",
+    "slug": "montesa",
+    "name": "Montesa",
+    "aliases": [
+      "Montesa Honda"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "morbidelli",
+    "slug": "morbidelli",
+    "name": "Morbidelli",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "morgan",
+    "slug": "morgan",
+    "name": "Morgan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "gb",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "moto-guzzi",
+    "slug": "moto-guzzi",
+    "name": "Moto Guzzi",
+    "aliases": [
+      "Guzzi"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "moto-morini",
+    "slug": "moto-morini",
+    "name": "Moto Morini",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "nz"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "moto-s-p-a",
+    "slug": "moto-s-p-a",
+    "name": "Moto S.p.a.",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "motorhispania",
+    "slug": "motorhispania",
+    "name": "Motorhispania",
+    "aliases": [
+      "MH",
+      "Motor Hispania"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "motorini",
+    "slug": "motorini",
+    "name": "Motorini",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "musstang",
+    "slug": "musstang",
+    "name": "Musstang",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "mutt",
+    "slug": "mutt",
+    "name": "Mutt",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mv-agusta",
+    "slug": "mv-agusta",
+    "name": "MV Agusta",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mz",
+    "slug": "mz",
+    "name": "MZ",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "naxeon",
+    "slug": "naxeon",
+    "name": "Naxeon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "neco",
+    "slug": "neco",
+    "name": "Neco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "nerva",
+    "slug": "nerva",
+    "name": "Nerva",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "next",
+    "slug": "next",
+    "name": "Next",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "nimbus",
+    "slug": "nimbus",
+    "name": "Nimbus",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "niu",
+    "slug": "niu",
+    "name": "Niu",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th"
+    ],
+    "country": "cn",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "norton",
+    "slug": "norton",
+    "name": "Norton",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "nsu",
+    "slug": "nsu",
+    "name": "NSU",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "nz"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "orcal",
+    "slug": "orcal",
+    "name": "Orcal",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "orion",
+    "slug": "orion",
+    "name": "Orion",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "ossa",
+    "slug": "ossa",
+    "name": "OSSA",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "pannonia",
+    "slug": "pannonia",
+    "name": "Pannonia",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "panther",
+    "slug": "panther",
+    "name": "Panther",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "peraves",
+    "slug": "peraves",
+    "name": "Peraves",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "peugeot",
+    "slug": "peugeot",
+    "name": "Peugeot",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "former_slugs": [
+      "peugeot-lamar"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "pgo",
+    "slug": "pgo",
+    "name": "PGO",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nz"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "piaggio",
+    "slug": "piaggio",
+    "name": "Piaggio",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "pioneer",
+    "slug": "pioneer",
+    "name": "Pioneer",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "polini-motori",
+    "slug": "polini-motori",
+    "name": "Polini Motori",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "puch",
+    "slug": "puch",
+    "name": "Puch",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl",
+      "nz"
+    ],
+    "country": "at",
+    "country_tier": "archive"
+  },
+  {
+    "id": "pulse",
+    "slug": "pulse",
+    "name": "Pulse",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "qingqi",
+    "slug": "qingqi",
+    "name": "Qingqi",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb",
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "qjmotor",
+    "slug": "qjmotor",
+    "name": "Qjmotor",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "ua"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "quaddy",
+    "slug": "quaddy",
+    "name": "Quaddy",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "quadro",
+    "slug": "quadro",
+    "name": "Quadro",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "quadro-vehicles",
+    "slug": "quadro-vehicles",
+    "name": "Quadro Vehicles",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "quazzar",
+    "slug": "quazzar",
+    "name": "Quazzar",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "raleigh",
+    "slug": "raleigh",
+    "name": "Raleigh",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "rapid",
+    "slug": "rapid",
+    "name": "Rapid",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "razzo",
+    "slug": "razzo",
+    "name": "Razzo",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "reliant",
+    "slug": "reliant",
+    "name": "Reliant",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "renault",
+    "slug": "renault",
+    "name": "Renault",
+    "aliases": [
+      "Renault Trucks"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ],
+    "former_slugs": [
+      "renault-trucks"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "rewaco",
+    "slug": "rewaco",
+    "name": "Rewaco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "rgnt",
+    "slug": "rgnt",
+    "name": "RGNT",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "rhon",
+    "slug": "rhon",
+    "name": "Rhon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "rieju",
+    "slug": "rieju",
+    "name": "Rieju",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "royal-alloy",
+    "slug": "royal-alloy",
+    "name": "Royal Alloy",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nz",
+      "th"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "royal-enfield",
+    "slug": "royal-enfield",
+    "name": "Royal Enfield",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "former_slugs": [
+      "enfield"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "rudge",
+    "slug": "rudge",
+    "name": "Rudge",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "ryuka",
+    "slug": "ryuka",
+    "name": "Ryuka",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "sachs",
+    "slug": "sachs",
+    "name": "Sachs",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "sakura",
+    "slug": "sakura",
+    "name": "Sakura",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb"
+    ]
+  },
+  {
+    "id": "saxon",
+    "slug": "saxon",
+    "name": "Saxon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "scomadi",
+    "slug": "scomadi",
+    "name": "Scomadi",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "scorpa",
+    "slug": "scorpa",
+    "name": "Scorpa",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "scott",
+    "slug": "scott",
+    "name": "Scott",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "secma",
+    "slug": "secma",
+    "name": "Secma",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "segway",
+    "slug": "segway",
+    "name": "Segway",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "sherco",
+    "slug": "sherco",
+    "name": "Sherco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "shineray",
+    "slug": "shineray",
+    "name": "Shineray",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "siamoto",
+    "slug": "siamoto",
+    "name": "Siamoto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "silence",
+    "slug": "silence",
+    "name": "Silence",
+    "aliases": [
+      "Scutum"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "simson",
+    "slug": "simson",
+    "name": "Simson",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "sinnis",
+    "slug": "sinnis",
+    "name": "Sinnis",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "skovelli",
+    "slug": "skovelli",
+    "name": "Skovelli",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nz"
+    ]
+  },
+  {
+    "id": "skyjet",
+    "slug": "skyjet",
+    "name": "Skyjet",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "skyteam",
+    "slug": "skyteam",
+    "name": "Skyteam",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "sleek",
+    "slug": "sleek",
+    "name": "Sleek",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "th"
+    ]
+  },
+  {
+    "id": "spark",
+    "slug": "spark",
+    "name": "Spark",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "stark",
+    "slug": "stark",
+    "name": "Stark",
+    "aliases": [
+      "Stark Future"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "sukida",
+    "slug": "sukida",
+    "name": "Sukida",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "sunbeam",
+    "slug": "sunbeam",
+    "name": "Sunbeam",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "nl",
+      "nz"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "sunra",
+    "slug": "sunra",
+    "name": "Sunra",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "nl",
+      "th"
+    ]
+  },
+  {
+    "id": "super-soco",
+    "slug": "super-soco",
+    "name": "Super Soco",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "nl",
+      "nz",
+      "th"
+    ]
+  },
+  {
+    "id": "sur-ron",
+    "slug": "sur-ron",
+    "name": "Sur-Ron",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ]
+  },
+  {
+    "id": "suzuki",
+    "slug": "suzuki",
+    "name": "Suzuki",
+    "aliases": [
+      "スズキ"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "swm",
+    "slug": "swm",
+    "name": "SWM",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "sym",
+    "slug": "sym",
+    "name": "SYM",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "tw",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "talaria",
+    "slug": "talaria",
+    "name": "Talaria",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "tekken",
+    "slug": "tekken",
+    "name": "Tekken",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "tgb",
+    "slug": "tgb",
+    "name": "TGB",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "gb",
+      "nl"
+    ],
+    "country": "tw",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "titan",
+    "slug": "titan",
+    "name": "Titan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "tm-moto",
+    "slug": "tm-moto",
+    "name": "Tm Moto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "tm-racing",
+    "slug": "tm-racing",
+    "name": "Tm Racing",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "torrot",
+    "slug": "torrot",
+    "name": "Torrot",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "triton",
+    "slug": "triton",
+    "name": "Triton",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "triumph",
+    "slug": "triumph",
+    "name": "Triumph",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "tromox",
+    "slug": "tromox",
+    "name": "Tromox",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "trs",
+    "slug": "trs",
+    "name": "TRS",
+    "aliases": [
+      "TRRS"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "tuk-tuk-factory",
+    "slug": "tuk-tuk-factory",
+    "name": "Tuk Tuk Factory",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "tuktuk",
+    "slug": "tuktuk",
+    "name": "Tuktuk",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "tvs",
+    "slug": "tvs",
+    "name": "TVS",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "in",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "ultraviolette",
+    "slug": "ultraviolette",
+    "name": "Ultraviolette",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "um",
+    "slug": "um",
+    "name": "UM",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "ural",
+    "slug": "ural",
+    "name": "Ural",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "vandenbrink",
+    "slug": "vandenbrink",
+    "name": "Vandenbrink",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "vectrix",
+    "slug": "vectrix",
+    "name": "Vectrix",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "velca",
+    "slug": "velca",
+    "name": "Velca",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "velocette",
+    "slug": "velocette",
+    "name": "Velocette",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "verge",
+    "slug": "verge",
+    "name": "Verge",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "gb"
+    ]
+  },
+  {
+    "id": "vespa",
+    "slug": "vespa",
+    "name": "Vespa",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "victoria",
+    "slug": "victoria",
+    "name": "Victoria",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "victory",
+    "slug": "victory",
+    "name": "Victory",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "vincent",
+    "slug": "vincent",
+    "name": "Vincent",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "viper",
+    "slug": "viper",
+    "name": "Viper",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ua"
+    ]
+  },
+  {
+    "id": "vmoto",
+    "slug": "vmoto",
+    "name": "Vmoto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "es",
+      "gb",
+      "nl",
+      "th"
+    ]
+  },
+  {
+    "id": "voge",
+    "slug": "voge",
+    "name": "Voge",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "ua"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "white-knuckle",
+    "slug": "white-knuckle",
+    "name": "White Knuckle",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "wk-bikes",
+    "slug": "wk-bikes",
+    "name": "Wk Bikes",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "wottan",
+    "slug": "wottan",
+    "name": "Wottan",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "xingyue",
+    "slug": "xingyue",
+    "name": "Xingyue",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "xinling",
+    "slug": "xinling",
+    "name": "Xinling",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "yadea",
+    "slug": "yadea",
+    "name": "Yadea",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "yamaha",
+    "slug": "yamaha",
+    "name": "Yamaha",
+    "aliases": [
+      "ヤマハ"
+    ],
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "yamasaki",
+    "slug": "yamasaki",
+    "name": "Yamasaki",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "yiben",
+    "slug": "yiben",
+    "name": "Yiben",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "ua"
+    ]
+  },
+  {
+    "id": "zairon",
+    "slug": "zairon",
+    "name": "Zairon",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  },
+  {
+    "id": "zeeho",
+    "slug": "zeeho",
+    "name": "Zeeho",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "th"
+    ]
+  },
+  {
+    "id": "zenith",
+    "slug": "zenith",
+    "name": "Zenith",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "nl",
+      "nz"
+    ]
+  },
+  {
+    "id": "zero-motorcycles",
+    "slug": "zero-motorcycles",
+    "name": "Zero Motorcycles",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl",
+      "nz",
+      "ua"
+    ],
+    "former_slugs": [
+      "zero"
+    ]
+  },
+  {
+    "id": "zhenhua",
+    "slug": "zhenhua",
+    "name": "Zhenhua",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "zhongneng",
+    "slug": "zhongneng",
+    "name": "Zhongneng",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "znen",
+    "slug": "znen",
+    "name": "ZNEN",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "nz"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "zongshen",
+    "slug": "zongshen",
+    "name": "Zongshen",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "gb",
+      "ua"
+    ]
+  },
+  {
+    "id": "zontes",
+    "slug": "zontes",
+    "name": "Zontes",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "nz",
+      "th",
+      "ua"
+    ]
+  },
+  {
+    "id": "zundapp",
+    "slug": "zundapp",
+    "name": "Zundapp",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "nz"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "zxmoto",
+    "slug": "zxmoto",
+    "name": "Zxmoto",
+    "kinds": [
+      "motorcycle"
+    ],
+    "countries": [
+      "es"
+    ]
+  }
+]

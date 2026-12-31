@@ -1,0 +1,538 @@
+{
+  "version": "2026.12.2",
+  "schema": "decile-mass/1",
+  "note": "Aggregate registration-mass SHARES per kind and popularity decile ('none' = records without rankable evidence). Shares sum to 1.0 across the whole catalog. Published so the usage-weighted quality budget (PRD-FIVE-NINES) is recomputable by anyone; raw counts remain private by policy.",
+  "total_records": 16453,
+  "kinds": {
+    "car": {
+      "1": {
+        "records": 81,
+        "mass_share": 0.11208403
+      },
+      "2": {
+        "records": 224,
+        "mass_share": 0.34622215
+      },
+      "3": {
+        "records": 343,
+        "mass_share": 0.21057867
+      },
+      "4": {
+        "records": 499,
+        "mass_share": 0.07813652
+      },
+      "5": {
+        "records": 713,
+        "mass_share": 0.02269408
+      },
+      "6": {
+        "records": 969,
+        "mass_share": 0.02161018
+      },
+      "7": {
+        "records": 1030,
+        "mass_share": 0.01541758
+      },
+      "8": {
+        "records": 918,
+        "mass_share": 0.0014463
+      },
+      "9": {
+        "records": 803,
+        "mass_share": 0.00009441
+      },
+      "10": {
+        "records": 359,
+        "mass_share": 0.00001132
+      },
+      "none": {
+        "records": 110,
+        "mass_share": 0.0
+      }
+    },
+    "motorcycle": {
+      "1": {
+        "records": 219,
+        "mass_share": 0.01272049
+      },
+      "2": {
+        "records": 314,
+        "mass_share": 0.00732606
+      },
+      "3": {
+        "records": 528,
+        "mass_share": 0.01187526
+      },
+      "4": {
+        "records": 693,
+        "mass_share": 0.01027726
+      },
+      "5": {
+        "records": 997,
+        "mass_share": 0.00657228
+      },
+      "6": {
+        "records": 999,
+        "mass_share": 0.00340591
+      },
+      "7": {
+        "records": 969,
+        "mass_share": 0.00107439
+      },
+      "8": {
+        "records": 829,
+        "mass_share": 0.00029457
+      },
+      "9": {
+        "records": 525,
+        "mass_share": 0.00005753
+      },
+      "10": {
+        "records": 323,
+        "mass_share": 0.00001221
+      },
+      "none": {
+        "records": 2,
+        "mass_share": 0.0
+      }
+    },
+    "moped": {
+      "1": {
+        "records": 110,
+        "mass_share": 0.00400208
+      },
+      "2": {
+        "records": 147,
+        "mass_share": 0.00267189
+      },
+      "3": {
+        "records": 157,
+        "mass_share": 0.00161806
+      },
+      "4": {
+        "records": 194,
+        "mass_share": 0.00128033
+      },
+      "5": {
+        "records": 164,
+        "mass_share": 0.00062235
+      },
+      "6": {
+        "records": 201,
+        "mass_share": 0.00051848
+      },
+      "7": {
+        "records": 189,
+        "mass_share": 0.00055046
+      },
+      "8": {
+        "records": 200,
+        "mass_share": 0.00005413
+      },
+      "9": {
+        "records": 101,
+        "mass_share": 0.0000045
+      },
+      "10": {
+        "records": 66,
+        "mass_share": 0.00000149
+      }
+    },
+    "van": {
+      "1": {
+        "records": 11,
+        "mass_share": 0.03571594
+      },
+      "2": {
+        "records": 40,
+        "mass_share": 0.04530721
+      },
+      "3": {
+        "records": 52,
+        "mass_share": 0.01200459
+      },
+      "4": {
+        "records": 78,
+        "mass_share": 0.00629388
+      },
+      "5": {
+        "records": 105,
+        "mass_share": 0.00349941
+      },
+      "6": {
+        "records": 153,
+        "mass_share": 0.00115708
+      },
+      "7": {
+        "records": 133,
+        "mass_share": 0.00557014
+      },
+      "8": {
+        "records": 124,
+        "mass_share": 0.00009474
+      },
+      "9": {
+        "records": 70,
+        "mass_share": 0.00001169
+      },
+      "10": {
+        "records": 46,
+        "mass_share": 0.00000178
+      }
+    },
+    "truck": {
+      "1": {
+        "records": 28,
+        "mass_share": 0.00321201
+      },
+      "2": {
+        "records": 74,
+        "mass_share": 0.00555641
+      },
+      "3": {
+        "records": 107,
+        "mass_share": 0.00203422
+      },
+      "4": {
+        "records": 134,
+        "mass_share": 0.00156067
+      },
+      "5": {
+        "records": 169,
+        "mass_share": 0.00114435
+      },
+      "6": {
+        "records": 195,
+        "mass_share": 0.00035294
+      },
+      "7": {
+        "records": 181,
+        "mass_share": 0.00014274
+      },
+      "8": {
+        "records": 168,
+        "mass_share": 0.00005591
+      },
+      "9": {
+        "records": 122,
+        "mass_share": 0.00001216
+      },
+      "10": {
+        "records": 48,
+        "mass_share": 0.0000009
+      },
+      "none": {
+        "records": 1,
+        "mass_share": 0.0
+      }
+    },
+    "bus": {
+      "1": {
+        "records": 12,
+        "mass_share": 0.00063462
+      },
+      "2": {
+        "records": 34,
+        "mass_share": 0.00069495
+      },
+      "3": {
+        "records": 31,
+        "mass_share": 0.00031583
+      },
+      "4": {
+        "records": 58,
+        "mass_share": 0.00090329
+      },
+      "5": {
+        "records": 59,
+        "mass_share": 0.0003032
+      },
+      "6": {
+        "records": 72,
+        "mass_share": 0.0001322
+      },
+      "7": {
+        "records": 68,
+        "mass_share": 0.00004236
+      },
+      "8": {
+        "records": 55,
+        "mass_share": 0.00000699
+      },
+      "9": {
+        "records": 34,
+        "mass_share": 0.00000239
+      },
+      "10": {
+        "records": 15,
+        "mass_share": 0.00000041
+      }
+    }
+  },
+  "kinds_by_mass_decile": {
+    "car": {
+      "1": {
+        "records": 593,
+        "mass_share": 0.77176365
+      },
+      "2": {
+        "records": 594,
+        "mass_share": 0.02911223
+      },
+      "3": {
+        "records": 594,
+        "mass_share": 0.00516569
+      },
+      "4": {
+        "records": 594,
+        "mass_share": 0.00144044
+      },
+      "5": {
+        "records": 594,
+        "mass_share": 0.0004914
+      },
+      "6": {
+        "records": 594,
+        "mass_share": 0.00018133
+      },
+      "7": {
+        "records": 594,
+        "mass_share": 0.00007651
+      },
+      "8": {
+        "records": 594,
+        "mass_share": 0.00003602
+      },
+      "9": {
+        "records": 594,
+        "mass_share": 0.0000185
+      },
+      "10": {
+        "records": 594,
+        "mass_share": 0.00000947
+      },
+      "none": {
+        "records": 110,
+        "mass_share": 0.0
+      }
+    },
+    "motorcycle": {
+      "1": {
+        "records": 639,
+        "mass_share": 0.0429125
+      },
+      "2": {
+        "records": 639,
+        "mass_share": 0.00550492
+      },
+      "3": {
+        "records": 640,
+        "mass_share": 0.00257691
+      },
+      "4": {
+        "records": 639,
+        "mass_share": 0.00134094
+      },
+      "5": {
+        "records": 640,
+        "mass_share": 0.000666
+      },
+      "6": {
+        "records": 639,
+        "mass_share": 0.00033299
+      },
+      "7": {
+        "records": 639,
+        "mass_share": 0.0001603
+      },
+      "8": {
+        "records": 640,
+        "mass_share": 0.00007475
+      },
+      "9": {
+        "records": 639,
+        "mass_share": 0.00003314
+      },
+      "10": {
+        "records": 642,
+        "mass_share": 0.00001354
+      },
+      "none": {
+        "records": 2,
+        "mass_share": 0.0
+      }
+    },
+    "moped": {
+      "1": {
+        "records": 152,
+        "mass_share": 0.00804646
+      },
+      "2": {
+        "records": 153,
+        "mass_share": 0.00155476
+      },
+      "3": {
+        "records": 153,
+        "mass_share": 0.00078409
+      },
+      "4": {
+        "records": 152,
+        "mass_share": 0.00048669
+      },
+      "5": {
+        "records": 153,
+        "mass_share": 0.0002749
+      },
+      "6": {
+        "records": 153,
+        "mass_share": 0.00010864
+      },
+      "7": {
+        "records": 152,
+        "mass_share": 0.0000416
+      },
+      "8": {
+        "records": 153,
+        "mass_share": 0.0000162
+      },
+      "9": {
+        "records": 153,
+        "mass_share": 0.00000711
+      },
+      "10": {
+        "records": 155,
+        "mass_share": 0.00000332
+      }
+    },
+    "van": {
+      "1": {
+        "records": 81,
+        "mass_share": 0.10486888
+      },
+      "2": {
+        "records": 81,
+        "mass_share": 0.00346694
+      },
+      "3": {
+        "records": 81,
+        "mass_share": 0.00079113
+      },
+      "4": {
+        "records": 81,
+        "mass_share": 0.00031413
+      },
+      "5": {
+        "records": 81,
+        "mass_share": 0.00013047
+      },
+      "6": {
+        "records": 81,
+        "mass_share": 0.00004994
+      },
+      "7": {
+        "records": 81,
+        "mass_share": 0.00002075
+      },
+      "8": {
+        "records": 81,
+        "mass_share": 0.00000872
+      },
+      "9": {
+        "records": 81,
+        "mass_share": 0.00000393
+      },
+      "10": {
+        "records": 83,
+        "mass_share": 0.00000159
+      }
+    },
+    "truck": {
+      "1": {
+        "records": 122,
+        "mass_share": 0.01198565
+      },
+      "2": {
+        "records": 123,
+        "mass_share": 0.00132177
+      },
+      "3": {
+        "records": 122,
+        "mass_share": 0.00045716
+      },
+      "4": {
+        "records": 123,
+        "mass_share": 0.00017692
+      },
+      "5": {
+        "records": 123,
+        "mass_share": 0.0000692
+      },
+      "6": {
+        "records": 122,
+        "mass_share": 0.00003083
+      },
+      "7": {
+        "records": 123,
+        "mass_share": 0.00001597
+      },
+      "8": {
+        "records": 122,
+        "mass_share": 0.00000802
+      },
+      "9": {
+        "records": 123,
+        "mass_share": 0.00000454
+      },
+      "10": {
+        "records": 123,
+        "mass_share": 0.00000224
+      },
+      "none": {
+        "records": 1,
+        "mass_share": 0.0
+      }
+    },
+    "bus": {
+      "1": {
+        "records": 43,
+        "mass_share": 0.00256823
+      },
+      "2": {
+        "records": 44,
+        "mass_share": 0.00026821
+      },
+      "3": {
+        "records": 44,
+        "mass_share": 0.0000942
+      },
+      "4": {
+        "records": 44,
+        "mass_share": 0.0000463
+      },
+      "5": {
+        "records": 44,
+        "mass_share": 0.00002852
+      },
+      "6": {
+        "records": 43,
+        "mass_share": 0.00001516
+      },
+      "7": {
+        "records": 44,
+        "mass_share": 0.00000868
+      },
+      "8": {
+        "records": 44,
+        "mass_share": 0.00000424
+      },
+      "9": {
+        "records": 44,
+        "mass_share": 0.00000181
+      },
+      "10": {
+        "records": 44,
+        "mass_share": 0.00000089
+      }
+    }
+  }
+}

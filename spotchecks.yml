@@ -1,0 +1,1030 @@
+# spotchecks.yml — the accuracy tripwire panel (PRD-3 §13.6).
+#
+# Every build must pass 100% of these. NEVER bulk-edit rows to make CI green:
+# each row change needs a reviewed reason in the PR (the panel is a tripwire,
+# not gospel — same contract as OpenASN's spotchecks).
+#
+# Row vocabulary (validate.rb gate_spotchecks):
+#   id / make               — model id ("make/model") or make id
+#   kind                    — defaults to car
+#   exists: false           — asserts ABSENCE
+#   body_types_include      — list that must be ⊆ model.body_types
+#   availability_includes   — country codes that must be present
+#   availability_excludes   — country codes that must NOT be present. For
+#                             CORRECTIONS that removed availability: an
+#                             `_includes` row cannot say "and it must never
+#                             come back", so a silent regression restores the
+#                             wrong claim with a green build. Use sparingly and
+#                             only where the absence is the finding.
+#   global_decile_max       — popularity.global_decile must be ≤ this
+#   skip_if_kind_absent     — row only runs when that kind is in the build
+#   reason                  — why this row exists (shown on failure)
+
+checks:
+  - id: volkswagen/2dsedan-1300-11-2400
+    exists: false
+    reason: "fi_traficom fused door+body prefix (pipeline#67) must never publish as a nameplate again — drop_patterns.yml car entry; it aliases to volkswagen/beetle (former_ids.yml)"
+  # --- identity & normalization tripwires (cars) -----------------------------
+  - id: volkswagen/golf
+    body_types_include: [hatchback, wagon]      # Golf Variant folded in → wagon secondary
+    availability_includes: [nl, gb]
+    # ≤2, not 1: global = mean of per-country deciles, and the dataset now
+    # spans SE Asia/LatAm where the Golf is honestly mid-pack (measured
+    # 2026-07: rank 1-2 in NL/LU/FI/GB but rank 305 in TH, 106 in MY).
+    # If this ever drifts past 2, popularity aggregation broke.
+    global_decile_max: 2
+    reason: "The canonical nameplate: normalization (GOLF VII VARIANT→Golf), estate-secondary heuristic, multi-source join, top-of-Europe popularity"
+  - id: bmw/2-series
+    availability_includes: [nl]
+    reason: "Family-rule tripwire: 218I/M240I/2ER collapse into 2 Series (and UK 'BMW 2 SERIES' prefix strip)"
+  - id: volkswagen/id-3
+    reason: "ID.3 PRO 150 KW → ID.3 (dot-family rule + styling)"
+  - id: skoda/octavia
+    availability_includes: [nl, gb]
+    reason: "Diacritic slug gotcha: Škoda → skoda (NFKD strip), not s-koda"
+  - id: ford/mustang
+    body_types_include: [coupe]
+    reason: "Mustang stays the coupé…"
+  - id: ford/mustang-mach-e
+    reason: "…and Mach-E is a SEPARATE nameplate (PRD-2 §19.2 decision)"
+  - id: hyundai/ioniq-5
+    reason: "IONIQ5 → Ioniq 5 family rule; separate from hyundai/ioniq"
+  # THE TRUNCATION TRIPWIRE. `normalizer.rb#hyundai` captured a fixed two
+  # characters (`/^I\s?(\d0)/`), so raw "I800" became "i80" — a nameplate
+  # Hyundai has never sold (it sells the i800, the H-1/iLoad people carrier).
+  # 7,967 vehicles (uk_dft gb 7,963 car+van, nz_nzta nz 4) published under the
+  # fabricated name, and the only thing putting them right was a stopgap rename
+  # that has now been retired with the regex fix. These two rows are one
+  # assertion in two halves and they fail on EITHER half regressing: the
+  # nameplate must exist in both its markets, and the truncation must not come
+  # back. `exists: false` is the load-bearing one — an `_includes` row cannot
+  # say "and the wrong name must never return", which is exactly how this
+  # defect stayed invisible for as long as it did.
+  - id: hyundai/i800
+    availability_includes: [gb, nz]
+    reason: "i-rule must take the WHOLE digit run: raw 'I800' → i800, not the truncated i80 (uk_dft gb + nz_nzta nz)"
+  - id: hyundai/i80
+    exists: false
+    reason: "Hyundai has never sold an i80 — it is the truncation artefact of the old /^I\\s?(\\d0)/ capture; car/hyundai/i80 is retired via former_ids.yml and must never republish"
+  # THE WRONG-CAR TRIPWIRE. `normalizer.rb#mini` tested `/ACEMAN/` unanchored
+  # and `"PACEMAN" =~ /ACEMAN/` matches at offset 1, so every MINI Paceman row
+  # published as a MINI Aceman and `car/mini/paceman` did not exist. These two
+  # rows are one assertion in two halves: the 2012-2016 Sports Activity Coupé
+  # is its OWN record and carries the North American evidence, and the 2024
+  # all-electric crossover does NOT — the CA and US sources hold 16 and 24
+  # Paceman rows and ZERO Aceman rows, and BMW put the Paceman on sale in the
+  # US on 16 March 2013 while the Aceman's own launch release names no market.
+  # If the anchor ever regresses, the first row fails on a missing id and the
+  # second on the restored ca/us claim.
+  - id: mini/paceman
+    body_types_include: [suv]
+    availability_includes: [ca, gb, nl, nz, us]
+    reason: "MINI Paceman is its own nameplate — /ACEMAN/ matched PACEMAN at offset 1 and pooled it into car/mini/aceman (9,390 vehicles, 10 raw strings)"
+  - id: mini/aceman
+    body_types_include: [suv]
+    availability_includes: [gb, nl]
+    availability_excludes: [ca, us]
+    reason: "The 2024 all-electric Aceman must NOT carry North America — those rows were Pacemans; this is the removal half of the split and it needs to stay removed"
+  - id: toyota/corolla
+    body_types_include: [hatchback]
+    availability_includes: [gb]
+    reason: "Hand override beats registry dominance (EU-dominant hatch)"
+
+  # --- recent-EV tripwires (the dataset must never go stale on launches) -----
+  - id: byd/atto-3
+    reason: "Recent Chinese EV present (BYD Atto 3, EU launch 2022)"
+  - id: mg/mg4
+    reason: "MG4 present (EU top-selling EV hatch; MG family rule re-attaches the prefix UK strips)"
+  - id: tesla/model-y
+    body_types_include: [suv]
+    reason: "Tesla family body rule"
+  # smart's whole current lineup. The `#` is part of the marque's own model
+  # names (smart.com renders "smart #1"), and until pipeline#<B> a corruption
+  # guard inside classify — upstream of the rename lookup, so unrescuable from
+  # this repo — deleted every register row that wrote the hash literally: 3,027
+  # vehicles across es|fi|lu|nl|nz|ua. Germany got in only because KBA strips
+  # the symbol itself. `nl` and `es` are the two independent registers that
+  # write it, so they are the load-bearing halves of the assertion.
+  - id: smart/1
+    availability_includes: [de, es, nl]
+    reason: "smart #1: the leading-hash strip in classify is what carries the NL/ES registers; de alone means the guard came back"
+  - id: smart/3
+    availability_includes: [de, es, nl]
+    reason: "smart #3: as above"
+  - id: smart/5
+    availability_includes: [de, es, nl]
+    reason: "smart #5: as above"
+
+  # --- make-level tripwires ---------------------------------------------------
+  - make: vauxhall
+    reason: "Vauxhall and Opel are SEPARATE makes by decision (PRD-2 §19.1)"
+  - make: opel
+    reason: "See vauxhall row"
+  - make: cupra
+    reason: "Post-2018 make present (SEAT spin-off) — new-brand detection works"
+  - make: man
+    exists: false
+    reason: "Truck maker must NOT appear as a car make (drop.yml); belongs to kind=truck"
+    kind: car
+
+  # --- van leakage (the RDW Personenauto camper/kombi quirk) ------------------
+  # 2026-11-09: the Caddy row below was `exists: false` ("Caddy is kind=van; must
+  # not leak into cars"). REVERSED by DECISIONS.md "Passenger versions of
+  # van-based MPVs publish in kind car": Spain registers 67.8% of new Caddys as
+  # M1 (es_dgt Jul–Sep 2026: 1,465 M1 / 697 N1), so the passenger Caddy now
+  # publishes in `car` beside van/volkswagen/caddy, via
+  # overrides/models/passenger_variants.yml and its build-time evidence gate.
+  # The CONVERSION-base tripwire (Sprinter) keeps its `exists: false`.
+  - id: volkswagen/caddy
+    kind: car
+    availability_includes: [es, fi]
+    reason: "Passenger-variant lift (passenger_variants.yml): the M1 Caddy (Life/Style/Maxi Kombi) publishes in car on register evidence — es 67.8% / fi 45.5% M1. If es or fi disappears, the lift or its evidence gate stopped firing and Spain's M1 Caddys are back to reaching no kind"
+  - id: volkswagen/caddy
+    kind: van
+    skip_if_kind_absent: true
+    availability_includes: [es, fi, gb, nl]
+    reason: "…and the van id is UNTOUCHED (additive only): lifted pairs are exempt from the 97% cross-kind prune. If this fails, a passenger twin pruned or starved its own published van record"
+  - id: peugeot/rifter
+    kind: car
+    availability_includes: [es, gb, nl]
+    reason: "Rifter is a passenger-only nameplate (gb 100% Cars, nl 99.7% Personenauto) that was published ONLY as van until 2026-11-09. es comes from the ES-TRIM FOLDS (`Rifter Allure`/`Rifter GT`: 1,262 M1) — if es drops, those renames went inert"
+  - id: peugeot/rifter
+    kind: van
+    skip_if_kind_absent: true
+    availability_includes: [es]
+    reason: "the van Rifter keeps its N1 evidence (es_dgt 1,238 N1 Jul–Sep 2026) — the M1/N1 split must not move N1 rows into car"
+  - id: ford/tourneo-courier
+    kind: car
+    availability_includes: [es]
+    reason: "THE headline gap: 756 ES M1 Tourneo Courier registrations (Jul–Sep 2026, 100% M1) reached NO kind because the car build dropped \\bTOURNEO\\b and the ES van build ingests N1 only. es here means Spain's passenger Tourneos are in the dataset"
+  - id: ford/transit
+    kind: car
+    exists: false
+    reason: "The Ford \\bTRANSIT\\b lift publishes ONLY Transit Custom (passenger_variants.yml `publish:`); the big Transit is a camper/ambulance base (es_dgt M1 8.8%, 22 autocaravana) and must stay out of cars"
+  - id: volkswagen/multivan
+    kind: van
+    skip_if_kind_absent: true
+    reason: "Target of the retargeted van/volkswagen/multi-van and multivan-startline aliases (former_ids.yml, 2026-11-09). car/volkswagen/multivan is NOT a passenger_variants lift, so this pair has no prune exemption: if the car side ever holds >= 97% of the mass the van id is pruned and those aliases dangle — this row fails first"
+  - id: volkswagen/multivan
+    kind: car
+    availability_includes: [es]
+    reason: "VW Multivan had no record in any kind (bare `Multivan: null` was kind-blind) while Spain registered 812 M1 Multivans Jul–Sep 2026. Its own nameplate since the T4; the T7 is an MQB passenger car"
+  - id: mercedes-benz/sprinter
+    kind: car
+    exists: false
+    reason: "Sprinter is kind=van/truck; must not leak into cars"
+
+  # --- non-car kinds (rows activate as the kinds build) -----------------------
+  - id: volkswagen/transporter
+    kind: van
+    skip_if_kind_absent: true
+    reason: "The van kind owns the Transporter"
+  - id: daf/xf
+    kind: truck
+    skip_if_kind_absent: true
+    availability_includes: [nl]
+    reason: "Truck spine sanity (DAF XF — top NL heavy truck, measured)"
+  - id: vdl/citea
+    kind: bus
+    skip_if_kind_absent: true
+    reason: "Bus spine sanity (VDL — top NL bus make, measured)"
+  - make: piaggio
+    kind: moped
+    skip_if_kind_absent: true
+    reason: "Moped kind non-empty (NL Bromfiets: Piaggio 222,657 measured 2026-07-04)"
+  - id: yamaha/mt-07
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [nl]
+    reason: "Motorcycle kind sanity — mainstream nameplate present"
+  - id: honda/gold-wing
+    kind: motorcycle
+    skip_if_kind_absent: true
+    reason: "vPIC-confirmed moto nameplate (US cross-check, measured 2026-07-04)"
+
+  # --- global-spine tripwires (Phase 3 markets must never silently drop) ------
+  - id: perodua/myvi
+    availability_includes: [my]
+    reason: "Malaysia spine alive: Perodua (MY #1 make) exists nowhere in EU/US registers"
+  - id: toyota/hilux
+    availability_includes: [my, nz]
+    reason: "Global pickup: joins across EU + SE Asia + Oceania registers (8 countries measured 2026-07)"
+  - id: yamaha/nmax
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [th]
+    reason: "Thailand spine alive: TH is our best Global-South motorcycle source (Dossier §10.1)"
+  - id: honda/civic
+    availability_includes: [us]
+    # ≤2 like the Golf row: every market added to the global mean moves
+    # icons' deciles (measured: Civic went 1→2 when DE+UA joined the mean).
+    global_decile_max: 2
+    reason: "US approval evidence (fueleconomy.gov) joins with registration evidence; a global icon stays near the top"
+  - id: chevrolet/corvette
+    availability_includes: [us]
+    reason: "US-market coverage: catalog-only source (approval evidence, no counts) still publishes"
+
+  # --- cross-kind hygiene (registries miscategorize; dominance prune fixes) ---
+  - id: audi/q7
+    kind: van
+    exists: false
+    reason: "Grijs-kenteken/company-car tax registrations must not make passenger Audis a van (cross-kind prune, measured 2026-07)"
+  - id: audi/a3
+    kind: motorcycle
+    exists: false
+    reason: "ES+GB both hold miscategorized 'Audi A3' motorcycles — multi-source agreement must not corroborate cross-kind garbage"
+
+  # === ES-brand cleanup tripwires (2026-07-12 multi-agent audit) ==============
+  # --- SEAT/Cupra split --------------------------------------------------------
+  - id: seat/formentor
+    exists: false
+    reason: "Formentor is Cupra-exclusive (first Cupra-only model, 2020); SEAT-parented rows were brand-transition registry noise (renames null)"
+  - id: seat/cupra
+    exists: false
+    reason: "Brand-as-model row ('SEAT CUPRA') must stay dead — Cupra is a make (see make: cupra row), never a SEAT nameplate"
+  - id: seat/cupra-leon
+    exists: false
+    reason: "Post-2018 Cupra models must not resurface under SEAT (their TANs e9*2007/46*3167* live on cupra/leon)"
+  - id: seat/cupra-ateca
+    exists: false
+    reason: "Post-2018 Cupra Ateca must not resurface under SEAT (TAN family e9*2007/46*6394* lives on cupra/ateca)"
+  - id: seat/ibiza-cupra
+    exists: false
+    reason: "Pre-2018 Cupra is a SEAT trim — folds into Ibiza (renames.yml)"
+  - id: seat/leon-cupra
+    exists: false
+    reason: "Pre-2018 Cupra is a SEAT trim — folds into Leon (renames.yml)"
+  - id: cupra/formentor
+    availability_includes: [es, fi, nl]
+    reason: "Cupra-side canonical keeps the countries the dropped SEAT-parented rows carried"
+  - id: seat/468
+    exists: false
+    reason: "KBA FZ10 numeric type-codes are not nameplates (Tesla 512 precedent); seat/468 held DE rank 33 and polluted popularity"
+  - id: seat/127
+    # es -> nl 2026-08-18. Same DGT window expiry: "127 SPORT" appears in
+    # es_dgt_202604 ONLY (1 row), zero in 03/05/06/07. The row is NOT weakened,
+    # because nl carries the SAME Sport variant and more of it — nl_rdw
+    # personenauto holds "127 SPORT COUPE 1430" x7 and "127 SPORT COUPE 1430"
+    # (accented) x1 beside bare "127" x4. So the fold this row guards is still
+    # exercised by live evidence, from a source with EIGHT Sport rows against
+    # Spain's one. Dropping es to [] would have left the row asserting nothing;
+    # moving it to nl keeps the guard pointed at what the fold actually does.
+    availability_includes: [nl]
+    reason: "'127 Sport' -> '127' fold intentionally creates the classic supermini nameplate with its ES evidence"
+  - id: cupra/tavascan
+    availability_includes: [gb]
+    reason: "'Tavascan V1 EV' (UK trim string) folds in — gb evidence must land on the nameplate"
+  - id: cupra/terramar
+    availability_includes: [gb]
+    reason: "'Terramar Amrica Cp Ed' (UK edition string) folds in — gb evidence must land on the nameplate"
+  # --- Derbi (incl. kind-blind rename tripwires) -------------------------------
+  - id: derbi/senda-50
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [fi, nl]
+    reason: "Senda 50 canonical: 13 trim/edition/registry-code records fold here (TAN bases e9*2002/24*0001, e9*2002/24*0053, e1*168/2013*00126; RDW type-codes SDR/AB)"
+  - id: derbi/senda-sm
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "'Senda Sm' must stay folded into Senda 50 — a silent rename-key miss would resurrect it"
+  - id: derbi/senda-125
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [fi, nl]
+    reason: "Senda 125 canonical (TAN family e9*92/61*0130: Senda + SM125 + SM125 4T)"
+  - id: derbi/senda-125
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "kind-blind rename tripwire: 'Senda' -> 'Senda 125' must never materialize in moped kind (moped Sendas are 50s)"
+  - id: derbi/senda-50
+    kind: motorcycle
+    skip_if_kind_absent: true
+    exists: false
+    reason: "kind-blind rename tripwire: moped Senda trim folds must not leak into motorcycle kind"
+  - id: derbi/gpr-50
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [fi, nl]
+    reason: "GPR Nude 50 + GPR 50 Racing are one approved type (identical TAN e9*2002/24*0011*06) -> GPR 50"
+  - id: derbi/dfw50
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "DFW 50 is a quad (ATV) — dropped pending a quad kind (POLARIS precedent); delete this row if quads become a kind"
+  # --- classic trials ----------------------------------------------------------
+  - id: bultaco/brinco
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [fi, nl]
+    reason: "Brinco C (equipment trim) folds into the created Brinco nameplate; the 2 kW e-revival lives in kind=moped"
+  - id: bultaco/brinco-c
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "trim suffix must stay folded (renames.yml Bultaco)"
+  - id: montesa/cota-4rt
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [gb, nl]
+    reason: "COTA4RT -> Cota 4RT respace; displacement granularity keeps Cota 4RT / 4RT 260 / 4RT 301RR separate"
+  - id: montesa/cota4rt
+    kind: motorcycle
+    skip_if_kind_absent: true
+    exists: false
+    reason: "unspaced digit-frozen registry token must not resurface (renames.yml Montesa)"
+  # --- modern trials/enduro ----------------------------------------------------
+  - id: gas-gas/ec
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [fi, gb, nl]
+    reason: "EC family holds: Enducross + RDW type-code CG rows fold into EC (shared TAN e9*92/61*0062)"
+  - id: gas-gas/es-700
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [fi, gb, nl, nz]
+    reason: "ES 700 unifies bare gb/nz 'ES' rows with brand-prefixed fi/nl 'GASGAS ES 700' rows"
+  - id: gas-gas/txt
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [gb, nl]
+    reason: "TXT stays a nameplate (top UK Gas Gas string) and gains nl from the TG type-code fold"
+  - id: gas-gas/trial
+    kind: motorcycle
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Generic category strings (TRIAL/ENDURO) must not survive as Gas Gas nameplates"
+  - id: sherco/300-se
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [es, fi, nl]
+    reason: "Racing/Factory trim folds + '300 2ST' merge; '300 SE-F' is the 2T Factory (293cc), not the SEF 4T"
+  - id: sherco/sherco
+    kind: motorcycle
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Make-as-model placeholder must not survive"
+  - id: sherco/n-a
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "RDW 'N/A' placeholder resolved to the 50 family; must not reappear"
+  - id: sherco/50
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "Sherco 50 moped family: placeholder rename preserves ES top-3 moped evidence (~800 NL rows, all 50cc)"
+  - id: trs/one-300
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "Type-code 'TR1 300' resolves to One 300 (RDW type 'TR 1 A' = TRS trials range)"
+  # --- Rieju / Motorhispania ---------------------------------------------------
+  - id: rieju/nkd-125
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [es]
+    reason: "ES two-wheeler spine + respace rule: DGT 'NKD125' publishes as the official 'NKD 125'"
+  - id: rieju/n-a
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Registry 'N.a.' placeholder must never publish as a Rieju nameplate (renames.yml null)"
+  - make: motorhispania
+    kind: moped
+    skip_if_kind_absent: true
+    reason: "Defunct Seville marque stays cataloged (Furia Max); 'MH'/'Motor Hispania' search aliases resolve here, not to a new make"
+  # --- ES e-mobility -----------------------------------------------------------
+  - make: scutum
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Scutum Logistic is Silence's legal entity — raw SCUTUM merges into make silence (makes/aliases.yml)"
+  - id: silence/s04
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "S04 Nanocar keeps both countries after absorbing SCUTUM-badged rows"
+  - id: silence/s01
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "S01LS (L1e) folds to S01 within kind=moped; the L3e S01 lives in kind=motorcycle"
+  - id: silence/s02
+    kind: moped
+    skip_if_kind_absent: true
+    availability_includes: [es, fi, nl]
+    reason: "S02LS merge must carry the Finnish evidence into the S02 nameplate"
+  - make: e-broh
+    kind: motorcycle
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Raw E-BROH resolves to make ebroh via aliases.yml — the hyphenated make must not survive"
+  - make: e-broh
+    kind: moped
+    skip_if_kind_absent: true
+    exists: false
+    reason: "same as the motorcycle row — both kinds carry one E-Broh model each today"
+  - id: ebroh/bravo-gle
+    kind: motorcycle
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "Bravo GLE keeps its evidence across the E-BROH -> Ebroh rename. es was dropped in 2026.11.11 when the es_dgt window rolled past its last rows (2 in 202604, 2 in 202605, 5 in 202607, 0 in 202608-202610); from the last-evidence carry (DECISIONS.md 'Rolling register windows') es stays, marked last_observed 2026-07…09, until 12 months after that window. Pinned again so a regression of either the rename or the carry fails here. EXPIRES: the carry ends with the es_dgt window ending 2027-10 (13 months after 2026-09); if no es_dgt row for Bravo GLE has returned by then, this row fails by design — drop es from the pin then (nl is the durable register)."
+  - id: mitt/gt-max-300
+    kind: motorcycle
+    skip_if_kind_absent: true
+    reason: "Registry '300GT MAX' renamed to the official GT-MAX 300 (renames.yml + MITT casing pin)"
+  # --- ES cars misc ------------------------------------------------------------
+  - make: moncayo
+    kind: car
+    exists: false
+    reason: "Caravan/camper builder (RDW inrichting=kampeerwagen) must not appear as a car make (drop.yml)"
+  - make: pla
+    kind: car
+    exists: false
+    reason: "P.L.A. motorhome coachbuilder (all RDW rows kampeerwagen) must not appear as a car make (drop.yml)"
+  - make: ilusion
+    kind: car
+    exists: false
+    reason: "Ilusion Caravaning motorhomes must not appear as a car make (drop.yml)"
+  - id: ebro/s400
+    availability_includes: [es]
+    reason: "Ebro revival (2024, ex-Nissan Barcelona) lives in kind=car — never drop EBRO from cars for its historic truck era; S400 HEV powertrain suffix folds into S400"
+  - id: santana/ps10
+    kind: van
+    skip_if_kind_absent: true
+    availability_includes: [gb, nl]
+    reason: "Santana PS-10 (Aníbal) utility 4x4 stays kind=van (RDW Bedrijfsauto rows)"
+  # --- ES bus industry (bodybuilder-as-make invariants) ------------------------
+  - make: irizar
+    kind: bus
+    skip_if_kind_absent: true
+    reason: "Spanish bodybuilder-as-make invariant: Irizar exists as a bus make (i6/i8), never as a model under chassis makes"
+  - id: scania/irizar
+    kind: bus
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Bodybuilder is a MAKE in bus kind (Plaxton/Caetano precedent): SCANIA+IRIZAR chassis/body strings must not form a Scania nameplate"
+  - id: irizar/16
+    kind: bus
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Registry digit-typo 'IRIZAR 16' merges into irizar/i6 (renames); Irizar has no model 16"
+  - id: irizar/i6
+    kind: bus
+    skip_if_kind_absent: true
+    availability_includes: [es, nl]
+    reason: "Irizar flagship survives the 16->i6 merge and the scania/irizar drop with ES+NL evidence intact (ES rank 2, measured 2026-07)"
+  - id: unvi/microbus
+    kind: bus
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Approval type-code 'MICROBUS_2' fallback string is not a nameplate (renames drop); UNVI's range is Compa/Urbis/Vega"
+  - id: iveco/sunrise
+    kind: bus
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Coachbuilder-bodied minibuses live under the coachbuilder make (ferqui/sunrise)"
+  - id: ferqui/sunrise
+    kind: bus
+    skip_if_kind_absent: true
+    availability_includes: [es]
+    reason: "Ferqui Sunrise canonical survives the chassis-make drop"
+  - id: iveco/wing
+    kind: bus
+    skip_if_kind_absent: true
+    exists: false
+    reason: "Indcar Wing body on Iveco Daily chassis — lives under indcar/wing (renames drop; documented ua evidence loss)"
+  - id: indcar/wing
+    kind: bus
+    skip_if_kind_absent: true
+    availability_includes: [es]
+    reason: "Indcar Wing canonical survives the chassis-make drop"
+
+  # === German data heal (2026-07-25) ==========================================
+  # These pin the repair of the xlsx shared-string leak that published 148
+  # records across 29 makes as bare integers. Full account: NAMING.md §2.1 and
+  # pipeline/lib/xlsx_lite.rb. Presence rows here are the proof the heal landed;
+  # absence rows are the proof the artifacts stayed dead.
+  - id: volkswagen/golf
+    availability_includes: [de, nl, gb]
+    reason: "THE flagship regression: volkswagen/552 WAS the Golf (36,508 DE registrations Jan-May 2026) while volkswagen/golf carried 12 countries and no de. Germany must be present on Germany's best-selling car."
+  - id: audi/a3
+    availability_includes: [de]
+    reason: "audi/89 was the A3 (si[89]); the DE evidence belongs on the nameplate. NB audi/89 itself SURVIVES — NL genuinely registers the B3 Audi 80 as '89' — so this is an evidence move, not an id rename"
+  - id: audi/a5
+    availability_includes: [de]
+    reason: "audi/91 was the A5 (12,808 DE registrations) — heals to the nameplate"
+  - id: seat/ateca
+    availability_includes: [de, es]
+    reason: "seat/468 was the Ateca. PR #1 dropped 468-474 as 'KBA numeric type-codes'; they were SEAT's entire current German lineup (si[468..474] = ATECA, BORN, FORMENTOR, IBIZA, LEON, TAVASCAN, TERRAMAR)"
+  - id: seat/468
+    exists: false
+    reason: "the shared-string index must never publish as a nameplate again — but the RECORD it stood for is real and now lives on seat/ateca (see the row above). Absence here plus presence there is the whole fix."
+  - id: zeekr/neuzulassungen-insgesamt
+    exists: false
+    reason: "KBA's grand-total row ('Neuzulassungen insgesamt') parsed as a Zeekr model and held DE rank 1; the source now skips INSGESAMT/ZUSAMMEN/SONSTIGE rows"
+  - id: mercedes-benz/glc
+    availability_includes: [de]
+    reason: "KBA splices a nameplate to its renamed successor in one cell ('GLK, GLC'); the normalizer keeps the FIRST part, so 16,653 registrations were landing on the GLK, dead since 2015. Resolved in the source's COMMA_MERGED table."
+  - id: mercedes-benz/gle
+    availability_includes: [de]
+    reason: "same temporal-merge class: 'ML-KLASSE, GLE' was landing on the ML (renamed GLE in April 2015)"
+  # AMENDED 2026-08-02 (G-1c, uk_dft 4W Model-column router). NOT a bulk edit to
+  # go green: the thing this row guarded has deliberately changed, and the row's
+  # own author anticipated it in writing — "which the file's Model column would
+  # split". `gb` LEAVES the assertion because the gb half of the residue now has
+  # honest targets; `nz` stays, and so does the refusal to null the stub.
+  - id: mercedes-benz/amg
+    availability_includes: [nz]
+    reason: "AMG is a SUB-BRAND and mercedes() used to publish it as a nameplate (first letter run of 'AMG C 63'); 367 raws / 74,570 registrations pooled here until the 2026-08-01 strip (pipeline#130) sent 16,605 of them to twenty live nameplates. THE GB HALF IS NOW GONE TOO, deliberately: uk_dft's GenModel aggregate 'MERCEDES AMG CLASS' (gb 57,573) turned out to HAVE honest targets — its Model column names them, and all 198 values decompose to 19 already-live records with ZERO ids minted and ZERO unresolvable strings (measured twice independently: aux/research/2026-08-owner-swarm/item11-amg-residue.md §4 and pipeline/tests/test_uk_dft_pools.rb's known-answer case). What is DELIBERATELY RETAINED is the bare 'AMG' rows from nz_nzta/nl_rdw (nz 373), which carry no model string to decompose and still have no honest target; the record keeps ar/ca/es/fi/lu/nl/nz/th/us and is NOT retired. Nulling THOSE would delete real registrations to hide a source-altitude problem, the same posture car/porsche/coupe is held under, and this row remains the tripwire against it."
+  # --- cross-make moves: registers file sub-brands under the type-approval holder
+  - id: cupra/formentor
+    availability_includes: [de, es, fi, nl]
+    reason: "Cupra has no HSN of its own, so KBA files every Cupra under HSN 7593 'SEAT'. moves.yml routes SEAT|Formentor to Cupra; PR #1 had dropped it for want of that mechanism, costing 7,658 German registrations"
+  - id: cupra/born
+    availability_includes: [de]
+    reason: "same HSN mechanism (6,785 DE registrations); cupra/born is the canonical, SEAT never badged a Born"
+  - id: seat/formentor
+    exists: false
+    reason: "the Formentor is Cupra-exclusive; it must never publish under SEAT. Moved, not dropped — the difference is 7,658 registrations of real evidence"
+  - id: genesis/gv60
+    availability_includes: [de]
+    reason: "Genesis rides Hyundai's HSN 8252 in KBA (FZ 6.1 reads 'GV60, GENESIS GV60'), so German registrations arrive under Hyundai; moves.yml routes them to the Genesis marque"
+  - id: hyundai/gv60
+    exists: false
+    reason: "GV60 is a Genesis model — Genesis has its own German retail network (https://www.genesis.com/de/de.html) and is a separate marque"
+  # --- KBA token-stripping and type codes (NAMING.md §7: KBA Modellreihe is a
+  #     normalized Handelsname, not a model name)
+  - id: mg/hs
+    availability_includes: [de]
+    reason: "KBA's 'RX6' is not a model at all — it is the type code for the MG HS/EHS (FZ 6.1 HSN 2180: 'MG RX6;-HS;-EHS;-EHS PHEV')"
+  - id: toyota/bz4x
+    availability_includes: [de]
+    reason: "KBA truncates to 'BZ4'; there is no such model. Official name is bZ4X and the truncation has been in the workbooks since 2023, so it was never a real nameplate"
+  - id: mazda/cx-6e
+    availability_includes: [de]
+    reason: "CX-6 is a REAL new model (CX-6e), NOT a CX-60 truncation: KBA lists CX-6, CX-60 and CX-80 as three separate rows and mazda.de lists the CX-6e. Do not fold it into CX-60."
+  - id: nio/el8
+    availability_includes: [de]
+    reason: "NIO renamed ES6/ES8 to EL6/EL8 for Europe; the catalog already carried EL6, so ES8 folds to EL8 for family consistency"
+  - id: aprilia/atlantic-500
+    kind: motorcycle
+    availability_includes: [fi, nl]
+    reason: "two_wheeler_spacing re-opens word|digit boundaries: raw 'ATLANTIC 500' published as ATLANTIC500 (a string in no source) until 2026-07-25. If this id reverts to atlantic500 the collapse-then-expand rule broke."
+  - id: aprilia/moto-6-5
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "junk?'s litre-displacement rule must stay car/van-only — bikes are sized in cc. Aprilia Moto 6.5 (228 NL regs) was deleted by that rule the moment spacing exposed the decimal."
+  - id: suzuki/burgman-400
+    kind: motorcycle
+    reason: "word|digit reopening + Title Case: was BURGMAN400 (SHOUTING, because case_token skips digit-bearing tokens)"
+  - id: honda/st1300
+    kind: motorcycle
+    reason: "COUNTER-tripwire: a <=3-letter type code must NOT be split. If this becomes st-1300 the >=4-letter boundary test regressed and ~thousands of code names will have been mangled."
+  - make: buerstner
+    kind: car
+    exists: false
+    reason: "drop.yml listed BÜRSTNER and BURSTNER but NL/FI transliterate umlauts (ü→ue), so the resolved make 'Buerstner' matched neither and 20 motorhome floorplan codes published as cars. Guards the transliteration fold in normalizer.rb#make_dropped?."
+  - make: poessl
+    kind: car
+    exists: false
+    reason: "same escape as buerstner: PÖSSL/POSSL listed, resolved make is 'Poessl' (49 records)"
+  - make: niesmann-bischoff
+    kind: car
+    exists: false
+    reason: "same escape: NIESMANN+BISCHOFF and NIESMANN BISCHOFF listed, resolved make is hyphenated (12 records)"
+  - id: talaria/xxx
+    kind: moped
+    availability_includes: [es, fi, nl]
+    reason: "Talaria XXX is a REAL model, not a placeholder — raw 'TL2500, XXX'. Needs the styling.yml XXX pin or it publishes as 'Xxx' and reads as junk; es arrives from the TL2500 fold."
+  - id: talaria/sting
+    kind: moped
+    availability_includes: [fi, nl]
+    reason: "TL3000 is the Sting's type code (raws 'TL3000, STING' n=53). GOTCHA: comma-joined semantics are SOURCE-SPECIFIC — KBA joins predecessor+successor, Talaria joins code+name."
+  - id: honda/honda
+    kind: motorcycle
+    exists: false
+    reason: "make-as-model registry noise; 24 such rows dropped catalog-wide. Kind-blind by design — the same key also clears the moped and car rows."
+  - make: askoll
+    kind: moped
+    exists: false
+    reason: "ALL 179 NL registrations are a literal N/A placeholder, so the make had no identifiable model. Deliberate erasure, recorded in the candidate queue: returns the moment a source emits eS1/eS2/eS3."
+  - id: elmoto/hr-2
+    kind: moped
+    availability_includes: [fi, nl]
+    reason: "Elmoto built exactly one model (HR-2), so the make-as-model row was renamed rather than dropped — this keeps the marque AND names it honestly. Old id moped/elmoto/elmoto is carried in former_ids.yml."
+  - make: can-am
+    kind: motorcycle
+    reason: "Can-Am must survive its moped make-as-model drop: the Spyder and Ryker are genuine L5e trikes. Guards against the kind-blind rename over-reaching."
+  - id: nimbus/750
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "Every Nimbus was a 746cc inline four (Model A/B/C/Sport), so the unidentifiable make-as-model block renames to the honest displacement family rather than guessing 'Model C' — Sherco precedent. If nimbus/nimbus returns, the rename died."
+  - id: unu/scooter
+    kind: moped
+    availability_includes: [nl]
+    reason: "es dropped 2026-11-08 (REL, data#385): es left with the es_dgt window roll, not with the naming. The only es_dgt unu row in the cache 2026-03..09 is one moped UNU | UNU in export_mensual_mat_202606 (the month v2026.10.4 still read); 202607, 202608 and 202609 carry 0 UNU rows, so the fresh window 2026-07..09 has nothing to attach. nl (nl_rdw) is the load-bearing register. Original reason: unu sells exactly one product line, the 'unu Scooter' (unumotors.com), so make+model reads correctly instead of 'unu unu'"
+  - make: jawa-cz
+    kind: motorcycle
+    exists: false
+    reason: "JAWA-CZ is a real 1950s-60s joint-era badge (Jawa + ČZ nationalised into one enterprise in 1949), not a typo — but it merges because its only model (356) ALSO exists under jawa, which is the duplicate-spelling signature. An approval-holder artefact would carry DIFFERENT models (cf. Piaggio carrying Vespa's)."
+  - id: jawa/356
+    kind: motorcycle
+    availability_includes: [fi, nl, nz]
+    reason: "must retain its evidence across the JAWA-CZ make merge"
+  - id: vespa/gts
+    kind: motorcycle
+    availability_includes: [es, fi, lu, nl, nz]
+    reason: "Piaggio->Vespa move must UNION the evidence, not replace it: nz arrives from the moved piaggio/vespa-gts row. RDW files Vespas under merk=PIAGGIO because Piaggio holds the type approval."
+  - id: vespa/sprint-125
+    kind: motorcycle
+    availability_includes: [es, nl]
+    reason: "created under its real marque by the move; was piaggio/vespa-sprint-125"
+  - id: piaggio/vespa-gts
+    kind: motorcycle
+    exists: false
+    reason: "the approval holder must not keep the sub-brand's nameplate. If this returns, either a move stopped firing or a `null` rename is beating it (a null wins by design)."
+  - id: piaggio/vespa
+    kind: motorcycle
+    reason: "DELIBERATELY still under piaggio: the bare brand-as-model row is unresolvable to one Vespa model, exactly like PR #1's `SEAT: Cupra: null`. Kept so the decision stays visible; it is NOT an oversight in the 46-move block."
+  - id: vespa/et4-150
+    kind: motorcycle
+    availability_includes: [fi, nl]
+    reason: "REGRESSION GUARD: moving only the badge-prefixed spelling (fi 'VESPA ET4 150') split this nameplate from its un-prefixed twin (nl 'ET4 150'), leaving two single-source candidates below the >=2-source threshold — the record vanished while the build stayed GREEN. Both spellings must land here."
+  - id: vespa/pk50xl
+    kind: motorcycle
+    availability_includes: [gb, nl]
+    reason: "same split: gb wrote 'PIAGGIO PK50 XL' (25 regs) and nl 'PK50XL' (27) — reuniting them is what gets this published at all"
+  # --- make-merge tripwires (S2W, 2026-07-25) --------------------------------
+  # These guard MAKE merges, which fail differently from model merges: nothing
+  # vanishes at the model level, the make id just silently forks back into two
+  # and every consumer sees the marque twice with half its countries each.
+  - id: zero-motorcycles/sr-f
+    kind: motorcycle
+    availability_includes: [gb, nl, nz]
+    reason: "MERGE GUARD: UK/NZ register the marque as bare 'ZERO', NL/ES/FI as 'ZERO MOTORCYCLES'. gb+nz here proves the ZERO alias is still firing; nl proves the union actually happened rather than the two ids merely coexisting. If gb/nz drop off, `motorcycle/zero/*` has reappeared as a second make."
+  - id: zero/sr-f
+    kind: motorcycle
+    exists: false
+    reason: "the losing side of the same merge. It must stay dead: `zero` is a uniquely collision-prone make string and its former_ids aliases only stay honest while nothing is published under it."
+  - id: zero-motorcycles/xe
+    kind: motorcycle
+    availability_includes: [es, nl]
+    reason: "RDW writes merk 'ZERO MOTORCYCLES' (plural) with handelsbenaming 'ZERO MOTORCYCLE XE' (singular), so the exact prefix strip misses and the first-token fallback leaves 'Motorcycle' in the nameplate. If `zero-motorcycles/motorcycle-xe` returns, the renames.yml lines went inert."
+  - id: e-max/90s
+    kind: moped
+    availability_includes: [fi, nl]
+    reason: "RDW carries BOTH merk spellings (EMAX and E-MAX) for one marque in the same file. Guards the merge AND the rekeyed `E-Max:` renames block: a make display-name change silently orphans rename blocks filed under the old name, which would resurrect `e-max/emax-90s` beside this record."
+  # --- Harley-Davidson convention tripwires (S2W B5 batch 1, 2026-07-25) ------
+  # The two H-D rules pull in OPPOSITE directions, so a single regression can only
+  # be caught by asserting both: codes close up, registered names space out.
+  - id: harley-davidson/fxrs
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "CODE rule: H-D model codes are continuous uppercase (harley-davidson.com model-codes page). Three registry spellings fold here — 'Fxr-S', 'Fxrs' and a published 'F X R S'. If f-x-r-s or fxr-s reappears, a registry re-split the code and the renames went inert."
+  - id: harley-davidson/flhtc
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "same CODE rule, and the nastiest split of the set: 'FL Htc' was published as its own id. Guards against the detector's proposal being applied by mistake — canonical() suggested 'FL Htc' as the canonical form."
+  - id: harley-davidson/fat-boy
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "NAME rule, opposite direction to the codes above: H-D registers 'Fat Boy®' as two words, so fatboy folds into fat-boy. If both ids exist again the batch regressed."
+  - id: harley-davidson/panhead
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "the EXCEPTION that proves no mechanical rule works here: engine-era nicknames (Panhead, Shovelhead, Knucklehead) are ONE word while registered model names are spaced. A rule that got Fat Boy right and this wrong would look correct in aggregate."
+  - id: harley-davidson/sportster
+    kind: motorcycle
+    availability_includes: [nl]
+    reason: "guards the worst false positive available: two registries genuinely publish 'SPORT STER', and find_duplicate_spellings.rb proposed 'Sport Ster' as canonical because it has more tokens. Sportster® is one word."
+  # --- electric-van naming tripwires (S4W, 2026-08-01) ------------------------
+  # The e-prefix fix folds two TRUE DUPLICATE PAIRS and moves three ids. Every
+  # row below asserts a SURVIVOR with the countries the fold had to preserve, so
+  # a regression that re-splits the family (or drops a country on the merge)
+  # fails the build instead of shipping quietly.
+  - id: mercedes-benz/esprinter
+    kind: truck
+    availability_includes: [fi, nl]
+    reason: "lu dropped 2026-10-10 (REL no-vanish, stretch 2026-10-10): lu left with the window roll, not with the fold. lu_snca's only truck-kind (CATEU N2) eSprinter op in the frozen cache is the one 'MERCEDES-BENZ | E SPRINTER' row in lu_delta_202606.xml (= lu_delta_2026-07.xml, md5-identical), the data month v2026.10.0's window 2026-06…2026-08 still read; the fresh window 202607/202608/202609 carries 7 'ESPRINTER' ops, every one M1 or N1 (car/van), 0 N2, and 0 'E SPRINTER' spellings. The fold is intact: renames.yml `E Sprinter: eSprinter` and the former_ids.yml alias truck/mercedes-benz/e-sprinter -> esprinter still fire — nl_rdw bedrijfsauto still carries 'E SPRINTER' N2 n=1 beside 'ESPRINTER' N2 n=1,134. fi (the survivor's 'ESPRINTER'/'eSprinter' rows) and nl (the country BOTH halves carry) are the load-bearing pair; ch/no are attach-only and not pinned. Same disposition as the es/lu/ua rolling-window drops of data#340. Original reason: eSprinter fold: truck/mercedes-benz/e-sprinter ('E SPRINTER' raws, lu+nl) merged here. lu is the country the merge ADDED — if it disappears, the fold regressed or the alias went inert. Mercedes writes eSprinter (mbvans.com)."
+  - id: mercedes-benz/e-sprinter
+    kind: truck
+    exists: false
+    reason: "the retired half of the duplicate pair. It must never republish: a new register spelling that reaches 'E Sprinter' is a curation gap to key, not a second product."
+  - id: maxus/edeliver-9
+    kind: truck
+    availability_includes: [fi, nl]
+    reason: "series_collapse stub fold: truck/maxus/e-deliver AND truck/maxus/edeliver both folded here, and both raws carry the 9. A bare truck/maxus/edeliver* reappearing means the collapse stub is publishing as a nameplate again."
+  - id: maxus/edeliver-9
+    kind: van
+    availability_includes: [fi, nl]
+    reason: "the van half of the same fold (E-Deliver 9 → eDeliver 9). KIND-BLIND rename tripwire: the Maxus keys fire in every kind, so both kinds are asserted."
+  - id: maxus/edeliver-3
+    kind: van
+    availability_includes: [es, fi, lu, nl]
+    reason: "casing fold van/maxus/e-deliver-3 → edeliver-3; all four countries must survive the id move. SAIC MAXUS writes eDeliver 3 (en.saicmaxus.com)."
+  # ── D-1 (2026-08-01): BMW M cars are nameplates, not 3/5-Series trims.
+  #    normalizer.rb#bmw emits M2/M3/M4/M5/M6/M8 and de-spaces a leading
+  #    "M <one digit>". These three rows guard the two halves of that rule and
+  #    the blast radius of the block it added keys to. ──
+  - id: bmw/m3
+    availability_includes: [gb, nl, nz]
+    reason: "D-1 nameplate rule: M3 / M3 COMPETITION M XDRIVE / 'M 3' / 'M-3' all land on car/bmw/m3 (43,401 vehicles, 11 countries). Losing gb means the /^M([234568])\\b/ rule stopped firing; losing nl or nz means the leading-M de-spacing did."
+  - id: bmw/m5
+    availability_includes: [es, fi, nl]
+    reason: "D-1 sibling AND the alias tripwire: car/bmw/m-5 (es,fi,nl) retires into this id via former_ids. All three countries reach it ONLY through the de-spacing of 'M 5'/'M-5' — if any drops out, the fold deleted evidence instead of merging it."
+  - id: bmw/m535i
+    availability_includes: [nl, nz]
+    reason: "The SCOPE guard on the de-spacing, and it has already failed once. renames.yml keys 'M 535'/'M 535 I' to BMW's closed M535i badge; an unscoped /\\AM[\\s-]+(?=\\d)/ rewrites those raws to 'M535 I' BEFORE the rename can match, the key goes inert, and 12 curated vehicles collapse into 5 Series. The lookahead is (?=\\d(?!\\d)) for exactly this reason. Same failure applies to bmw/m635csi."
+  - id: bmw/m1000rr
+    kind: motorcycle
+    availability_includes: [es, nl]
+    reason: "Cross-kind tripwire (NAMING §3): renames are KIND-BLIND, so any future key added to the BMW block can reach the motorcycle catalogue. M1000RR is the M-named bike most likely to be caught by a careless M-prefix key."
+  # ── G-1 RESIDUAL (2026-08-01): uk_dft gains a DESIGNATION rescue, so a Model
+  #    string whose digits are an INDEX rather than a capacity ("MT-07",
+  #    "YZF-R1") no longer falls back to the bare GenModel stub. These rows
+  #    assert that gb evidence ARRIVED on the real nameplates — the whole point
+  #    of the change — and they are the tripwire if the rescue regresses. ──
+  - id: yamaha/mt-07
+    kind: motorcycle
+    availability_includes: [gb, nl, nz]
+    reason: "G-1 residual: 9,194 gb vehicles reach MT-07 only through the designation rescue. Before it, TW_NAMEPLATE read 'MT-07' as family 'MT-' + capacity 7, failed TW_CC_RANGE and pooled them on the gb-only stub motorcycle/yamaha/mt (removed, manifested). Losing gb here means the rescue stopped firing and 27,971 UK vehicles went back to one decile-1 stub."
+  - id: yamaha/mt-09
+    kind: motorcycle
+    availability_includes: [gb, nl, nz]
+    reason: "Largest single beneficiary at 11,474 gb vehicles. Same rescue, same failure mode as mt-07."
+  - id: yamaha/yzf-r1
+    kind: motorcycle
+    availability_includes: [gb, nl, nz]
+    reason: "The OTHER half of the rescue and a distinct code path: 'YZF-R1' does not match TW_NAMEPLATE AT ALL (family 'YZF-R' then a SINGLE digit, and the pattern needs \\d{2,4}), so it took the early `or return count_fallback` exit. 8,633 gb vehicles. If mt-07 keeps gb but this row loses it, the non-match branch stopped sharing the rescue path — which is exactly the bug this change shipped with and fixed."
+  - id: yamaha/yzf
+    kind: motorcycle
+    availability_includes: [gb, nl]
+    reason: "The stub that SURVIVES, deliberately. 24,411 gb vehicles remain on it because 'YZF R125'/'YZF R6' write the index after a SPACE, which the designation rule does not cover (dossier C-3, filed). This row exists so the residual is visible: if it ever hits zero, someone widened the rule and owes yamaha/yzf a disposition."
+  # ── TMAX COLLAPSE (2026-09-05, owner ruling OPTION 2). Four ids became one,
+  #    and this block is the pair the ruling asked for: the union must ARRIVE
+  #    on the survivor, and the displacement spellings must not come back.
+  #    `exists: false` is the load-bearing half — an `_includes` row cannot say
+  #    "and the wrong name must never return", and two of these three ids were
+  #    MINTED by our own §A fold and published in 2026.08.2, so the failure mode
+  #    is re-minting, not merely regressing. ──
+  - id: yamaha/tmax
+    kind: motorcycle
+    availability_includes: [es, fi, gb, lu, nl, nz, th, ua]
+    reason: "THE UNION ASSERTION. Control build had the eight countries split across four ids — tmax [gb,nl,nz,ua] + tmax-500 [es,fi,gb,lu,nl,nz,ua] + tmax-530 [es,fi,lu,nl] + tmax-560 [es,fi,gb,lu,nl,nz,th] + xp530e-a [es,fi,nl]. The collapse must MERGE them, not move them: every one of the eight arrives here or a key went inert. th is the fragile one — it arrives only via the th_dlt raw 'TMAX TECH MAX' (n=184), so losing th means the Tech-Max-as-trim reading regressed."
+  - id: yamaha/tmax-500
+    kind: motorcycle
+    exists: false
+    reason: "Retired by the owner ruling: 'TMAX 500' has never existed in any market in any spelling (audit S-4, Yamaha EU PDP + JP lineup + manual covers). If it returns, a raw spelling is reaching the old value — most likely a casing pin re-targeted at a key rather than at the final value, which is how this id survived the first fold."
+  - id: yamaha/tmax-530
+    kind: motorcycle
+    exists: false
+    reason: "MINTED by our own §A fold and published in 2026.08.2 — which is why it needs an absence tripwire rather than just an alias. Japan writes the displacement CLOSED (TMAX530); that JP-market spelling is recorded as a note, never as an id."
+  - id: yamaha/tmax-560
+    kind: motorcycle
+    exists: false
+    reason: "Also minted by the §A fold and published in 2026.08.2. Yamaha Europe's product page is titled 'TMAX' and the string '560' does not appear on it; Tech Max is a trim."
+  # ── D-2 (2026-08-02): Opel's battery-electric line becomes its own
+  #    nameplates, following data/review/citroen-e-prefix-verdict.md. The split
+  #    is a NORMALIZER pin (ELECTRIC_NAMEPLATES) because collapse_variant's
+  #    -[A-G] generation strip runs BEFORE renames, so nothing in overrides/
+  #    could reach those rows. Renames are make-scoped but KIND-BLIND (NAMING
+  #    §3) and the pin fires on car AND van, so both kinds are asserted. ──
+  - id: opel/combo-electric
+    kind: van
+    availability_includes: [nl, fi, lu]
+    reason: "D-2, the largest operation: 2,324 vehicles across nl_rdw 2,233 / fi_traficom 85 / lu_snca 6 split off van/opel/combo. If this row fails, the ELECTRIC_NAMEPLATES pin stopped firing and the -[A-G] strip folded Combo Electric back onto the ICE van."
+  # 2026-11-09: `de` REMOVED from this van row and asserted on the car twin below
+  # instead. DE KBA FZ 10.1 is an all-M1 table; de_kba_fz10.yml now routes COMBO
+  # to `car` because car/opel/combo publishes (passenger_variants.yml, gate PASS
+  # es 459 M1 = 41.5%). The DE evidence MOVED, it was not lost (DECISIONS.md
+  # availability-removal rule) — the car row is the proof.
+  - id: opel/combo
+    kind: car
+    availability_includes: [de, es]
+    reason: "Passenger Combo (Combo Life) in kind car: de is the KBA FZ 10.1 M1 COMBO row that used to sit on the van record (de_kba_fz10.yml flip, 2026-11-09); es is the ES-TRIM FOLDS (`Combo 100 Cv 1.5 Td S` …). If de leaves BOTH Combo records, the flip went inert"
+  - id: opel/combo
+    kind: van
+    availability_includes: [es, fi, gb, lu, nl]
+    reason: "…and the ICE Combo must lose NO country to that split. Measured control-vs-treatment at (country, SOURCE) level: the same six (country, source) pairs before and after, 27,529 -> 25,205 vehicles. de/gb are the proof of no over-reach — neither KBA's Modellreihe nor DfT's GenModel ever writes a -E suffix. (2026-11-09: de moved to car/opel/combo with the KBA COMBO kind_map flip; gb remains the proof here.)"
+  - id: opel/ampera-e
+    # es DROPPED 2026-08-18 — EXPIRY, not regression, and `ua` still carries the
+    # tripwire this row exists for. Measured in cache/es_dgt_2026*.txt: the exact
+    # string AMPERA-E appears in 202604 ONLY (2 rows); 202603/05/06/07 are zero,
+    # and DGT serves a rolling three-month window now standing at 05-07. The
+    # record is LIVE on fi,nl,ua. THE TRAP THIS ROW SHOULD WARN THE NEXT READER
+    # ABOUT: bare AMPERA is present in EVERY month (8/5/2/2/10) — that is
+    # car/opel/ampera, the range-extender, a different nameplate, and grepping it
+    # yields a confident wrong answer. The reason text below still stands as the
+    # record of why es and ua were the tripwire; ua alone now proves the pin fires.
+    availability_includes: [nl, fi, ua]
+    reason: "D-2 closes the cross-repo lockstep item filed in aux dossier-citroen-opel §5.1: the 2,856 AMPERA-E vehicles finally reach the Ampera-e record instead of car/opel/ampera. es and ua are NEW here and are the tripwire — they only arrive if the pin fires. Display must read 'Ampera-e' (overrides/styling.yml AMPERA-E pin), not 'Ampera-E'."
+  - id: opel/ampera
+    availability_includes: [fi, nl, ua]
+    reason: "es dropped 2026-10-02 (data#340 sweep): es_dgt counts only the last 3 months of NEW registrations and carried 2 Amperas in the 2026-09-12 build, for a car out of production since 2015 — the pin would fire on attrition, not on the D-2 split; fi/nl/ua still prove the split shed no ICE country. Original reason: …and the Volt-based Ampera EREV keeps all four countries after shedding those 2,856 vehicles (4,983 -> 2,127). Every one of the four still has non-electric raws: es 'OPEL AMPERA'/'AMPERA', fi 'AMPERA' x726, nl 'AMPERA' x1,365, ua 'AMPERA' x25."
+  - id: opel/mokka-electric
+    availability_includes: [ua, fi]
+    reason: "D-2: 22 vehicles, ua_mvs 21 + fi_traficom 1 — a TWO-SOURCE record, which is why it publishes while its Vauxhall twin does not. Mokka has no generation letter series at all (Mokka / Mokka X / Mokka), so -E here cannot be a generation."
+  - id: opel/mokka
+    availability_includes: [de, es, fi, ie, lu, nl, nz, ua]
+    reason: "…and the ICE Mokka keeps all eight countries: ua survives on 'MOKKA' x132 + 'MOKKA X' x10 after the 21 MOKKA-E vehicles leave."
+  - id: vauxhall/mokka
+    availability_includes: [gb, ua]
+    availability_excludes: [nz]
+    reason: "DECLARED EVIDENCE LOSS, NAMING §2 subset check. car/vauxhall/mokka published gb|nz|ua, and its ONLY nz row was nz_nzta 'VAUXHALL MOKKA-E' x1 — a Mokka Electric. After the split nz moves to car/vauxhall/mokka-electric, which is single-source at 1 vehicle and therefore stays a CANDIDATE, so nz leaves the published catalog. That is the correct reading (the ICE Vauxhall Mokka has no nz evidence) but it is a loss, so it is asserted in BOTH directions: gb/ua must stay, nz must not silently come back via a re-merge."
+  - id: opel/corsa
+    availability_includes: [de, es, fi, gb, ie, lu, nl, nz, ua]
+    reason: "…and the ICE Corsa keeps all nine countries, unchanged by D-2. This is the volume tripwire for the negative ruling: CORSA is NOT in the -E pin (nl_rdw 32,533 CORSA-E first-register 2014-2019 = the ICE generation E), so those 37,332 vehicles stay here. Since 2026.11.3 the SPELLED-OUT form (CORSA [GS|EDITION] ELECTRIC, es_dgt 2020+ BEV rows, owner ruling 2026-11-10) routes to opel/corsa-electric; that id may now exist, and the two exists:false rows that guarded the -E reading were retired with this note. Any drop HERE still means someone added CORSA to the -E pin."
+  # THE COLLISION TRIPWIRE, narrowed to what it guards (data#340, coordinator
+  # ruling 1 of 2026-10-02). The row used to pin `es` and `lu`, whose only
+  # Kadett evidence is a ROLLING-WINDOW source (es_dgt = last 3 months of NEW
+  # registrations, 1 vehicle in the 2026-09-12 build; lu_snca = last 3 months of
+  # register operations, 10). A 1984-91 car's presence there is attrition noise,
+  # and it fired on 2026-09-21/28 with no fragmentation anywhere. The stock
+  # registers (fi 764, gb 385, nl 6,653, nz 12, ua 490 vehicles) carry the
+  # positive half; the six `exists: false` rows below carry the negative half.
+  # The validator has no glob, so the negative ids are the EXACT ids each
+  # failure mode would mint (normalizer.rb collapse_variant):
+  #   - KADETT added to ELECTRIC_NAMEPLATES  -> car/opel/kadett-electric
+  #   - the `-[A-G]` strip narrowed/dropped    -> car/opel/kadett-a..kadett-e
+  #     (Kadett generations A 1962 to E 1991; "Kadett F" was sold as Astra F).
+  # A literal kadett-[a-g]* glob would be WRONG: car/opel/kadett-gt-e (the
+  # Kadett GT/E, es+nl) is a legitimate published id that starts with "g".
+  - id: opel/kadett
+    availability_includes: [fi, gb, nl, nz, ua]
+    reason: "THE COLLISION TRIPWIRE. -E is also Opel's generation letter (Kadett E, 1984-91). If Kadett ever fragments into kadett-e*, someone widened ELECTRIC_NAMEPLATES or narrowed the -[A-G] class instead of using the closed product table. Pins only STOCK registers: es/lu were dropped 2026-10-02 (data#340) because their only Kadett source is a rolling window that sees a 1980s car by chance."
+  - id: opel/kadett-a
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: 'KADETT-A' is Kadett generation A, and collapse_variant's -[A-G] strip must fold it into car/opel/kadett. If this id exists, the generation-letter class was narrowed or bypassed (data#340)."
+  - id: opel/kadett-b
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: 'KADETT-B' is Kadett generation B, and collapse_variant's -[A-G] strip must fold it into car/opel/kadett. If this id exists, the generation-letter class was narrowed or bypassed (data#340)."
+  - id: opel/kadett-c
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: 'KADETT-C' is Kadett generation C, and collapse_variant's -[A-G] strip must fold it into car/opel/kadett. If this id exists, the generation-letter class was narrowed or bypassed (data#340)."
+  - id: opel/kadett-d
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: 'KADETT-D' is Kadett generation D, and collapse_variant's -[A-G] strip must fold it into car/opel/kadett. If this id exists, the generation-letter class was narrowed or bypassed (data#340)."
+  - id: opel/kadett-e
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: 'KADETT-E' is Kadett generation E, and collapse_variant's -[A-G] strip must fold it into car/opel/kadett. If this id exists, the generation-letter class was narrowed or bypassed (data#340)."
+  - id: opel/kadett-electric
+    exists: false
+    reason: "COLLISION TRIPWIRE, negative half: KADETT must never enter ELECTRIC_NAMEPLATES — there was never an electric Kadett; 'KADETT-E' is the 1984-91 generation E. If this id exists, someone widened the closed product table (data#340)."
+  - id: opel/rekord
+    availability_includes: [fi, gb, nl, nz]
+    reason: "Same collision, second nameplate (Rekord E, 1977-86; the corpus also carries 'RECORD-E', folded by renames.yml `Record: Rekord`). ua dropped 2026-10-02 (data#340 sweep): its only ua source is ua_mvs, a year-to-date window of register operations (33 vehicles in the 2026-09-12 build, ~4/month, and the window resets every January) — attrition noise for a car out of production since 1986. The four stock registers carry the tripwire."
+  - id: opel/rocks-e
+    kind: moped
+    availability_includes: [nl]
+    reason: "es dropped 2026-11-08 (REL, data#385): es left with the es_dgt window roll, not with the kind. es_dgt carried ONE moped OPEL | ROCKS-E row in the cache 2026-03..09, in export_mensual_mat_202606; 202607, 202608 and 202609 carry 0, so the fresh window 2026-07..09 has nothing to attach. nl (nl_rdw, decile 1) is the load-bearing register; ch (ch_tg) is presence-only and not pinned. Original reason: D-2 leaves Rocks-e alone: classify only calls collapse_variant for car and van, and every Rocks-e row is moped, so the nameplate survives on its KIND. ROCKS is nonetheless in ELECTRIC_NAMEPLATES as an armed tripwire for PROPOSAL-kind-boundary.md Q2 — the day L6e/L7e move to car, 4,352 registrations would otherwise fold to a phantom car/opel/rocks and orphan the `Rocks-E Cargo: Rocks-E` rename."
+
+
+  # ── Mercedes-Benz residual §A.1 + §A.4.1 (S4W, 2026-08-02) ──────────────────
+  # The bus O-number folds cross a DATE BOUNDARY (pre-1994 O-numbers ARE the
+  # nameplate; from 1994 the name is), so both sides need a tripwire: the
+  # survivors that must GAIN, and the pre-1994 numbers that must STAY.
+  - id: mercedes-benz/citaro
+    kind: bus
+    availability_includes: [es, fi, lu, nl, ua]
+    reason: "O 530 / O 530 G / O 530 L fold here. The register attests it in both directions (o530 held 'O 530 CITARO', citaro holds 'CITARO O530 G') and Mercedes lists Citaro/K/G/LE/hybrid as variants of one model. es and ua arrive ONLY via the folded O-number ids — if either disappears, a key went inert or the fold regressed."
+  - id: mercedes-benz/tourino
+    kind: bus
+    availability_includes: [fi, nl]
+    reason: "ua dropped 2026-10-02 (data#340 sweep): ua_mvs is a year-to-date window of register operations (5 vehicles in the 2026-09-12 build) and ua is not the load-bearing country of this row. Original reason: nl is the country the O 510 fold ADDS (it had fi+ua only). This is the block's lowest-confidence key — marque confirmation was never obtained, only three register spellings of 'O 510 TOURINO' — so it is the one most worth watching."
+  - id: mercedes-benz/o303
+    kind: bus
+    availability_includes: [fi, nl, nz]
+    reason: "ua dropped 2026-10-02 (data#340 sweep): ua_mvs is a year-to-date window of register operations (9 vehicles in the 2026-09-12 build, ~1/month) for a pre-1994 coach; nz (stock register) still proves the digit-zero merge happened. Original reason: nz and ua arrive from the digit-zero spelling (bus/mercedes-benz/0303, raws 'BENZ 0303', '0303/3 MAJESTIC') and the bare '303'. O 303 is PRE-1994 and keeps its type number by Mercedes' own account — this row asserts both halves at once: the merge happened AND the number survived."
+  - id: mercedes-benz/o405
+    kind: bus
+    reason: "The control half of the date boundary. O 405 (nl first registrations 1988-1997) is pre-1994 and has no nameplate; it must NEVER be folded onto a named coach. If this record disappears, someone widened the O-number rule past 1994."
+  - id: mercedes-benz/o530
+    kind: bus
+    exists: false
+    reason: "The retired half of the Citaro fold. A new register spelling that reaches 'O530' is a curation gap to key, not a second product."
+  - id: mercedes-benz/sprinter
+    kind: van
+    availability_includes: [de, es, fi, gb, lu, nl, th]
+    reason: "KIND-BLIND TRIPWIRE for `Transfer: Sprinter`. That key fires in car+van+truck+bus; it is intended for the bus-kind minibus range only, and no other Mercedes record in any kind produces 'Transfer' today. If the van Sprinter's country set moves, the key reached a kind it was not measured against."
+  - id: mercedes-benz/marco-polo
+    kind: car
+    availability_includes: [es, fi, lu, nl]
+    reason: "The Marco Polo respell: mercedes() truncated 'MARCO POLO' to its first letter-run, exactly as it did for AMG (pipeline#130). All 1,044 registrations behind the old id read MARCO POLO, so all four countries must arrive intact on the minted id."
+  - id: mercedes-benz/marco
+    kind: car
+    exists: false
+    reason: "The truncation must never publish as a nameplate again. Presence here plus presence on marco-polo is the whole fix."
+  - id: vdl/midcity
+    kind: bus
+    availability_includes: [fi, gb, nl]
+    reason: "bus/mercedes-benz/midcity moves here (raw 'VDL MidCity' names the marque; NAMING §1 makes the bodybuilder the make in bus). Both of its pairs were already on this record, so the countries must not change — a change means the move landed somewhere else."
+
+  # ── Lancia body-word 92 §FOLD (S4W, 2026-08-02) ─────────────────────────────
+  # `car/lancia/coupe` was adjudicated three times: NULL (body-word dossier),
+  # KEEP-then-FW_POOLS (refuted and retracted), and now FOLD. All four rows
+  # below exist so a fourth pass cannot re-open it without tripping something.
+  - id: lancia/coupe
+    exists: false
+    reason: "The retired half of the fold. 79 veh (gb 61 uk_dft GenModel 'LANCIA COUPE'; nz 18 nz_nzta 'COUPE'/'COUPE V.X') are Beta Coupés. If this record returns, either the `Coupe: Beta` key went inert or a register grew a new spelling that needs keying — NOT a second product."
+  - id: lancia/beta
+    availability_includes: [fi, gb, nl, nz]
+    reason: "ua dropped 2026-10-02 (data#340 sweep): its only ua source is ua_mvs (year-to-date register operations; 1 vehicle in the 2026-09-12 build) for a 1972-84 car — attrition noise, and ua is not in the folded id's {gb,nz}, so the superset assertion does not need it. Original reason: The surviving half. Its country set is a strict SUPERSET of the folded id's {gb,nz}, which is why the fold loses no evidence; if any of the five drops, the fold moved evidence instead of merging it."
+  - id: lancia/hpe
+    availability_includes: [gb, nz]
+    reason: "THE NEIGHBOUR THAT MUST NOT MOVE. The Beta HPE was 'renamed the H.P.Executive (without the Beta) from 1979' (https://en.wikipedia.org/wiki/Lancia_Beta) — a DOCUMENTED de-Beta rename, which the Coupé does not have. That asymmetry is the whole reason one folds and the other does not; if hpe ever disappears, someone generalised the Coupé fold past its evidence."
+  - id: lancia/fulvia
+    availability_includes: [fi, gb, nl, nz]
+    reason: "KIND/AMBIGUITY TRIPWIRE. The dossier's NULL argument was that a bare 'COUPE' could be a Fulvia/Gamma/2000 coupé. It is not — NZTA writes the nameplate for those (GAMMA COUPE, FLAVIA COUPE, 2000 COUPE HF; 42 bare FULVIA rows, zero FULVIA COUPE) — but if Fulvia's nz evidence ever moves when a Coupé key changes, that premise broke."
+  # ── RULING 5 (ENR4, 2026-10-02): Omoda 5 / Omoda E5 are TWO nameplates — the BEV keeps its own record (owner directive NEGOTIATION.md:22250 "no electric line ever folds into its ICE sibling"; D-2 16829; Opel Electric ruling 17464-17476). Measured control (#346 head 17a65e4) vs treatment, frozen car build: id diff EMPTY, FAIL set identical, pairs lost 1 / gained 5.
+  - id: omoda/omoda-e5
+    availability_includes: [es, gb, nl, nz, th]
+    reason: "RULING 5. The BEV gathers every register spelling of itself: gb uk_dft 'OMODA E5'; es/nl/lu 'OMODA5 EV' (repointed from Omoda 5; lu is real but not pinned — 0-3 rows a month in a 3-month window, the ruling-1 rolling-window lesson); th th_dlt 'C5 EV Long Range Max/Ultimate/Plus/Dynamic' (Omoda Thailand sells the C5 ONLY as the BEV, https://www.omodajaecoo.co.th/th/model/new-omoda-c5-ev); nz nz_nzta bare 'E5'. If any of es/nl/lu/th drops back, an EV key was folded into the ICE Omoda 5 again — read the ruling before 'fixing' it."
+  - id: omoda/omoda-5
+    availability_includes: [de, es, gb, lu, my, nl, nz]
+    availability_excludes: [th]
+    reason: "RULING 5, DECLARED EVIDENCE MOVE. car/omoda/omoda-5's ONLY th evidence was th_dlt 'C5 EV Long Range Max' x1,495 — a battery-electric car (Thailand has no petrol C5). That pair now belongs to omoda-e5, so th must NOT come back here via a re-merge. es/nl/lu keep their petrol/HEV rows. de (KBA series '5') and my (JPJ 'Omoda 5' with fuel electric) cannot split the EV by name and stay here — the accepted residual, stated in the PR."
+  # ── UK truck-kind coachbuilder truncation (2026-10-03, S4W/COV-2). The Autotrail/Rollerteam rename keys are
+  # KIND-BLIND (NAMING.md §3), so every kind they can touch is asserted, and the truncated stubs must never return.
+  - id: fiat/auto-trail
+    kind: truck
+    availability_includes: [gb]
+    reason: "HGV-body Auto Trail motorhomes (uk_dft 'FIAT AUTO TRAIL', 5,514 gb 2026 Q2) — routed by uk_dft GENMODEL_REFILE + the Autotrail rename. Missing = the routing or the rename went inert and the rows fell back to the truncated stub."
+  - id: fiat/auto-trail
+    kind: van
+    availability_includes: [gb]
+    reason: "the van half (LGV rows) must be untouched by the kind-blind Autotrail key."
+  - id: fiat/roller-team
+    kind: truck
+    availability_includes: [gb]
+    reason: "HGV-body Roller Team motorhomes (uk_dft 'FIAT ROLLER TEAM', 554 gb) — same mechanism as fiat/auto-trail (truck)."
+  - id: fiat/roller-team
+    kind: van
+    availability_includes: [gb]
+    reason: "the van half must be untouched by the kind-blind Rollerteam key."
+  - id: fiat/auto
+    kind: truck
+    exists: false
+    reason: "series_collapse truncation of 'Auto Trail' (and it also swept 35 Auto-Sleepers HGV rows). Retired with an alias to truck/fiat/auto-trail; it must never republish."
+  - id: fiat/roller
+    kind: truck
+    exists: false
+    reason: "series_collapse truncation of 'Roller Team'. Retired with an alias to truck/fiat/roller-team; it must never republish."
+  - id: fiat/roller-team
+    kind: car
+    availability_includes: [nl]
+    reason: "the car kind is the one the kind-blind Rollerteam key ACTUALLY touches (nl 'FIAT ROLLERTEAM' camper registered as a car). The record publishes because the truck twin (554) drops van's cross-kind share to 89.5% (<97%), not because of the key; if nl vanishes here the key went inert or a prune re-engaged."
+  # --- Germany N1 (de_kba_nfz: KBA FZ 2.8 / FZ 4.8, presence-only, attach-only) ---
+  - id: citroen/jumper
+    kind: van
+    availability_includes: [de]
+    reason: "N1-only nameplate with no M1 version in FZ 10: its `de` comes from de_kba_nfz ('CITROEN (F) | JUMPER', 16,922 Lkw at 2026-01-01). If de vanishes, the Lkw source stopped resolving or stopped running."
+  - id: peugeot/partner
+    kind: van
+    availability_includes: [de]
+    reason: "Resolved through by_trade_name twin rows ('STELLANTIS (F) | Doblo,Partner,Rifter,Berl', 9,737 Lkw in 2025) and PEUGEOT (F)'s own rows — tripwire for the explicit-target tier."
+  - id: peugeot/vivaro
+    kind: van
+    availability_excludes: [de]
+    reason: "'PEUGEOT (F) | SCUDO,VIVARO,EXPERT' is the Opel Vivaro twin on Peugeot's approval; by_trade_name sends it to opel/vivaro. If de appears HERE, the explicit tier stopped overriding the holder-marque default."
+  - id: mercedes-benz/atego
+    kind: truck
+    availability_includes: [de]
+    reason: "by_model routes ATEGO to the truck kind ('DAIMLER (D) | Atego', 5,757 Lkw); without the route the name is only offered to van, where no record exists."
+  - id: mercedes-benz/citaro
+    kind: bus
+    availability_includes: [de]
+    reason: "FZ 2.8 Kraftomnibusse ('EVOBUS | Citaro…', 8,162 buses) routed to Mercedes-Benz by marque_by_name. If de vanishes, the bus column or the name tier broke."
+  - id: alfa-romeo/giulietta
+    availability_includes: [de]
+    reason: "FZ 2.2 Pkw fleet: 'FCA (I) | ALFA GIULIETTA' (17,474) resolves through name_marques ALFA. Tripwire for the leading-marque tier."
+  - id: bmw/cooper
+    availability_excludes: [de]
+    reason: "FZ 2.2 lists MINI's Cooper under the BMW holder; marque_by_name sends it to mini/cooper. If de appears on bmw/cooper the name tier stopped winning over the holder default."
+  # ── 2026.11.7 encyclopedia fixes ──
+  - id: aixam/500
+    kind: car
+    body_types_include: [hatchback, pickup]
+    reason: "body_types.yml secondary: the 500.4/500.5 Pick-Up is a body of car/aixam/500 (owner ruling 2026-11-11). If pickup disappears, the secondary-body layer stopped being read."
+  - id: datsun/1200
+    kind: car
+    body_types_include: [sedan]
+    reason: "The register's plain Datsun 1200 is the B110 saloon; the coupé is its own trade name. Was published as coupe until 2026.11.7."
+  - id: nissan/datsun-fairlady
+    kind: car
+    exists: false
+    reason: "moves.yml Nissan|Datsun Fairlady -> Datsun|Fairlady; former_ids keeps the old id resolving."
+  - id: datsun/fairlady
+    kind: car
+    availability_includes: [nl, nz]
+    reason: "Successor of nissan/datsun-fairlady must keep its countries."
+  - id: holden/rodeo
+    kind: car
+    body_types_include: [pickup]
+    reason: "AU ute routed van→car in 2026.11.7 (kind_maps/au_bitre.yml); a new attested record must not ship with the default hatchback body."
+  - id: holden/apollo
+    kind: car
+    body_types_include: [sedan, wagon]
+    reason: "The Holden Apollo (a rebadged Camry) was a sedan and wagon; a new attested record must not ship with the default hatchback body."

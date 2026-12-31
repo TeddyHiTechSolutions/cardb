@@ -1,0 +1,818 @@
+# models/moves.yml — CROSS-MAKE model moves.
+#
+# Shape:  "<Make>|<Model>": "<TargetMake>|<TargetModel>"
+#
+# WHY THIS FILE EXISTS. Several national registers put the TYPE-APPROVAL HOLDER
+# in the make column rather than the marque, because "make" is derived from a
+# manufacturer key printed on the registration document. Germany's KBA assigns
+# `Marke` from the HSN (Herstellerschlüsselnummer):
+# https://www.kba.de/DE/Statistik/Fahrzeuge/Marken_Hersteller/markenHersteller_node.html
+#
+# A rename cannot fix this (the correct nameplate lives under a different make)
+# and a `null` drop throws away real registration evidence. Before this file
+# existed the only options were "publish it under the wrong marque" or "delete
+# it", and the second is what PR #1 chose for the German Cupras — ~26,500
+# registrations.
+#
+# RULES (all three cost someone a red test or a bad merge, so they are load-bearing):
+#   1. Keys are POST-rename, POST-casing pairs, exactly like rename keys.
+#      "Hyundai|GV70", never "Hyundai|Gv70" — a wrong-form key is silently inert.
+#   2. A `null` rename in renames.yml BEATS a move, by design (an explicit drop
+#      is a stronger statement than a routing rule). Retiring a null and adding
+#      the move must therefore happen in the SAME change.
+#   3. Only move when the register is unambiguously filing ONE marque's model
+#      under another. Do NOT move a row that POOLS two marques' models — see the
+#      SEAT Leon/Ateca note below.
+
+# ── Cupra registered under SEAT (KBA HSN 7593 "SEAT (E)") ────────────────────
+# Cupra has no HSN of its own, so every Cupra in Germany is filed as a SEAT.
+# Verified in KBA FZ 6.1 (HSN/TSN → Handelsname, 1 Jan 2024): HSN 7593 rows read
+# 'FORMENTOR', 'BORN', 'CUPRA ATECA,ATECA', 'CUPRA LEON'.
+# https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ6/fz6_2024.xlsx
+# Each target already exists on the Cupra side, so these are pure re-attachments.
+"SEAT|Formentor": "Cupra|Formentor"   # Cupra-exclusive since 2020 (first Cupra-only model); 7,658 DE registrations Jan-May 2026
+"SEAT|Born": "Cupra|Born"             # Cupra Born, never badged SEAT (https://www.cupraofficial.com/cars/born); 6,785 DE
+"SEAT|Tavascan": "Cupra|Tavascan"     # Cupra Tavascan (https://www.cupraofficial.com/cars/tavascan); 6,009 DE
+"SEAT|Terramar": "Cupra|Terramar"     # Cupra Terramar (https://www.cupraofficial.com/cars/terramar); 6,016 DE
+"SEAT|Raval": "Cupra|Raval"           # CUPRA Raval, premiered 2026-04-09, built at Martorell (https://www.cupraofficial.com/cars/raval); 44 DE
+# NOT moved, deliberately: KBA's `SEAT/LEON` and `SEAT/ATECA` rows POOL the SEAT
+# and Cupra versions of one nameplate (FZ 6.1 shows 'CUPRA LEON' and
+# 'CUPRA ATECA,ATECA' under the same HSN). Moving them would hand SEAT's own
+# volume to Cupra; splitting is impossible from an aggregate row. They stay with
+# SEAT, which is where the majority of the volume belongs.
+
+# ── Genesis registered under Hyundai (KBA HSN 8252 "HYUNDAI MOTOR (ROK)") ────
+# Genesis is a separate marque with its own German retail network
+# (https://www.genesis.com/de/de.html) but has no HSN, so KBA files it under
+# Hyundai. FZ 6.1 HSN 8252 rows read 'GV60, GENESIS GV60', 'GV70, GENESIS GV70',
+# 'G80, GENESIS G80,GENESIS', 'G90,GENESIS G90'. FZ 10.1 has no GENESIS make row.
+# All four targets already exist under the genesis make.
+"Hyundai|GV60": "Genesis|GV60"        # Genesis GV60 EV; 206 DE registrations Jan-May 2026
+"Hyundai|GV70": "Genesis|GV70"        # covers the ICE GV70; the EV is catalogued as "Electrified GV70"; 132 DE
+"Hyundai|G80": "Genesis|G80"          # 5 DE
+"Hyundai|G90": "Genesis|G90"          # 1 DE — not in the official German lineup (EV-only there), so almost certainly an import; the marque is Genesis either way
+
+# ── Cupra models written with the marque IN the model string ─────────────────
+# NL/NZ registries emit "SEAT" + "CUPRA LEON"/"CUPRA ATECA". Unlike KBA's bare
+# `LEON`/`ATECA` rows (which POOL the SEAT and Cupra versions and therefore stay
+# with SEAT), these strings name the marque explicitly, so they can be routed
+# without ambiguity. PR #1 dropped them for want of this mechanism; the moves
+# recover that evidence.
+
+# NOT MOVABLE, and worth knowing why: NL/NZ emit "SEAT" + "CUPRA LEON", but the
+# make-prefix strip removes the embedded brand BEFORE moves run, so the row
+# arrives as "Leon" — indistinguishable from a genuine SEAT Leon. A move keyed
+# "SEAT|Cupra Leon" is unreachable (proved by test_override_key_reachability),
+# and moving a bare "SEAT|Leon" would hand SEAT`s own volume to Cupra. Recovering
+# these needs the prefix strip to preserve what it stripped, which is a
+# normalizer change, not a curation one. Filed rather than guessed.
+# ── SUB-BRAND FILED UNDER ITS PARENT MAKE (2026-10-02, S4W/COV) ───────────────────
+# NAMING.md §8: "A sub-brand in the make column is a MOVE, not a drop" — the marque
+# wins (SEAT|Formentor -> Cupra precedent above). Malaysia JPJ writes CHERY | JAECOO J7,
+# NZ writes GREAT WALL | HAVAL H6, etc., so the catalog published a duplicate id under the
+# parent beside the marque's own id. Keys are the PRODUCED form (probed with classify);
+# targets are the live display names. Retired parent ids carry cross-make former_ids aliases.
+# NOT moved (owner call): Great Wall|Ora 03 / Ora Funky Cat (14 veh) — GWM itself now sells
+# "ORA 03" as a model under the GWM brand, and the only source for 03 = Good Cat is press.
+"Chery|Jaecoo J7": "Jaecoo|Jaecoo 7"            # 15325 veh my -> car/jaecoo/jaecoo-7; MY J7 4500x1865x1680 wb 2672 = UK JAECOO 7, J7 PHEV = JAECOO 7 SHS-P; https://jaecoo.co.uk/jaecoo-7/ (accessed 2026-10-02) [manufacturer for the UK page (opened directly); the Malaysian dimensions/name are from motoring press (wapcar, zigwheels.my, carexpert) via the search index only — the identity rests on the dimensional match; I-11 fix]
+"Ora|5 SUV": "Ora|Ora 5"           # REKEYED 2026.11.6 (was "Ora|Gwm Ora 5 SUV"): the parent-make echo rule now strips "GWM ORA" from the il raw "GWM ORA 5 SUV", so the produced string is "5 SUV". Original note: 1559 veh il (il_mot, attach-only; Hebrew make "אורה" aliases to Ora) -> car/great-wall/ora-5; the owner call above keeps Ora models under Great Wall (ora-03, ora-07, ora-funky-cat); same string as the ES row folded by renames.yml Great Wall `Gwm Ora 5 SUV`; https://www.km77.com/coches/gwm/ora-5/informacion (accessed 2026-11-09) [motoring press]
+"Jeep|CJ-3B": "Willys|CJ-3B"                   # owner ruling 2026-11-09: the CJ-3B is published under Willys (car/willys/cj-3b [ch,fi,nl,nz]); nl "Jeep"-make CJ-3B rows (~9 veh: "CJ-3B", "CJ 3B CABRIOLET", "CJ3B") join it instead of forking a jeep/cj-3b candidate. Willys built it from 1953: "Willys dramatically updated its CJ line on January 28, 1953 with the CJ-3B" — https://mideast.jeep.com/en/history/1950s.html (accessed 2026-11-09) [manufacturer]
+"Great Wall|Haval H6": "Haval|H6"               # 10621 veh my,nl,nz,ua -> car/haval/h6; GWM sells it as the Haval H6 (HEV/PHEV), H6GT is a separate page; https://www.gwmanz.com/nz/models/suv/haval-h6/ (accessed 2026-10-02) [manufacturer; opened directly]
+"Chery|Omoda 9": "Omoda|Omoda 9"                # 6834 veh my -> car/omoda/omoda-9; MY Omoda C9 4775x1920x1671 = UK OMODA 9 4775x1920x1670, C9 is the Asian name; https://omodaauto.co.uk/omoda-9/ (accessed 2026-10-02) [manufacturer for the UK page (opened directly); the Malaysian dimensions/name are from motoring press (wapcar, zigwheels.my, carexpert) via the search index only — the identity rests on the dimensional match; I-11 fix]
+"Chery|Omoda 5": "Omoda|Omoda 5"                # 5433 veh my,ua -> car/omoda/omoda-5; literal nameplate, UK page carries petrol + E5 electric + SHS-H as one Omoda 5; https://omodaauto.co.uk/omoda-5/ (accessed 2026-10-02) [manufacturer; opened directly]
+"Great Wall|Haval Jolion": "Haval|Jolion"       # 2502 veh nz -> car/haval/jolion; GWM NZ model page Haval Jolion (petrol + HEV); https://www.gwmanz.com/nz/models/suv/haval-jolion/ (accessed 2026-10-02) [manufacturer; opened directly]
+"Great Wall|H6": "Haval|H6"                     # 132 veh nz (raw make GWM/GREAT WALL, model H6) -> car/haval/h6; badge-free twin of "Great Wall|Haval H6", required by the move-split gate (17-Vespa shape); same GWM NZ source as that line [manufacturer]
+"Great Wall|H6-Series": "Haval|H6"              # 2 veh nz -> car/haval/h6; series-suffixed twin of the line above [manufacturer]
+"Great Wall|Jolion": "Haval|Jolion"             # 112 veh nz -> car/haval/jolion; badge-free twin of "Great Wall|Haval Jolion", required by the move-split gate; same GWM NZ source [manufacturer]
+"Chery|Jaecoo J5": "Jaecoo|Jaecoo 5"            # 2396 veh my -> car/jaecoo/jaecoo-5; MY J5 4380x1860x1650 wb 2620 = UK JAECOO 5 (5 Pure is a trim there, not the target); https://jaecoo.co.uk/jaecoo-5/ (accessed 2026-10-02) [manufacturer for the UK page (opened directly); the Malaysian dimensions/name are from motoring press (wapcar, zigwheels.my, carexpert) via the search index only — the identity rests on the dimensional match; I-11 fix]
+"Chery|Jaecoo J8": "Jaecoo|Jaecoo 8"            # 1094 veh my -> car/jaecoo/jaecoo-8; MY J8 4820x1930 wb 2820 = UK JAECOO 8 4820x1930 wb 2820; https://jaecoo.co.uk/jaecoo-8/ (accessed 2026-10-02) [manufacturer for the UK page (opened directly); the Malaysian dimensions/name are from motoring press (wapcar, zigwheels.my, carexpert) via the search index only — the identity rests on the dimensional match; I-11 fix]
+"Changan|Deepal S07 EV": "Deepal|S07"           # 1042 veh gb -> car/deepal/s07; "The All-Electric Changan Deepal S07", EV is the powertrain badge; https://www.changaneurope.com/uk/models/changan-deepal-s07 (accessed 2026-10-02) [manufacturer; opened directly]
+"BYD|Denza Z9GT EV": "Denza|Z9GT"               # 2 veh es,nl -> car/denza/z9gt; one Z9GT nameplate offered as EV and Super Hybrid DM; https://press.bydauto.be/denza-goes-global-with-technology-drives-elegance (accessed 2026-10-02) [manufacturer press; opened directly]
+
+# ── historic corporate entity in the make column ─────────────────────────────
+# Auto Union was the pre-1985 corporate name of the group that became Audi AG;
+# registers that kept the entity name emit it as the make while the model string
+# names the actual marque. https://en.wikipedia.org/wiki/Auto_Union
+"Auto Union|80": "Audi|80"          # the Audi 80 is an Audi, not an "Auto Union Audi 80". NB keyed on the PRODUCED form: the embedded-brand strip turns "Audi 80" into "80" before moves run (test_override_key_reachability caught the naive key)  [2026-10-02 NB: no such embedded-brand strip exists for this make: strip_make_prefix removes only the RAW make, so this key matches only a bare raw "80" (see the block below)]
+# ── 2026-10-02 (S4W/COV): the line above is REAL but covers only a bare raw "80".
+# The RDW writes make "AUTO UNION" + model "AUDI 80"; strip_make_prefix
+# (normalizer.rb:299) strips only the RAW make ("AUTO UNION"), never "AUDI", so
+# that row reaches this lookup (normalizer.rb:414) as `Auto Union|Audi 80` —
+# probed: classify("AUTO UNION","AUDI 80") => ["Auto Union","Audi 80"] — and the
+# key above never sees it. 2,621 registrations (frozen offline build; per-id counts on each line below) sat on four auto-union ids that
+# duplicate live Audi ids. Keys below are on the PRODUCED form; targets are the
+# live Audi display names (moves are applied after renames and not re-normalized).
+# Source for all four (manufacturer, Audi AG press release, accessed 2026-10-02):
+# "Auto Union GmbH once again adopted the traditional Audi brand name" (1965);
+# "the new Audi was joined by the Audi 80, Audi Super 90, Audi 75, and Audi 60";
+# "the Audi 100, which had been in production since 1968" —
+# https://www.audi.com/en/press-releases/a-new-era-for-the-four-rings-60-years-since-the-first-post-war-audi-16734
+"Auto Union|Audi 80": "Audi|80"     # 1,977 veh nl (raw "AUDI 80" under make AUTO UNION) -> car/audi/80 (already nl); Audi-marque nameplate built by Auto Union GmbH and its successors (most rows are 1983-95 B2-B4 cars) — audi.com press release above [manufacturer]
+"Auto Union|Audi 100": "Audi|100"   # 617 veh (nl 616, fi 1) -> car/audi/100 (already fi,nl); "the Audi 100, which had been in production since 1968" — audi.com press release above [manufacturer]
+"Auto Union|Audi 60": "Audi|60"     # 16 veh fi,nl -> car/audi/60 (already fi,nl); "the new Audi was joined by the Audi 80, Audi Super 90, Audi 75, and Audi 60" — audi.com press release above [manufacturer]
+"Auto Union|Audi 100GL": "Audi|100" # 11 veh nl,nz -> car/audi/100 (already nl,nz); GL is an Audi 100 equipment grade, no audi/100-gl id is live — audi.com press release above [manufacturer]
+# fi_traficom spells the make with a HYPHEN, so its rows probe `Auto-Union|…` —
+# measured in the first treatment build: the two fi vehicles below were left as
+# fi-only candidates auto-union/audi-100 and auto-union/audi-60 (fi net −2).
+"Auto-Union|Audi 100": "Audi|100"   # 1 veh fi (raw make "AUTO-UNION") -> car/audi/100 (already fi); same nameplate/source as "Auto Union|Audi 100" above [manufacturer]
+"Auto-Union|Audi 60": "Audi|60"     # 1 veh fi (raw make "AUTO-UNION") -> car/audi/60 (already fi); same nameplate/source as "Auto Union|Audi 60" above [manufacturer]
+"Auto-Union|60": "Audi|60"          # 1 veh fi (raw "AUTO-UNION | 60", fi_traficom) -> car/audi/60 (already fi); badge-free twin of "Auto-Union|Audi 60" — co-moved because the move-split gate (2026-10-03 CI run 37079741871) found it stranded in the candidate queue; Auto Union had no "60" of its own (its cars were the 1000/1000 S/1000 SP) — audi.com press release above [manufacturer]
+"Auto-Union|100": "Audi|100"        # 1 veh fi (native "Auto-Union | 100": mallimerkinta "2D AUDI 1800-2T-100/2680", kaupallinenNimi "100", first seen in the 2026-09-30 Traficom extract) -> car/audi/100 (already fi,nl); badge-free fi twin of "Auto-Union|Audi 100" — co-moved because the move-split gate (CI run 41446426975, 2026-11-02, data#385) found car/auto-union/100 stranded in the candidate queue; the hyphenated-make twin of "Auto Union|100" below. Auto Union had no "100" of its own — audi.com press release above [manufacturer]
+"Auto-Union|100 LS": "Audi|100 LS"  # 1 veh fi (raw "AUTO-UNION | 100 LS", fi_traficom) -> car/audi/100-ls (already fi,nl); badge-free fi twin of "Auto Union|Audi 100 LS" — same move-split gate finding; an Audi 100 grade — audi.com press release above [manufacturer]
+# BADGE-FREE TWINS, required by validate's move-split gate (the 17-Vespa shape):
+# moving only the badge-prefixed spelling strands the bare one below threshold.
+# Same relationship as line 73 (`Auto Union|80`) has to `Auto Union|Audi 80`.
+"Auto Union|100": "Audi|100"        # 21 veh nl (raw "100" under make AUTO UNION) -> car/audi/100; there is no Auto Union model "100" (Auto Union's own cars are the 1000/1000 S/1000 SP) — audi.com press release above [manufacturer]
+"Auto Union|100GL": "Audi|100"      # 1 veh nl -> car/audi/100; GL grade of the Audi 100, twin of "Auto Union|Audi 100GL" above [manufacturer]
+# The Audi 100 LS (an Audi 100 grade) is ALSO filed under the make, and
+# car/audi/100-ls is LIVE (nl) beside a live car/auto-union/100-ls (nl 2): found
+# by the I-11 verifier. Four produced spellings, each probed with classify:
+"Auto Union|100 LS": "Audi|100 LS"      # 2 veh nl -> car/audi/100-ls (already nl); an Audi 100 grade ("the Audi 100", press release above) [manufacturer]
+"Auto Union|100LS": "Audi|100 LS"       # 1 veh nz (candidate) -> car/audi/100-ls; spacing twin of the line above [manufacturer]
+"Auto Union|Audi 100 LS": "Audi|100 LS" # 1 veh nl (candidate) -> car/audi/100-ls; badge-prefixed twin [manufacturer]
+"Auto Union|Audi 100LS": "Audi|100 LS"  # 3 veh nl (candidate) -> car/audi/100-ls; badge-prefixed spacing twin [manufacturer]
+# NOT moved, deliberately: `Auto Union|Audi` (1,240 veh nl, 2 nz — the make in the
+# model column). Per the same release the first 1965 car was sold simply as
+# "Audi" ("Only the first Audi was denied the '72' designation"), i.e. the F103
+# Audi 72, and no live Audi id denotes it; a move would assert a nameplate. Filed.
+
+
+"Piaggio|Vespa 50":                "Vespa|50"
+"Piaggio|Vespa 50ET2":             "Vespa|50ET2"
+"Piaggio|Vespa 50N":               "Vespa|50N"
+"Piaggio|Vespa 50R":               "Vespa|50R"
+"Piaggio|Vespa 50S":               "Vespa|50S"
+"Piaggio|Vespa C16":               "Vespa|C16"
+"Piaggio|Vespa ET2":               "Vespa|ET2"
+"Piaggio|Vespa Elettrica":         "Vespa|Elettrica"
+"Piaggio|Vespa LX50":              "Vespa|LX50"
+"Piaggio|Vespa PK50XL":            "Vespa|PK50XL"
+"Piaggio|Vespa Primavera":         "Vespa|Primavera"
+"Piaggio|Vespa Primavera 50":      "Vespa|Primavera 50"
+"Piaggio|Vespa Primavera Elettrica": "Vespa|Primavera Elettrica"
+"Piaggio|Vespa S50":               "Vespa|S50"
+"Piaggio|Vespa Sprint":            "Vespa|Sprint"
+"Piaggio|Vespa Sprint 50":         "Vespa|Sprint 50"
+"Piaggio|Vespa 150 Super":         "Vespa|150 Super"
+"Piaggio|Vespa 150GL":             "Vespa|150GL"
+"Piaggio|Vespa 946":               "Vespa|946"
+"Piaggio|Vespa Cosa":              "Vespa|Cosa"
+"Piaggio|Vespa Cosa 200":          "Vespa|Cosa 200"
+# CO-MOVE, 2026-08-01. The two lines above relocate only the BADGE-PREFIXED
+# spelling, and the id-contract move-split gate caught the consequence: the
+# badge-FREE twin stayed under Piaggio, both halves fell below threshold, and
+# both were about to vanish with every other gate green — the 17-Vespa incident
+# shape (2026-07-25). Registers disagree about whether the sub-brand badge
+# appears in the model column at all, so a move keyed on one spelling ALWAYS
+# strands the other; NAMING §7.6 rule 2 is the same rule for renames.
+#
+# The Cosa is a Vespa: "The Vespa Cosa is a model of scooter produced by Piaggio
+# under the Vespa brand" — https://en.wikipedia.org/wiki/Vespa_Cosa, which also
+# gives the 125 / 150 / 200 displacements keyed below. Measured populations
+# (2026-08-01): Cosa 200 gb 8 + lu 3 + nl 1, Cosa 125 gb 7, Cosa nz 5,
+# Cosa 150 nl 1.
+"Piaggio|Cosa":                    "Vespa|Cosa"
+"Piaggio|Cosa 125":                "Vespa|Cosa 125"
+"Piaggio|Cosa 150":                "Vespa|Cosa 150"
+"Piaggio|Cosa 200":                "Vespa|Cosa 200"
+"Piaggio|Vespa Cosa 125":          "Vespa|Cosa 125"   # badge-prefixed 125 — the two moves above cover only the bare and 200 forms
+"Piaggio|Vespa ET4 125":           "Vespa|ET4 125"
+"Piaggio|Vespa ET4 150":           "Vespa|ET4 150"
+"Piaggio|Vespa GT125":             "Vespa|GT125"
+"Piaggio|GT125":                   "Vespa|GT125"      # badge-free twin of the move above (move-split gate): ro_drpciv writes PIAGGIO "GT 125" (1 vehicle, 31.12.2025) beside 3 "VESPA GT 125" — the Vespa GT 125 Granturismo — https://en.wikipedia.org/wiki/Vespa_GT (accessed 2026-10-10) [encyclopaedic]
+"Piaggio|Vespa GTS125":            "Vespa|GTS125"
+"Piaggio|Vespa GTS250":            "Vespa|GTS250"
+"Piaggio|Vespa GTS300 Super":      "Vespa|GTS300 Super"
+"Piaggio|Vespa GTV125":            "Vespa|GTV125"
+# ⚠ THESE THREE TARGETS TRACK THE Vespa GTS CASING PINS in renames.yml. The
+# lint caught the interaction and it is worth stating: RENAMES RUN BEFORE
+# MOVES, so a move target is NOT re-normalized afterwards. Pin `Gts -> GTS`
+# without touching these and the moved records land on a display the rename
+# has already superseded. Cross-file ordering, invisible in either file alone.
+"Piaggio|Vespa Gts":               "Vespa|GTS"
+"Piaggio|Vespa Gts Super 300":     "Vespa|GTS Super 300"
+"Piaggio|Vespa Gts Supertech":     "Vespa|GTS SuperTech"
+"Piaggio|Vespa Gtv":               "Vespa|Gtv"
+"Piaggio|Vespa LX125":             "Vespa|LX125"
+"Piaggio|Vespa LX125I.E.":         "Vespa|LX125I.E."
+"Piaggio|Vespa LXV125":            "Vespa|LXV125"
+"Piaggio|Vespa PX125E":            "Vespa|PX125E"
+"Piaggio|Vespa PX150":             "Vespa|PX150"
+"Piaggio|Vespa PX150E":            "Vespa|PX150E"
+"Piaggio|Vespa PX200E":            "Vespa|PX200E"
+# CO-MOVE 2, 2026-08-18 — the same defect the Cosa block above fixed, on two
+# more nameplates, and this time the id-contract move-split gate had main RED
+# for three weekly builds (08-10/12/17) with these two among eleven failures.
+#
+# Per the adjudicated `Vespa 50` precedent and the owner`s "Vespa Cosa: your
+# read is approved … Piaggio is yours". Keys derived with classify(), not
+# guessed: PIAGGIO|"LXV125" -> Piaggio|LXV125 and PIAGGIO|"PX 150 E" ->
+# Piaggio|PX150E (two_wheeler_spacing closes the spaced form).
+#
+# Both are Vespas: the LXV is the LX Vintage and the PX is the classic
+# large-frame Vespa. Measured populations (build/candidates, 2026-08-18):
+# piaggio/lxv125 nl 1 native "PIAGGIO | LXV125"; piaggio/px150e nl 1 native
+# "PIAGGIO | PX 150 E". Each is a single vehicle, which is exactly why the
+# gate fired: badged half moved, bare half left behind, BOTH below threshold.
+#
+# ⚠ THIS FIXES 2 OF 9. The gate reports INCIDENTS — it fires only when both
+# halves fall below threshold. Sweeping all 47 `Piaggio|Vespa *` moves for a
+# badge-free twin with no co-move found NINE, of which seven are LIVE under
+# Piaggio right now while their badged spelling sits under Vespa: piaggio/50
+# (candidate), 50s, et2, lx50, gts125, px125e, px200e. Seven nameplates split
+# across two makes with every gate green. Deliberately NOT bundled here —
+# those retire seven PUBLISHED ids and belong in their own reviewed change,
+# for the same reason A-21 did not belong inside the kawasaki apply. Filed in
+# DEBT; sweep script kept at scratchpad/vespasweep.rb.
+"Piaggio|LXV125":                  "Vespa|LXV125"
+"Piaggio|PX150E":                  "Vespa|PX150E"
+# CO-MOVE 3, 2026-08-19 — the SEVEN that no gate reported, per the DEBT row
+# filed with data#305. Same defect as the Cosa block and as co-move 2; what is
+# different is how they were found: the move-split gate fires only when BOTH
+# halves fall below threshold, so it reported the two single-vehicle incidents
+# and stayed silent on these seven, each of which independently clears
+# threshold and was therefore publishing as TWO records under TWO makes.
+#
+# Precedent: the adjudicated `Vespa 50` in gate_acks, and the owner`s "Vespa
+# Cosa: your read is approved … Piaggio is yours". Every key derived with
+# classify() and every target verified LIVE before writing:
+#   Piaggio|50     -> vespa/50      LIVE gb,nl,nz     (candidate twin, nl 3)
+#   Piaggio|50S    -> vespa/50s     LIVE fi,nl,nz
+#   Piaggio|ET2    -> vespa/et2     LIVE nl,nz,ua     twin [gb] -> GAINS gb
+#   Piaggio|LX50   -> vespa/lx50    LIVE fi,nl,nz,ua
+#   Piaggio|GTS125 -> vespa/gts125  LIVE es,fi,lu,nl
+#   Piaggio|PX125E -> vespa/px125e  LIVE es,gb,lu,nl,nz
+#   Piaggio|PX200E -> vespa/px200e  LIVE nl,nz         twin [lu,nl,nz] -> GAINS lu
+#
+# BARE-NUMERAL SAFETY on `Piaggio|50`, because a bare number is the shape that
+# has cost this repo before: moves key on the EXACT produced Make|Model, so
+# this matches only the record whose model resolves to "50" (native "PIAGGIO |
+# 50", 3 nl vehicles). It does NOT reach 50 Special / 50 N / 50 R / 50cm3,
+# which resolve to their own strings. Verified against the nl_rdw bromfiets
+# corpus rather than assumed.
+# WITHDRAWN 2026-10-02 (REL, per the S4W/REL release pre-flight adjudication in
+# NEGOTIATION.md, "data#307 VIOLATES AN ADJUDICATED gate_acks ENTRY"): the move
+# `"Piaggio|50": "Vespa|50"` is NOT shipped. gate_acks.yml move_split
+# "moped|Piaggio|Vespa 50" adjudicated AGAINST it (S2W Turn 36): a bare "50"
+# under merk=PIAGGIO is not provably the Vespa 50 (Ciao/Si/Zip register the
+# same way); revisit only with raw-level evidence (TAN or handelsbenaming). The
+# bare-numeral note above answers a different objection (over-reach to 50 Special
+# etc.), not that one. The other six arms of this block are verified and ship.
+"Piaggio|50S":                     "Vespa|50S"
+"Piaggio|ET2":                     "Vespa|ET2"
+"Piaggio|LX50":                    "Vespa|LX50"
+"Piaggio|GTS125":                  "Vespa|GTS125"
+"Piaggio|PX125E":                  "Vespa|PX125E"
+"Piaggio|PX200E":                  "Vespa|PX200E"
+"Piaggio|Vespa Primavera 125":     "Vespa|Primavera 125"
+"Piaggio|Vespa Primavera 125ABS":  "Vespa|Primavera 125"
+"Piaggio|Vespa Primavera 150":     "Vespa|Primavera 150"   # R1104: post-rename form of the 150ABS row (renames.yml Piaggio "Vespa Primavera 150ABS" -> "Vespa Primavera 150"; renames run before moves)
+"Piaggio|Vespa Primavera 150ABS": "Vespa|Primavera 150"
+"Piaggio|Vespa Sei Giorni":        "Vespa|Sei Giorni"
+"Piaggio|Vespa Seigiorni":         "Vespa|Sei Giorni"   # TARGET IS THE CANONICAL, not the raw form: renames run BEFORE moves, so a move target is NOT re-normalized against the destination make. Keying `Vespa: Seigiorni -> Sei Giorni` in renames.yml does nothing for rows arriving under merk=PIAGGIO, because at rename time the make is still Piaggio. Left as "Vespa|Seigiorni" this move published a second Sei Giorni record forever
+"Piaggio|Vespa Sprint 125":        "Vespa|Sprint 125"
+"Piaggio|Vespa Sprint 125ABS":     "Vespa|Sprint 125ABS"
+"SEAT|Cupra Leon": "Cupra|León"
+"SEAT|Cupra Ateca": "Cupra|Ateca"
+
+# ── S2W follow-up: the UN-PREFIXED twins of the 46 moves above ──────────────
+# Found by reading build/candidates/, which I should have done before landing
+# the first batch. Registers disagree on whether the badge appears at all:
+#
+#   fi_traficom  merk=Piaggio  handelsbenaming="VESPA ET4 150"   ← moved
+#   nl_rdw       merk=PIAGGIO  handelsbenaming="ET4 150"          ← did NOT move
+#
+# Moving only the prefixed spelling SPLIT each nameplate into two
+# single-source candidates, and neither then cleared the >=2-source
+# publication threshold — so records that used to publish vanished into the
+# candidate queue. 21 nameplates were affected; these 17 reunite them.
+#
+# SAFETY: every plate here is a genuine VESPA nameplate with no Piaggio-branded
+# namesake (Vespa Primavera/Sprint/PK/ET4/LX/GTS/GTV/PX/150 Super). Candidates
+# matching a real Piaggio line (Beverly, Liberty, Zip, Fly, Ciao, Runner,
+# Velofax, Typhoon, Ape …) were excluded by a filter, and bare "50" was
+# excluded BY HAND: Piaggio has its own 50cc lines, so 3 NL registrations are
+# not worth a mis-attribution.
+#
+# LESSON, recorded because it generalises: after any cross-make move, read the
+# candidate queue. A move that relocates one spelling of a nameplate can strand
+# the other below the threshold, and the build stays GREEN while it happens.
+"Piaggio|150 Super": "Vespa|150 Super"
+"Piaggio|50N": "Vespa|50N"
+"Piaggio|50R": "Vespa|50R"
+"Piaggio|C16": "Vespa|C16"
+"Piaggio|ET4 125": "Vespa|ET4 125"
+"Piaggio|ET4 150": "Vespa|ET4 150"
+"Piaggio|GTS250": "Vespa|GTS250"
+"Piaggio|GTV125": "Vespa|GTV125"
+"Piaggio|LX125": "Vespa|LX125"
+"Piaggio|PK50": "Vespa|PK50XL"   # DVLA VEH0120 2026 Q2 RE-SPELL: GenModel "PIAGGIO PK50 XL" (25 veh in Q1) -> "PIAGGIO PK50", which G-1 GUARD 1 holds as "PK50" (Model "PK 50 XL" 26 veh in Q2, uk_dft). Without this the gb half of the spotchecked reunion (spotchecks.yml vespa/pk50xl: gb + nl "PK50XL" 27) is stranded on motorcycle/piaggio/pk50 and the record falls below threshold. KNOWN COST: the same GenModel now also holds Model "PK 50 S" (13 veh, Q2), and nl_rdw's "PIAGGIO | PK50" (5) shares the key — both ride along; separating them needs uk_dft, not overrides
+"Shineray|Starray": "Geely|Starray EM-i"   # WRONG MAKE in DVLA VEH0120 2026 Q2: make SHINERAY, model STARRAY, 4,184 veh in the 2026 Q2 column, uk_dft-only — the car is the Geely Starray EM-i (https://www.geelyauto.co.uk/starray-em-i, accessed 2026-10-03, manufacturer); Shineray has no link to it. Moves the gb rows onto the live car/geely/starray-em-i (de,es,lu,nl,nz) instead of publishing car/shineray/starray
+"Piaggio|PK50XL": "Vespa|PK50XL"
+"Piaggio|PX150": "Vespa|PX150"
+"Piaggio|Primavera": "Vespa|Primavera"
+"Piaggio|Primavera 125": "Vespa|Primavera 125"
+"Piaggio|Primavera 125ABS": "Vespa|Primavera 125"
+"Piaggio|Primavera 50": "Vespa|Primavera 50"
+"Piaggio|S50": "Vespa|S50"
+"Piaggio|Sprint": "Vespa|Sprint"
+
+# ── NZ NZTA "FACTORY BUILT" pseudo-make (bus imports) ────────────────────────
+# NZTA's fleet data writes make="FACTORY BUILT" for fully-imported (non-NZ-
+# coachbuilt) buses and puts the ACTUAL MARQUE in the model column — it is a
+# body-provenance flag, not a manufacturer. Verified against the published
+# build 2026-07-25: the pseudo-make's only ≥threshold rows are `FACTORY BUILT |
+# GEELY / YUTONG / ZHONGTONG` (bus, nz_nzta single-source), and all three
+# target makes already exist in the bus kind (geely/c13e, yutong/e9…, and
+# zhongtong/lck — the latter also NZ-only). The model column carries no
+# nameplate beyond the marque, so the target is an honest make-as-model row
+# (van/uaz/uaz precedent) — tracked in data/name_shapes.yml debt
+# `make-as-model-4w`, NOT guessed into a specific nameplate (a Yutong bus in
+# NZ could be a ZK6119 or an E9; guessing is the SEAT-incident failure mode).
+#
+# HEADS-UP for whoever tackles the rest: ~600 sub-threshold candidate rows
+# remain under factory-built across ALL kinds (real historical marques in the
+# model column: Douglas, Francis Barnett, Dnepr, Optare, King Long…). Those
+# need per-row moves like these three — the pseudo-make must NEVER be allowed
+# to publish a record under its own name. After these moves the make has zero
+# published records, which is what makes the cross-make former_ids aliases
+# legal (former_ids.yml rule 3: old make gone from the build entirely).
+"Factory Built|Geely": "Geely|Geely"
+"Factory Built|Yutong": "Yutong|Yutong"
+"Factory Built|Zhongtong": "Zhongtong|Zhongtong"
+
+# --- B-001 (Tranche C): OEM in the make column, marque in the model column ----
+# NAMING.md line 24 ("the make is the marque, not the registrant") and line 30
+# ("builder in the make column, marque in the model column — the marque wins;
+# needs a cross-make move"). This is that rule's badge-engineering form, and the
+# MIRROR IMAGE of the Vespa/Piaggio split: there the PARENT brand was in the
+# make column, here it is the contract manufacturer.
+#
+# Benzhou Vehicle Industry is a Chinese scooter OEM that builds for European
+# importers who badge the result. RDW files some of those rows under the OEM and
+# some under the importer, so one product publishes twice under two makes:
+#   BENZHOU | IVA LUX50   318 rows   ->  published as moped/benzhou/iva-lux50
+#   IVA     | IVA LUX50 / LUX50      ->  published as moped/iva/lux50 (2,447 rows)
+# IVA is the marque (its own store lists the Lux line; established in B-000).
+#
+# TARGET IS THE CANONICAL FORM, not the raw: renames run BEFORE moves, so a move
+# target is never re-normalized against the destination make. Verified "LUX50"
+# is not itself a rename key under IVA. (That lint is the one this pass added
+# after the Vespa Seigiorni case.)
+"Benzhou|Iva LUX50":               "IVA|LUX50"
+
+# ── Irisbus Daily → Iveco Daily (drift adoption, 2026-07-26) ─────────────────
+# Irisbus was Iveco's bus marque; the Daily minibus IS the Iveco Daily. The
+# registers that file it under IRISBUS are recording the marque-of-sale, not a
+# different vehicle. Paired with the former_ids alias in the same change so the
+# retired id is dead in every cache state.
+"Irisbus|Daily": "Iveco|Daily"
+
+# ── Scion/Lexus models filed under Toyota (trim-fold dossier §8, 2026-07-26) ─
+# The registers put the sub-brand's model under the parent marque — the
+# SEAT|Formentor → Cupra case exactly (NAMING.md §1). All four targets already
+# exist on the Scion/Lexus side, so these are pure re-attachments. The three
+# `?`-target rows of §8 (Nissan|Infiniti, Nissan|Mitsuoka, Nissan|Datsun) are
+# DO-NOT-GUESS: each needs a row re-parse to name the model — filed in the PR
+# worklist, deliberately not written here.
+"Toyota|Scion Tc":     "Scion|tC"        # car/toyota/scion-tc (nl,ua) — Scion is a marque, not a Toyota model line
+"Toyota|Scion Xb":     "Scion|xB"        # car/toyota/scion-xb (fi,nl)
+"Toyota|Xa":           "Scion|xA"        # car/toyota/xa (nl,ua) — bare "Xa" is the Scion xA
+"Toyota|Lexus NX300H": "Lexus|NX"        # car/toyota/lexus-nx300h (es,fi) — Lexus marque + NX nameplate; 300h is the hybrid engine grade
+
+# ── Nissan "Datsun Fairlady" → Datsun Fairlady (2026.11.7) ─────────────────────
+# The register filed a Datsun under its parent maker, but this row NAMES the model:
+# the Dutch row is a 1963 two-seat cabriolet, 881 kg, wheelbase 228 cm — the Datsun
+# Fairlady roadster (https://opendata.rdw.nl/resource/m9d7-ebf2.json?$select=merk,handelsbenaming,inrichting,massa_ledig_voertuig,wielbasis,count(*)&$where=merk=%27NISSAN%27%20AND%20handelsbenaming=%27DATSUN%20FAIRLADY%27&$group=merk,handelsbenaming,inrichting,massa_ledig_voertuig,wielbasis,
+# queried 2026-11-11); Nissan: Datsun Fairlady 1500, SP310, 1963, wheelbase 2,280 mm, 870 kg —
+# https://www.nissan-global.com/EN/HERITAGE_COLLECTION/datsun_fairlady_1500.html (accessed 2026-11-11).
+# car/datsun/fairlady (au, nl, nz; convertible) is that car;
+# its countries are a superset of nissan/datsun-fairlady (nl, nz). The bare
+# Nissan|Datsun rows stay: their model field is only "DATSUN" (see DEBT.md).
+"Nissan|Datsun Fairlady": "Datsun|Fairlady"   # the register row is the Datsun Fairlady 1500 (SP310) roadster — https://www.nissan-global.com/EN/HERITAGE_COLLECTION/datsun_fairlady_1500.html (accessed 2026-11-11); RDW evidence above
+
+# ── Renault Trucks vans → Renault (RD trim-fold dossier §4.1, 2026-07-26) ────
+# Renault Trucks (Volvo Group) is a REAL distinct marque and KEEPS its heavy
+# ranges — but it is also the UK distribution channel for Renault's LCVs, and
+# the marque's own site sells them as such (renault-trucks.co.uk/product/
+# renault-trucks-master-red-edition, /l/renault-trucks-trafic-ultimate,
+# /product/renault-trucks-e-tech-master-electric). The RENAULT TRUCKS MASTER /
+# TRAFIC rows are the SAME vehicles as the Renault-make ones, filed under the
+# distributor's entity name; both targets exist and the availability union is
+# unchanged (pure dedup: master es,gb,nl / trafic gb are subsets). moves.yml is
+# kind-blind: these keys also fire in truck (truck/renault/master exists and is
+# the correct target — benign, desirable) and would route the sub-threshold
+# bus/renault-trucks/master candidate to bus/renault/master, which exists.
+# The HEAVY-range boundary (truck c/d/t, maxity) is deliberately NOT decided
+# here — it is one policy decision spanning four companion pairs
+# (renault-trucks, scania-vabis, leyland-daf, mitsubishi-fuso); see PR worklist.
+# 2026.11.2: SUPERSEDED by the make merge (makes/aliases.yml `RENAULT TRUCKS: Renault`,
+# owner directive) — every Renault Trucks row now resolves to make Renault before
+# this file is consulted, so the two keys that lived here ("Renault Trucks|Master",
+# "Renault Trucks|Trafic") could never match again and were removed rather than
+# left inert. The heavy-range question above is decided for renault-trucks only;
+# scania-vabis, leyland-daf and mitsubishi-fuso stay open.
+# ── wave-3 VW+SEAT boundary moves (2026-07-26, dossier §7) ──────────────────
+"Volkswagen|Porsche 914": "Porsche|914"   # car/volkswagen/porsche-914 (nl n=1, nz n=1) — raws are literally `PORSCHE 914`; the 914/4 was sold in Europe as the VW-Porsche 914 and the registers split it both ways. car/porsche/914 already exists, so this is a pure re-attachment — https://en.wikipedia.org/wiki/Porsche_914
+"Volkswagen|914": "Porsche|914"           # the badge-free twin of the line above (candidate volkswagen/914) — the move-split gate named it in the verification build (the 17-Vespa incident shape: moving only the badge-prefixed spelling leaves both halves sub-threshold). Same vehicle, same target — https://en.wikipedia.org/wiki/Porsche_914
+"SEAT|Cupra Formentor": "Cupra|Formentor" # candidate car/seat/cupra-formentor (nl n=2, raws `CUPRA FORMENTOR`, `CUPRA FORMENTOR E-HYBRID`) — the Formentor is Cupra-exclusive (https://www.cupra.com/en/cars); the exact shape of the two shipped "SEAT|Cupra Leon"/"SEAT|Cupra Ateca" lines, which never enumerated Formentor. Inert until the candidate publishes (QASHQAI+2 precedent)
+"SEAT|Roomster": "Škoda|Roomster"         # candidate car/seat/roomster (nl n=1) — the Roomster is a Škoda nameplate, never a SEAT; make-in-model misfiling, the Toyota|Scion precedent. skoda/roomster is live, pure re-attachment. Inert until the candidate publishes — https://en.wikipedia.org/wiki/%C5%A0koda_Roomster
+
+# ── Enfield -> Royal Enfield, MODEL-LEVEL (2026-07-26) ──────────────────────
+# NOT a make alias. RDW merk=ENFIELD is 605 rows spanning BOTH eras: ~430
+# pre-1999 Enfield India machines AND post-2008 Royal Enfields under the
+# clipped spelling. A make-wide alias would mislabel the Enfield India
+# EXPLORER (131 rows), DIESEL 325 (Taurus) and ZUNDAPP MADRAS CS25 — products
+# Royal Enfield never sold. Those three stay under `enfield` and are not moved.
+# The Bullet line moves on company continuity: Enfield India was RENAMED Royal
+# Enfield Motors in 1994 and the UK trademark cleared in 1999, so the register
+# spelling is the badge of the day. That is materially different from the
+# scania-vabis shape, which separates merger-era marques rather than one
+# company before and after its own rename.
+"Enfield|Bullet":                "Royal Enfield|Bullet"             # 269 BULLET 500 + 156 BULLET 350 + 11 bare BULLET under merk=ENFIELD. The Bullet is one continuous model line from one continuous company: Enfield India was RENAMED Royal Enfield Motors in 1994 (Eicher acquisition) and the trademark cleared in 1999, so the clipped register spelling is the badge of the day, not a different marque. royal-enfield/bullet is already live in fi,gb,nl,nz — this joins it rather than minting anything
+"Enfield|500":                   "Royal Enfield|500"                # same continuity argument; royal-enfield/500 is already live (nl,nz)
+"Enfield|Bullet 500":            "Royal Enfield|Bullet 500"         # 269 rows, currently SUPPRESSED as single-source under enfield; royal-enfield/bullet-500 is live (fi,nl) and this makes them multi-source
+"Enfield|Bullet 350":            "Royal Enfield|Bullet 350"         # 156 rows, same shape; royal-enfield/bullet-350 is live (es,fi,nl,th)
+"Enfield|500 Bullet":            "Royal Enfield|500 Bullet"         # 3 rows, the inverted spelling of the same machine
+"Enfield|Classic 500":           "Royal Enfield|Classic 500"        # post-2008 Royal Enfield launch — decides itself: Enfield India never built a Classic 500
+"Enfield|Bullet Classic 500":    "Royal Enfield|Bullet Classic 500" # same, modern-only
+"Enfield|Continental GT":        "Royal Enfield|Continental GT"     # 2013 Royal Enfield launch — modern-only, decides itself
+
+# ── Scania+DAF wave-4 heavy-vehicle clean, 2026-08-01 (dossier §A-S6).
+# NAMING §1 makes the BODYBUILDER the make in the bus kind (Plaxton/Caetano
+# precedent), and this is the one bodybuilder in the slice that already has a
+# make AND the exact record to land on, so the move is pure gain rather than a
+# new make. Two sibling cases — bus/scania/scala (the Lahti Scala, 76 fi) and
+# bus/scania/vest (the Vest Center, 6 fi+nl) — are REPORTED in the PR body and
+# deliberately not moved: neither `lahti` nor `vest` exists as a make, so a line
+# here would MINT one, which a cleanup pass should not do unilaterally. ──
+"Scania|Tdx": "Van Hool|Tdx"   # bus/scania/tdx (nl+ua): raws "SCANIA TDX27 ASTROMEGA" (nl) and "TDX-27 ASTROMEGA" (ua). The TDX27 Astromega is VAN HOOL's double-deck coach (https://www.vanhool.com/en/vehicles/coaches/tdx-range/tdx27-astromega) — Scania supplies the driveline, Van Hool builds the bus. Target bus/van-hool/tdx is ALREADY LIVE (fi+gb+nl+ua) so both of the source's countries are already covered there and no evidence goes dark; ua is additionally retained under scania by bus/scania/k124, /k400, /k450, /l94 and /omni
+# ── Land Rover models registered under make ROVER (wave-4 JLR batch) ─────────
+# The Land Rover began in 1948 as a Rover Company product and the Range Rover
+# launched in 1970 under British Leyland; "In 1978, British Leyland created a
+# new subsidiary known as Land Rover Limited which encompassed much of the
+# original assets of the Rover Company"
+# (https://en.wikipedia.org/wiki/Rover_Company), and the Range Rover has been a
+# Land Rover product for 48 of its 56 years
+# (https://en.wikipedia.org/wiki/Range_Rover). National registers still derive
+# `make` from the type-approval holder, which for these vehicles was Rover
+# Group — the same mechanism that files every German Cupra under SEAT.
+# Land Rover's own current range lists RANGE ROVER / DISCOVERY / DEFENDER
+# (https://www.landrover.co.uk/vehicles/index.html); Rover lists nothing.
+# Each target already exists on the Land Rover side, so these are pure
+# re-attachments — no id is created and no country is lost.
+#
+# ★ NOT MOVED, DELIBERATELY: `car/rover/90` and `car/rover/110`. A slug-shape
+# check flagged them as Land Rover wheelbases; the raws refute it —
+# "ROVER | 90 SEDAN", "ROVER | ROVER 90 SALOON LHD", "ROVER | 110 SALOON",
+# plus 392 uk_dft "ROVER 90" rows sitting alongside the published P4 range
+# (rover/60, /75, /80, /95, /100). They are Rover P4 saloons (1953-59 and
+# 1962-64, https://en.wikipedia.org/wiki/Rover_P4), and the DVLA files 392
+# ROVER 90 cars under make ROVER while filing 2,082 LAND ROVER 90 cars and
+# 13,306 LAND ROVER 90 vans separately in the same table. Moving them would
+# have destroyed 534 vehicles of Rover evidence and left the P4 range with two
+# holes in it.
+#
+# ★ ALSO NOT MOVED, AND FOR THE SAME REASON: `car/rover/109` (2 vehicles,
+# nl 1 + nz 1, both raws a bare "109"). It is tempting — 109in is the Land
+# Rover long-wheelbase (1956-85, https://en.wikipedia.org/wiki/Land_Rover_series)
+# and the Rover P4 range was 60/75/80/90/95/100/105/110, which contains no 109
+# (https://en.wikipedia.org/wiki/Rover_P4). But that argument is ABSENCE of
+# evidence: "no Rover 109 appears in a closed list, therefore it is a Land
+# Rover". Every other move in this block rests on POSITIVE row evidence —
+# ROVER | ROVER RANGE ROVER x7,227, two genmodels under two makes in one DVLA
+# table, landrover.co.uk listing the nameplate. The 90/110 verdict two
+# paragraphs up is what a slug-shaped inference costs when it is wrong: it
+# would have destroyed 534 vehicles of P4 evidence. `109` is the same shape of
+# argument with a smaller number attached, and the number is not what makes it
+# wrong. HELD until someone finds a "ROVER 109" row that names a body, or
+# proves none exists. Failed routes, both tried: (1) raw re-parse — both raws
+# are literally "109", nothing left to recover; (2) body word — neither row
+# carries one, so the SEDAN/SALOON vs STATION WAGON discriminator that settled
+# 90 and 110 is unavailable here. Confidence in the Land Rover reading would
+# be MEDIUM at best, and skipped beats assumed.
+#
+# ORDERING: `Range` and `Ranger Rover` are renamed to `Range Rover` under the
+# `Rover:` block in the SAME change (moves.yml rule 1 — keys are POST-rename),
+# and rule 2 (a null rename beats a move) is satisfied: no model named here is
+# nulled in this change.
+"Rover|Range Rover": "Land Rover|Range Rover"   # 8,427 car + 659 van + 6 truck. uk_dft genmodel "ROVER RANGE ROVER" x7,227 car / x508 van; nl_rdw "RANGE ROVER" x984; nz_nzta x146. Target car/land-rover/range-rover carries 14 countries / 140,744 vehicles, so this is a re-attachment onto a far larger record (https://en.wikipedia.org/wiki/Range_Rover)
+"Rover|Defender": "Land Rover|Defender"         # van 6 (fi 2, nl 4) + car 5 (nl, candidate). The Defender name dates from the 1991 model year, thirteen years after Land Rover Limited was created — it was NEVER a Rover-marque product (https://en.wikipedia.org/wiki/Land_Rover_Defender). FIRES IN car AND van
+"Rover|Discovery": "Land Rover|Discovery"       # 1 vehicle (nz, candidate) — raw "DISCOVERY TDI 5 DOOR". The Discovery launched in 1989 under Land Rover Limited (https://en.wikipedia.org/wiki/Land_Rover_Discovery)
+# ── Jaguar rows that are Land Rovers (the shared JAGUAR LAND ROVER registrant)
+# normalizer.rb#split_compound_make already routes raw make "JAGUAR LAND ROVER"
+# by nameplate (normalizer.rb:67-79) and the corpus confirms it works; these two
+# rows arrive under a BARE "JAGUAR" make string instead, so the split never
+# sees them.
+"Jaguar|Range Rover Evoque": "Land Rover|Range Rover Evoque"  # 4 vehicles (es 1, nl 3). Target car/land-rover/range-rover-evoque carries 14 countries / 252,900 vehicles (https://www.landrover.co.uk/vehicles/index.html)
+"Jaguar|Defender": "Land Rover|Defender"                      # 3 vehicles (es, nl), van kind. Target van/land-rover/defender carries es,fi,gb,lu,nl / 126,728 vehicles (https://en.wikipedia.org/wiki/Land_Rover_Defender)
+# ── MG models registered under make ROVER ────────────────────────────────────
+# MG was a Rover Group marque 1986-2000 and an MG Rover marque 2000-2005, so the
+# registers file MG-badged cars under ROVER. Both targets already exist.
+# NB the Rover MINI is deliberately NOT in this class: the Mini was badged and
+# sold as a "Rover Mini" 1988-2000 and the DVLA genmodel is literally
+# ROVER | ROVER MINI (29,832 registrations), so it stays under Rover
+# (https://en.wikipedia.org/wiki/Mini).
+"Rover|Mgf": "MG|MGF"                            # 489 vehicles (fi 2, lu 1, nl 27, nz 459). The MGF is an MG (1995-2002, https://en.wikipedia.org/wiki/MG_F); target car/mg/mgf carries fi,gb,lu,nl,nz
+"Rover|MG Zt": "MG|ZT"                           # 2 vehicles (fi 1, nl 1). The MG ZT is an MG (2001-05, https://en.wikipedia.org/wiki/MG_ZT); target car/mg/zt carries gb,nl and GAINS fi
+# ── Austin-Healeys filed under make AUSTIN (wave-4 MG+Austin dossier, 2026-08-01) ──
+# DVLA files them as Make=AUSTIN with GenModel="AUSTIN HEALEY"/"AUSTIN SPRITE"
+# while ALSO carrying a separate Make="AUSTIN HEALEY" whose 5,139 GB rows are
+# 100% "MODEL MISSING" (uk_veh0120_uk.csv, OGL v3, measured 2026-08-01). nl_rdw
+# and nz_nzta write "HEALEY 3000", "HEALEY SPRITE", "HEALY SPRITE" etc. under
+# merk=AUSTIN. Austin-Healey is its own marque — "The Austin-Healey marque was
+# established through an arrangement set up in 1952 between Leonard Lord of the
+# Austin division of the British Motor Corporation (BMC) and Donald Healey"
+# (https://www.healey.org/about-the-marque) — so this is NAMING §1's "the make
+# is the marque, not the registrant".
+# CORROBORATES identity-austin.yml's four `make_boundary: austin-healey`
+# nominations (car/austin/healey-100 Q432387, healey-100-6 Q4822933,
+# healey-3000 Q780854, healey-sprite Q780868) — all four checked, all correct.
+# Rule 1: every key below is the canonical string produced by the Austin block's
+# renames above (renames run BEFORE moves), which is why four move lines replace
+# twenty. Rule 3: each string names ONE marque's model outright, so none pools.
+# NOT moved, deliberately: car/austin/sprite (the 1971 Austin Sprite is a real
+# Austin nameplate — "the final 1,022 Sprites built were simply Austin Sprites",
+# https://austinsprite.co.uk/, and DVLA gives it its own GenModel AUSTIN SPRITE);
+# car/austin/healey and car/austin/healy (they carry no nameplate at all).
+"Austin|Healey 100":    "Austin-Healey|100"     # Austin-Healey 100 (BN1/BN2) 1953-1956 — https://en.wikipedia.org/wiki/Austin-Healey_100
+"Austin|Healey 100-6":  "Austin-Healey|100-6"   # Austin-Healey 100-6 (BN4/BN6) 1956-1959 — https://en.wikipedia.org/wiki/Austin-Healey_100-6
+"Austin|Healey 3000":   "Austin-Healey|3000"    # Austin-Healey 3000 Mk I-III 1959-1967 — https://en.wikipedia.org/wiki/Austin-Healey_3000
+"Austin|Healey Sprite": "Austin-Healey|Sprite"  # Austin-Healey Sprite Mk I-IV 1958-1971 — https://en.wikipedia.org/wiki/Austin-Healey_Sprite
+
+# ── VDL MidCity filed under the chassis maker (Mercedes residual dossier §A.1.8,
+# applied 2026-08-02) ────────────────────────────────────────────────────────
+# NAMING §1: "in `bus`, the **bodybuilder** is the make (Plaxton/Caetano
+# precedent)". bus/mercedes-benz/midcity (fi|nl, d8) is the VDL MidCity, and one
+# of its two raws names the marque outright: fi_traficom writes
+# merk="Mercedes-Benz" handelsbenaming="VDL MidCity". Its other raw is bare
+# "MIDCITY" (nl_rdw x2, first reg 2020) — the SAME spelling nl_rdw uses under
+# make=VDL for the same product ("MIDCITY" x15, "MIDCITY ELECTRIC" x30). The
+# target already exists and is well-populated: bus/vdl/midcity carries
+# fi:fi_traficom, gb:uk_dft, nl:nl_rdw, so the move loses no (country,source)
+# pair — both of the Mercedes record's pairs are already on the survivor.
+#
+# ONLY THE FUSED SPELLING MOVES, and that is a measurement, not caution.
+# `Mercedes-Benz|Mid` — the dossier's second draft key — is REFUTED by the
+# corpus: the move vocabulary is kind-blind, and in the TRUCK kind the string
+# "Mid" is produced by nl_rdw's "MID-LIFT 10X8" (x2), a mid-lift-axle Mercedes
+# TRUCK. Shipping that key would file a Mercedes truck as a VDL bus. The bus-kind
+# "MID CITY" rows it would have rescued (fi x1, nl x2, first reg 2014) stay on
+# bus/mercedes-benz/mid, reported rather than mis-moved; nl_rdw also holds
+# "SPRINTER MID CITY" (2011), so the spaced form is not unambiguously VDL either.
+"Mercedes-Benz|Midcity": "VDL|Midcity"   # target is the CANONICAL DISPLAY (moves.yml rule "TARGET IS THE CANONICAL, not the raw form" — moves are not re-normalized against the destination make): bus/vdl/midcity publishes the name "Midcity", so "VDL|MidCity" would have minted a second record on the same slug
+
+# ── 2026.11.2 completeness moves (research 2026-11-09; counts = 2026.11.1 frozen
+# candidates, every target a live 2026.11.1 id unless marked NEW) ─────────────
+# Brand words filed in the make column (AU/TH/IL/NZ/NL/GB registers), one marque each.
+"Tank|300": "Tank|Tank 300"         # au_bitre "TANK | 300" 6,110 veh; SUPERSEDED 2026-11-10: Tank is a GWM sub-brand with its own make (coordinator ruling: follow the #346 sub-brand decision, NAMING section 8)
+"Tank|500": "Tank|Tank 500"         # au_bitre "TANK | 500" 1,770 veh; same ruling
+"Gwm Tank|300": "Tank|Tank 300"     # th_dlt "GWM TANK | 300 HYBRID" 439 veh; same ruling
+"Gwm Tank|500": "Tank|Tank 500"     # th_dlt "GWM TANK | 500 HYBRID" 115 veh; same ruling
+"Chery|Omoda": "Omoda|Omoda 5"            # au_bitre/nz "CHERY | OMODA" 4,320 veh: Chery sold the Omoda 5 in Australia before the Omoda brand split (CarExpert brand overview)
+"Ora|ES11": "Ora|Good Cat"              # au_bitre "ORA | ES11" 1,761 veh: ES11 is GWM's series code for the Ora hatch sold in AU (CarExpert/CarsGuide)
+"Honda|Mdx": "Acura|Mdx"                  # au_bitre/nz "HONDA | MDX" 1,365 veh: the Acura MDX was sold Honda-badged in Australia (2003–06)
+"Hyundai|Genesis GV60": "Genesis|GV60"    # il_mot "יונדאי | GENESIS GV60" 1,027 veh: Genesis brand word in the model column, Hyundai in the make column
+"Hyundai|Genesis GV70": "Genesis|GV70"    # il_mot 923 veh; same
+"Hyundai|Genesis GV80": "Genesis|GV80"    # il_mot 571 veh; same
+"Hyundai|GV80": "Genesis|GV80"              # co-move (id-contract move-split gate): badge-free twin hyundai/gv80 — the GV80 is a Genesis model (genesis.com)
+"Hyundai|Genesis G80": "Genesis|G80"      # il_mot 247 veh; same
+"Hyundai|Genesis G70": "Genesis|G70"      # il_mot 106 veh; same
+"Hyundai|G70": "Genesis|G70"              # co-move (id-contract move-split gate): the badge-free il_mot/nl twin hyundai/g70 — the G70 is a Genesis model (genesis.com), so both spellings move together
+"Hyundai|Genesis GV70EV": "Genesis|Electrified GV70"  # il_mot 127 veh; Genesis names the BEV "Electrified GV70" (the published record)
+"LDV|Mifa": "Maxus|Mifa 9"                # au_bitre/nz "LDV | MIFA" 976 veh: LDV is SAIC Maxus' AU/NZ badge; the Mifa sold there is the Mifa 9
+"MG|Maxus 9": "Maxus|Mifa 9"              # th_dlt "MG | MAXUS 9" 252 veh: MG-distributed Maxus Mifa 9 in Thailand
+"MG|Maxus 7": "Maxus|Mifa 7"              # th_dlt "MG | MAXUS 7" 274 veh: MG-distributed Maxus Mifa 7 (attested in this release, completecar.ie)
+"Chrysler Jeep|Cherokee": "Jeep|Cherokee"             # nz "CHRYSLER JEEP | CHEROKEE" 675 veh — the make string pools two marques, so moves are per model (moves rule 3)
+"Chrysler Jeep|Grand Cherokee": "Jeep|Grand Cherokee" # nz 271 veh; same
+"Chrysler Jeep|Wrangler": "Jeep|Wrangler"             # nz 271 veh; same
+"Land Rover|Rover 75": "Rover|75"         # au_bitre "LAND ROVER | ROVER 75" 576 veh: the Rover 75 (BMW-era Rover), brand word in the model column
+"Land Rover|75": "Rover|75"                 # co-move (move-split gate): the badge-free twin land-rover/75 — Land Rover never built a "75"; the rows are the Rover 75 filed under the BMW-era group make
+"Nekaf|M38A1": "Jeep|M38A1"               # nl_rdw "NEKAF | M38A1" 453 veh: Nekaf built the Willys M38A1 under licence for the Dutch army
+"Nekaf|Jeep": "Jeep|M38A1"                # nl_rdw "NEKAF | JEEP" 352 veh; Nekaf built only the M38A1
+"Nekaf|M 38 A1": "Jeep|M38A1"             # nl_rdw 281 veh; spacing variant
+"Nekaf|M38 A1": "Jeep|M38A1"              # nl_rdw 178 veh; spacing variant
+"Chevrolet GMC|Belair": "Chevrolet|Bel Air"  # uk_dft "CHEVROLET GMC | CHEVROLET GMC BELAIR" 399 veh — DVLA pools Chevrolet+GMC, so per model
+"Chevrolet GMC|Impala": "Chevrolet|Impala"   # uk_dft 246 veh; same
+"Chevrolet GMC|Blazer": "Chevrolet|Blazer"   # uk_dft 185 veh; same
+"Great Wall|Gwm Haval Jolion Pro A": "Haval|Jolion"  # uk_dft "GWM | GWM GWM HAVAL JOLION PRO A" 316 veh: Haval brand word in the model column
+"Toyota|Lexus IS 250": "Lexus|IS"         # il_mot "טויוטה | LEXUS IS 250" 298 veh: Lexus brand word in the model column
+"Toyota|Lexus GS 300": "Lexus|GS"         # il_mot 213 veh; same
+"Toyota|Lexus RX 350": "Lexus|RX"         # il_mot 180 veh; same
+"Toyota|Daihatsu Charade": "Daihatsu|Charade"  # nl_rdw "TOYOTA | DAIHATSU CHARADE" 212 veh: Daihatsu (Toyota-owned) brand word in the model column
+"Auto Union|Audi 90": "Audi|90"           # nl_rdw "AUTO UNION | AUDI 90" 213 veh: Auto Union GmbH was the type-approval holder of early Audis; the model column names the marque
+"Auto Union|Audi 100 CC": "Audi|100"      # nl_rdw 139 veh; same
+"Auto Union|90": "Audi|90"                  # co-move (move-split gate): badge-free twin auto-union/90 (nl_rdw) — Auto Union never sold a "90"; the Audi 90 (B2/B3)
+"Auto Union|100 CC": "Audi|100"             # co-move (move-split gate): badge-free twin auto-union/100-cc (nl_rdw) — the Audi 100 Coupé S/CC (C1)
+"Auto Union|Audi 80 Diesel": "Audi|80"    # nl_rdw 108 veh; same
+"Austin-Morris|Maxi": "Austin|Maxi"       # uk_dft "AUSTIN-MORRIS | AUSTIN-MORRIS MAXI" 234 veh: Austin-Morris was the BL division; the Maxi is an Austin
+"Austin-Morris|Princess": "Austin|Princess"  # uk_dft 105 veh; same (18-22 Series Princess)
+"Ecoauto|Terramar": "Cupra|Terramar"      # es_dgt "ECOAUTO | TERRAMAR E-HYBRID" 141 veh: Spanish importer entity in the make column; the Terramar is a Cupra
+"IZh|412": "Moskvich|412"                 # ua_mvs "ИЖ | 412" 105 veh: the IZh-412 is the Izhevsk-built Moskvich 412 (Za Rulem)
+"Niva|1600": "Lada|Niva 1600"             # fi_traficom "Niva | 1600" 111 veh: Lada Niva 1600, Finnish import string
+# Owner corrections from the 2026.11.2 evidence pass:
+"FAW|T77": "Bestune|T77"                  # es_dgt "FAW | T77" Mar–Sep 2026 109 veh: owner ruling 2026-11-09 "FAW T77 is Bestune" — km77 lists the T77 under Bestune (https://www.km77.com/coches/bestune, accessed 2026-11-09); attested in this release
+
+# ── 2026.11.3: GWM SUB-BRANDS → THEIR OWN MAKES (coordinator ruling 2026-11-10:
+# "follow the sub-brand decision in DECISIONS (#346) for Ora and Tank and make the
+# dataset consistent with it"; NAMING §8 "a sub-brand in the make column is a MOVE").
+# Ora, Tank and Wey are GWM marques with their own badges, sites and dealer
+# networks, exactly like Haval (#346 moved Great Wall|Haval H6 → Haval|H6).
+# Naming follows the Jaecoo/Omoda precedent: a bare number keeps the marque word
+# ("Ora 03", "Tank 300", "Wey 05"; renames.yml Jaecoo "7": Jaecoo 7), a
+# self-identifying name does not ("G9", "Funky Cat", "Good Cat").
+# Every retired great-wall/* id aliases to its successor (former_ids.yml).
+"Great Wall|Ora": "Ora|Good Cat"            # au/my/nz "GWM ORA": the Ora hatch GWM sells in AU/NZ/MY is the Good Cat (Ora|ES11 above)
+"Great Wall|Ora 03": "Ora|Ora 03"           # ar/de/gb: ORA 03, the EU/UK name of the Good Cat since 2024
+"Great Wall|Ora 07": "Ora|Ora 07"           # de
+"Great Wall|Ora 5": "Ora|Ora 5"             # ar/de/es/il
+"Great Wall|Ora Funky Cat": "Ora|Funky Cat" # es/il/nl: the UK/EU launch name (regional name, separate record: Pajero/Montero precedent)
+"Great Wall|Tank 300": "Tank|Tank 300"      # ar/au/my/th
+"Great Wall|Tank 500": "Tank|Tank 500"      # au/my/th
+"Great Wall|Tank": "Tank|Tank 300"          # nz "GWM | TANK" 1,451 veh (the only bare-Tank row in any register). Coordinator ruling 2026-11-10 (owner Q2 of the 11.3 report): fold into the Tank make with a former_id. CAVEAT: the NZ line pools the Tank 300 and the Tank 500, both on sale in NZ (https://www.carexpert.co.nz/gwm/tank-300 , https://www.carexpert.co.nz/gwm/tank-500 , accessed 2026-11-10); the register cannot split them, so the nz counts on tank-300 include an unsplit 500 share
+"Great Wall|Wey 03": "Wey|Wey 03"           # de/nl
+"Great Wall|Wey 05": "Wey|Wey 05"           # de (attested 2026.11.2)
+"Great Wall|Wey G9": "Wey|G9"               # my
+
+# ── 2026.11.4: AU BITRE "MITSUBISHI <x> SERIES" truck rows are Mitsubishi Fuso trucks (Fuso is the truck marque;
+# the published records live under make Mitsubishi Fuso). Nissan Condor is the UD Condor (UD Trucks, ex-Nissan Diesel).
+"Mitsubishi|Fk Series": "Mitsubishi Fuso|FK"   # R1104 au_bitre truck 4041 ("MITSUBISHI FK SERIES"); MITSUBISHI badge on Fuso Fighter FK; Fuso AU warranty "Fighter FK - Medium Duty Truck" (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Mitsubishi|FM Series": "Mitsubishi Fuso|FM"   # R1104 au_bitre truck 3070 ("MITSUBISHI FM SERIES"); Fuso AU warranty "Fighter FM / FN - Medium Duty Tr[uck]" (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Mitsubishi|Fv Series": "Mitsubishi Fuso|FV"   # R1104 au_bitre truck 1038 ("MITSUBISHI FV SERIES"); Fuso FV (attested Mitsubishi Fuso|FV via fuso.com.au warranty) (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Mitsubishi|Fg Series": "Mitsubishi Fuso|Canter"   # R1104 au_bitre truck 698 ("MITSUBISHI FG SERIES"); FG is the 4WD Canter: "reintroduced the important low range mode to its latest four-wheel-drive Canter FG" (https://www.fullyloaded.com.au/product-news/1502/fuso-adds-improvements-to-canter-fg-4wd-truck, accessed 2026-11-10)
+"Mitsubishi|FM": "Mitsubishi Fuso|FM"   # R1104 au_bitre truck 471 ("MITSUBISHI FM515"); FM515 = Fighter FM (Fuso AU "Fighter FM / FN") (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Mitsubishi|Fp Series": "Mitsubishi Fuso|FP"   # R1104 au_bitre truck 200 ("MITSUBISHI FP SERIES"); Fuso FP attested (fuso.com.au) (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Nissan|Condor": "Ud|Condor"   # R1104 au_bitre truck 164 ("NISSAN CONDOR"); Prior pass; UD AU Condor history (https://www.udtrucks.com/australia/about-us/innovation/product-history/1975, accessed 2026-11-10)
+"Mitsubishi|Fs Series": "Mitsubishi Fuso|FS"   # R1104 au_bitre truck 139 ("MITSUBISHI FS SERIES"); Fuso FS attested (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+"Mitsubishi|Fk": "Mitsubishi Fuso|FK"   # R1104 au_bitre truck 62 ("MITSUBISHI FK415"); Fighter FK (https://www.fuso.com.au/protecting-your-fuso/vehicle-warranty, accessed 2026-11-10)
+
+# ── 2026.11.4: CONVERTER MAKES re-homed onto the base vehicle (makes/converters.yml; owner ruling
+# 2026-11-10 held item 7). These moves catch the same strings in every register (nl rows too).
+"Zago Automotive|Crafter": "Volkswagen|Crafter"   # es 3, nl 8 — a Zago conversion of the VW Crafter
+"Mebauto|Proace Mebauto": "Toyota|Proace"         # es 4, nl 2 — a Mebauto body on the Toyota Proace
+
+# ── 2026.11.5: HSV (Holden Special Vehicles) is its own make (owner ruling 2026-11-10: a separate manufacturer
+# with its own compliance). HSV products filed under HOLDEN move here; GTS stays with Holden (a bare
+# "HOLDEN GTS" row may be the Monaro GTS) and "H S" is too terse to call.
+"Holden|Clubsport": "HSV|Clubsport"   # base; au_bitre 1394 (attach) + nz_nzta 2; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role 
+"Holden|Hsv Club Sport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Clubsport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Clubsport A": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Clubsport Auto": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Club Sport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Club Sport 200": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Commodore Club Sport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Commodore Clubsport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Vp Hsv Club Sport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Vp Clubsport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Vp Clubsport Auto": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Vr Clubsport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Clubsport Wagon": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Clubsport Vp": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Executive Hsv Club S": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Anniversary Hsv Club": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|V8 Vp Hsv Clubsport": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Club Sport 185I": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Club Sport 5000I": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Club Sport Ann": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Hsv Club Sport Wagon": "HSV|Clubsport"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Clubsport : When the Manta disappeared, the Clubsport effectively took over the role as the base HSV m
+"Holden|Senator": "HSV|Senator"   # base; au_bitre 236 (attach) + nz_nzta 21; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-top
+"Holden|Hsv Senator": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Hsv Senator 215": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Hsv Senator 185": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Senator 185I": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Senator 215I": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Senator 1851": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Vr Commodore Senator": "HSV|Senator"   # variant folded; nz_nzta; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Senator : ... the Senator was a more discreet offering and was based on the range-topping Calais") ; h
+"Holden|Avalanche": "HSV|Avalanche"   # nz_nzta 104; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "HSV naturally followed suit with Adventra-based Avalanche wagon and Crewman-based Avalanche XUV") ; https://www.hs
+"Holden|Grange": "HSV|Grange"   # nz_nzta 14; van twin uk_dft 1 (key is kind-blind); https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Grange : Sometimes you want performance with the space of a long wheelbase s
+"Holden|Gto": "HSV|GTO"   # au_bitre 359 (attach-only); https://www.hsv.com.au/classics/see/VY/Coupe-GTO (fetched 2026-11-10: "HSV GTO Coupé"; VY "Coupe GTO"); https://www.carexpert.com.au/car-news/farewell-hsv lists the HSV "Co
+"Holden|Maloo": "HSV|Maloo"   # published car/holden/maloo [gb,nz]; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Maloo : Introduced in 1992, the HSV ute") ; https://www.hsv.com.au/classics/see/VY/Coupe-GT
+"Holden|Maloo R8": "HSV|Maloo"   # nl_rdw 1 (HOLDEN | MALOO R8); R8 is the Maloo generation/trim; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Maloo : Introduced in 1992, the HSV ute") ; https://www.hsv.com.
+"Holden|Hsv Maloo Ute A": "HSV|Maloo"   # nz_nzta 1; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Maloo : Introduced in 1992, the HSV ute") ; https://www.hsv.com.au/classics/see/VY/Coupe-GTO
+"Holden|Hsv Manta Wagon": "HSV|Manta"   # nz_nzta 1; Manta wagon; https://www.carexpert.com.au/car-news/farewell-hsv (fetched 2026-11-10: "Manta : Built between from 1995 and 1999, the Manta was a short-lived entry-level sedan"); https://www.
+
+# ── 2026.11.5 completeness moves (curation agents per region, research 2026-11-10): sub-brands filed under the parent,
+# bodybuilder rows onto the base vehicle, SIN MARCA rows whose nameplate names the maker, plant labels filed under another maker.
+"Ecoauto|Zafira": "Opel|Zafira"   # R1105 ES/AR: es_dgt 15; Ecoauto = conversion bodybuilder on Opel Zafira; DGT re-homing did not reach a published record
+"Sin Marca|Nuevo C3 Aircross Hybr": "Citroën|C3 Aircross"   # R1105 ES/AR: es_dgt 11; "Sin Marca" placeholder make; Nuevo prefix + Hybrid tail on published C3 Aircross
+"Sin Marca|Corsa GS 1.2T Xhl MT6": "Opel|Corsa"   # R1105 ES/AR: es_dgt 8; Sin Marca placeholder make; ICE string (1.2T) - matches existing renames "Corsa GS 1.2T Xht Hybr": "Corsa"
+"Sin Marca|2008 Allure": "Peugeot|2008"   # R1105 ES/AR: es_dgt 7; Sin Marca placeholder make; grade tail
+"Bergadana|T21-Fun-Mbvito": "Mercedes-Benz|Vito"   # R1105 ES/AR: es_dgt 7; Bergadana (ambulance/vehicle conversion) on Mercedes Vito ("Mbvito"); published car/mercedes-benz/vito
+"Sin Marca|Nuevo C4": "Citroën|C4"   # R1105 ES/AR: es_dgt 6; Sin Marca; "Nuevo" prefix (owner cleanup: fold Nuevo spellings)
+"Sin Marca|C3 TURBO100 S&s 6V Max": "Citroën|C3"   # R1105 ES/AR: es_dgt 6; Sin Marca; engine/grade tail
+"Sin Marca|Nuevo C4X": "Citroën|C4X"   # R1105 ES/AR: es_dgt 5; Sin Marca; Nuevo prefix
+"Sin Marca|208 5P Allure Turbo 10": "Peugeot|208"   # R1105 ES/AR: es_dgt 5; Sin Marca; body/grade/engine tail
+"Sin Marca|208 5P Allure": "Peugeot|208"   # R1105 ES/AR: es_dgt 4; Sin Marca; body/grade tail
+"Sin Marca|2008 GT": "Peugeot|2008"   # R1105 ES/AR: es_dgt 4; Sin Marca; GT grade
+"Jaguar|Range Rover Sport": "Land Rover|Range Rover Sport"   # R1105 ES/AR: es_dgt 4; register filed under Jaguar (JLR); published car/land-rover/range-rover-sport
+"Link&co|Lynk & Co 01": "Lynk & Co|01"   # R1105 ES/AR: es_dgt 3; make spelling "Link&co"; model carries make; published car/lynk-co/01
+"Sin Marca|3008 Allure Exclusive": "Peugeot|3008"   # R1105 ES/AR: es_dgt 3; Sin Marca; grade tail
+"Sin Marca|2008 Allure Turbo 100": "Peugeot|2008"   # R1105 ES/AR: es_dgt 3; Sin Marca; grade/engine tail
+"Sin Marca|Corsa GS 1.2T Xhl Hybr": "Opel|Corsa"   # R1105 ES/AR: es_dgt 3; Sin Marca; ICE hybrid tail (1.2T), matches existing Corsa GS renames
+"Sin Marca|208 5P Style": "Peugeot|208"   # R1105 ES/AR: es_dgt 3; Sin Marca; body/grade tail
+"Sin Marca|2008 Style": "Peugeot|2008"   # R1105 ES/AR: es_dgt 3; Sin Marca; grade tail
+"Sin Marca|Nuevo C5 Aircross Hybr": "Citroën|C5 Aircross"   # R1105 ES/AR: es_dgt 3; Sin Marca; Nuevo prefix + Hybrid tail
+"Tecnove|Kg Mobility Musso Gran": "KGM|Musso"   # R1105 ES/AR: es_dgt 77; Tecnove = bodybuilder; base "KG Mobility Musso Grand" (long-bed Musso) -> published van/kgm/musso (es)
+"DR|Evo CROSS4": "Evo|Cross4"   # R1105 ES/AR: es_dgt 50; EVO is a DR-group brand; published van/evo/cross4 (es)
+"Mebauto|Transit Chasis Mebauto": "Ford|Transit"   # R1105 ES/AR: es_dgt 26; Mebauto = bodybuilder on Ford Transit chassis; published van/ford/transit
+"Jeanje|Transit/Caja Cerrada": "Ford|Transit"   # R1105 ES/AR: es_dgt 12; Jeanje = bodybuilder; "Transit/Caja Cerrada" = Transit + box body
+"Ecoauto|Movano": "Opel|Movano"   # R1105 ES/AR: es_dgt 10; Ecoauto = conversion bodybuilder on Opel Movano
+"Farizon Auto|V7E": "Farizon|V7E"   # R1105 ES/AR: es_dgt 9; make spelling "Farizon Auto"; published van/farizon/v7e
+"Bahia V.i.|35C16": "Iveco|Daily"   # R1105 ES/AR: es_dgt 9; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Its System|35S14": "Iveco|Daily"   # R1105 ES/AR: es_dgt 7; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Multitel|35S14-Multitel": "Iveco|Daily"   # R1105 ES/AR: es_dgt 7; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Serrano|Master Red Ccab": "Renault|Master"   # R1105 ES/AR: es_dgt 7; Serrano = bodybuilder; Master crew-cab
+"Jeanje|35S16 / Frigorifico": "Iveco|Daily"   # R1105 ES/AR: es_dgt 7, es_dgt 3; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Hermont|Canter 3S13 Amt": "Mitsubishi Fuso|Canter"   # R1105 ES/AR: es_dgt 6; Fuso Canter code (3S13/3S15/6S15); bodybuilder make, base = published van/mitsubishi-fuso/canter (es)
+"Vemasur|Kg Mobility Musso Gran": "KGM|Musso"   # R1105 ES/AR: es_dgt 6; Vemasur = bodybuilder; Musso Grand -> published van/kgm/musso
+"Sin Marca|Rifter Active Business": "Peugeot|Rifter"   # R1105 ES/AR: es_dgt 6; Sin Marca placeholder make; grade tail; published van/peugeot/rifter
+"Jeanje|35C16/FRIGORIFICO": "Iveco|Daily"   # R1105 ES/AR: es_dgt 6, es_dgt 4; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Its System|35C16": "Iveco|Daily"   # R1105 ES/AR: es_dgt 6; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Sortimo|Mercedes-Benz Esprinte": "Mercedes-Benz|eSprinter"   # R1105 ES/AR: es_dgt 6; Sortimo = van-racking upfitter; "Mercedes-Benz Esprinte(r)" truncated; published van/mercedes-benz/esprinter
+"Jeanje|35S16/CAJA Cerrada": "Iveco|Daily"   # R1105 ES/AR: es_dgt 5; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Volquetes Gonzalvez|Canter 6S15": "Mitsubishi Fuso|Canter"   # R1105 ES/AR: es_dgt 5; Fuso Canter code (3S13/3S15/6S15); bodybuilder make, base = published van/mitsubishi-fuso/canter (es)
+"Carrocerias Minda|35C16": "Iveco|Daily"   # R1105 ES/AR: es_dgt 4; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily) (note: catalog a
+"Carrocerias Sanca, S.a.|Crafter": "Volkswagen|Crafter"   # R1105 ES/AR: es_dgt 4; Carrocerias Sanca = bodybuilder on VW Crafter
+"Multitel|Ranger-Multitel": "Ford|Ranger"   # R1105 ES/AR: es_dgt 4; Multitel = aerial-platform upfitter on Ford Ranger; published van/ford/ranger
+"Feniks|D-Max EV": "Isuzu|D-Max"   # R1105 ES/AR: es_dgt 4; Feniks = conversion on Isuzu D-Max (EV); published van/isuzu/d-max
+"Eurocarrocera|Toyota Hilux": "Toyota|Hilux"   # R1105 ES/AR: es_dgt 4; Eurocarrocera = bodybuilder on Toyota Hilux
+"Sin Marca|Berlingo Talla M Blueh": "Citroën|Berlingo"   # R1105 ES/AR: es_dgt 4; Sin Marca; "Talla M" = size M, BlueHDi tail; published van/citroen/berlingo
+"Automobiles Peugeot|Boxer": "Peugeot|Boxer"   # R1105 ES/AR: es_dgt 4; make "Automobiles Peugeot" = Peugeot legal name; published van/peugeot/boxer
+"Jeanje|35C16 / Frigorifico": "Iveco|Daily"   # R1105 ES/AR: es_dgt 6, es_dgt 4; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Carrocerias Sevilla|Canter 3S15": "Mitsubishi Fuso|Canter"   # R1105 ES/AR: es_dgt 4; Fuso Canter code (3S13/3S15/6S15); bodybuilder make, base = published van/mitsubishi-fuso/canter (es)
+"Jeanje|35C16 / Caja Cerrada": "Iveco|Daily"   # R1105 ES/AR: es_dgt 4; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Sin Marca|Berlingoátalla M Blueh": "Citroën|Berlingo"   # R1105 ES/AR: es_dgt 3; Sin Marca; mojibake "Berlingoátalla" = "Berlingo Talla"
+"Jeanje|35S16/FRIGORIFICO": "Iveco|Daily"   # R1105 ES/AR: es_dgt 7, es_dgt 3; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Furcar|35C18": "Iveco|Daily"   # R1105 ES/AR: es_dgt 3; Iveco Daily model code (35S/35C = 3.5 t single/twin rear wheel, 14/16/18 = power); bodybuilder make, base vehicle Iveco Daily (published van/iveco/daily)
+"Carrocerias Sanca Sa|Fiat Ducato": "Fiat|Ducato"   # R1105 ES/AR: es_dgt 3; Carrocerias Sanca = bodybuilder; published van/fiat/ducato
+"Jimeca|Canter 3S15": "Mitsubishi Fuso|Canter"   # R1105 ES/AR: es_dgt 3; Fuso Canter code (3S13/3S15/6S15); bodybuilder make, base = published van/mitsubishi-fuso/canter (es)
+"Piaggio|Partner": "Peugeot|Partner"   # R1105 IL: il_mot 637; MoT make table (d00812f4) files tozeret_cd 858 'פיג'ו טורקיה' (Peugeot Turkey) with tozar 'פיאג'ו' (Piaggio) - a register mislabel. All 636 rows: kinuy PARTNER, degem GC9
+"Piaggio|Yl": "Peugeot|Boxer"   # R1105 IL: il_mot 475; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ylbnfa": "Peugeot|Boxer"   # R1105 IL: il_mot 252; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ye": "Peugeot|Boxer"   # R1105 IL: il_mot 215; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ylbpfa": "Peugeot|Boxer"   # R1105 IL: il_mot 183; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ylbnfc": "Peugeot|Boxer"   # R1105 IL: il_mot 164; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Yltmfa": "Peugeot|Boxer"   # R1105 IL: il_mot 134; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ylbpfc": "Peugeot|Boxer"   # R1105 IL: il_mot 124; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+"Piaggio|Ycbmfa": "Peugeot|Boxer"   # R1105 IL: il_mot 108; VIN WMI VF3 + model letter Y = Peugeot Boxer (RDW type 'Y' -> BOXER 8,388 + PEUGEOT BOXER 1,937; no other handelsbenaming). Register make mislabel: MoT make table d00812f
+
+# ── 2026.11.6 BODYBUILDER MAKE "Junge Fahrzeugbau" → the base chassis (pending owner
+# confirmation; coordinator ruling 2026-11-10, following the 2026.11.4 converter ruling
+# "re-home converter makes already published onto the base vehicle … unless the converter is
+# a genuine manufacturer with its own nameplates"). Junge Fahrzeugbau GmbH builds box/
+# refrigerated bodies; every nameplate the registers write under it is the CHASSIS maker's:
+# Sprinter/Atego (Mercedes-Benz), Daily codes 35S16/35C16/35C18/35S21/70C18/70C21/70C14G
+# (Iveco: 35S/35C = 3.5 t single/twin rear wheel — same reading as the R1105 "Furcar|35C18"
+# line above), TGL/TGE (MAN), Canter (Mitsubishi Fuso), Transit (Ford), Crafter (Volkswagen).
+# Its own body codes ("Jf/Dc KST03" …) are not nameplates: renames.yml nulls them. Keys are
+# the strings the normalizer produces after the legal-form rule folds "… GMBH" (replay
+# 2026-11-10). Retired ids: former_ids.yml, same date.
+"Junge Fahrzeugbau|Sprinter": "Mercedes-Benz|Sprinter"   # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | SPRINTER") 338 van + 312 truck veh
+"Junge Fahrzeugbau|Srinter": "Mercedes-Benz|Sprinter"    # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | SRINTER") — register typo of SPRINTER, 1+1
+"Junge Fahrzeugbau|Atego": "Mercedes-Benz|Atego"         # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | ATEGO") 67 truck + 55 van
+"Junge Fahrzeugbau|Atego 967.000": "Mercedes-Benz|Atego" # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | ATEGO 967.000") — 967 = the Atego's Mercedes type series
+"Junge Fahrzeugbau|35S16": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 35S16") 39+38
+"Junge Fahrzeugbau|35C16": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 35C16") 28+26
+"Junge Fahrzeugbau|35C18": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 35C18") 4+4
+"Junge Fahrzeugbau|35S21": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 35S21") 1+1
+"Junge Fahrzeugbau|70C18": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 70C18") 2+2
+"Junge Fahrzeugbau|70C21": "Iveco|Daily"                 # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 70C21") 3+3
+"Junge Fahrzeugbau|70C14G": "Iveco|Daily"                # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | 70C14G") 1 (G = CNG Daily)
+"Junge Fahrzeugbau|TGL": "MAN|TGL"                       # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | TGL") 19+17
+"Junge Fahrzeugbau|Tge": "MAN|Tge"                       # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | TGE") 6+6
+"Junge Fahrzeugbau|Canter": "Mitsubishi Fuso|Canter"     # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | CANTER") 10+6
+"Junge Fahrzeugbau|Transit": "Ford|Transit"              # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | TRANSIT") 6+5
+"Junge Fahrzeugbau|Crafter": "Volkswagen|Crafter"        # Junge Fahrzeugbau box body on this chassis (RDW/FI/ES/LU/NO "JUNGE FAHRZEUGBAU GMBH | CRAFTER") 6+6
+
+# ── 2026.11.6 Westfalia-converted Ford Nugget filed under the converter's company name ──
+"Westfalia Mobil Gmbh|Nugget": "Ford|Nugget"   # fi_traficom "WESTFALIA MOBIL GMBH | NUGGET" (published car/westfalia-mobil-gmbh/nugget); the Nugget is "sold by Ford and converted by Westfalia" — https://en.wikipedia.org/wiki/Ford_Transit_Custom (accessed 2026-11-10) [wikipedia]; live car/ford/nugget
+
+# ── 2026.11.7 residual curation moves (region agents, research 2026-11-10).
+"Indian Motorcycles|Scout": "Indian|Scout"   # R1105 AU: au_bitre 452; make-spelling: "Indian Motorcycles" is Indian (make alias missing). Indian Motorcycle Australia nav: "Cruiser Scout ... Scout Classic Scout Bobber Super Scout All Scout"; (http
+"Piaggio|Gilera Runner 125FX Ddsp": "Gilera|Runner 125"   # R1105 NL: nl_rdw 236; Gilera Runner is a Gilera model (Piaggio group) filed under make PIAGGIO; '125 FX DDSP' = 124cc FX trim (RDW type M07, 124cc). Published motorcycle/gilera/runner-125
+"Piaggio|Runner 125FX Ddsp": "Gilera|Runner 125"   # 2026.11.7 co-move (id-contract move-split gate): the badge-free twin of the "Piaggio|Gilera Runner 125FX Ddsp" row above — the same Gilera Runner 125 FX DDSP filed under make PIAGGIO (nl_rdw); target motorcycle/gilera/runner-125 is published
+"Piaggio|Gilera Runner": "Gilera|Runner"   # R1105 NL: nl_rdw 212; Gilera Runner filed under make PIAGGIO (Piaggio group); raw 'GILERA RUNNER' carries no capacity (RDW rows 49/124/176cc). Published motorcycle/gilera/runner (umbrella)
+"Quadro Vehicles|QV3": "Quadro|QV3"   # R1105 NL: nl_rdw 223; make alias: 'QUADRO VEHICLES' is the company name of Quadro; QV3 already published as motorcycle/quadro/qv3 (RDW TAN e9*168/2013*11005 QV3 234)
+"Iveco Multitel|35S14 Multitel": "Iveco|Daily"   # R1105 NL: nl_rdw 198; make alias: 'IVECO - MULTITEL' = Iveco Daily with a Multitel aerial platform; raw 'IVECO 35S14 - MULTITEL' / '35S14 - MULTITEL'. renames.yml already maps Iveco '35S14 Mul
+"Accell-Nederland|Koga E-XLR8": "Koga|E-XLR8"   # R1105 NL: nl_rdw 283; "KOGA E-XLR8 - erstes S-Pedelec der Marke vor Präsentation" ... "KOGA E-XLR8 mit EG-Typgenehmigung". Accell-Nederland is the parent group; Koga has no published moped rec (https:
+"Vespa|Sfera": "Piaggio|Sfera 50"   # R1105 NL: nl_rdw 259; Sfera is a Piaggio nameplate filed under VESPA; 49cc; Piaggio/Sfera 50 is published (moped)
+"Gts|HL6.0S": "Luqi|HL6.0S"   # R1105 NL: nl_rdw 258; HL6.0S is LUQI's nameplate (TAN e9*168/2013*11627 shared with HL6.0S 1185, LUQI INTELLIGENT TECHNOLOGY); GTS is a reseller; Luqi/HL6.0S is published (moped)
+"Ciao|C7E1": "Piaggio|Ciao"   # R1105 NL: nl_rdw 254; Make column CIAO is the Piaggio Ciao nameplate (Piaggio publishes Ciao); C7E1 is a Ciao frame/type code (cf. register CIAO C7, C7E4T (CIAO P)); all 254 are 50cc. Target p
+"Accell-Nederland|Koga Pace B20": "Koga|Pace B20"   # R1105 NL: nl_rdw 252; "The PACE B20 is a high-end speed pedelec for the real cycling enthusiast." Accell is the Koga parent/importer; Koga has no published moped record (Koga/Pace B20 also app (https:
+"Spartamet|Sparta Met": "Sparta|Met"   # R1105 NL: nl_rdw 228; Raw "SPARTA MET" (30cc) is the same string that Sparta files 7849 times, feeding the published moped/sparta/met; Spartamet is the Sparta product, not a make
+"Piaggio|Vespa Sprint S Elettrica": "Vespa|Sprint S Elettrica"   # R1105 NL: nl_rdw 218; "Vespa Sprint S Elettrica 45 - Technische Daten: Baujahr 2024, 2025, 2026". Vespa has no published Sprint S Elettrica (has Primavera Elettrica, Elettrica, Sprint); 45 is (https:/
+"Accell-Nederland|Batavus Razer Turbo": "Batavus|Razer Turbo"   # R1105 NL: nl_rdw 216; "Speed pedelecs > Batavus Razer Turbo 2020" (12GO Biking product page). Batavus is the marque (Accell-Nederland = parent/importer); Batavus has no published Razer Turbo ( (https:
+"Piaggio|Runner": "Gilera|Runner"   # R1105 NL: nl_rdw 195; Runner is a Gilera nameplate filed under Piaggio (RDW type also reads GILERA RUNNER SP); Gilera has published moped "Runner" (and "Runner 50"). Piaggio also publishes mop
+"BRP|Spyder Rt LTD1330SE6": "Can-Am|Spyder"   # R1105 ES: es_dgt 7; Can-Am Spyder (BRP three-wheeler); RT Limited is a trim, 1330 engine code (https://www.motofichas.com/marcas/can-am, accessed 2026-11-10)
+"BRP|Ryker Sport 900BK Int": "Can-Am|Ryker 900"   # R1105 ES: es_dgt 4; Ryker 900 2022 900 cm3; Sport 900 is a trim (https://www.motofichas.com/marcas/can-am, accessed 2026-11-10)
+"BRP|Spyder F3LTD1330SE6": "Can-Am|Spyder"   # R1105 ES: es_dgt 3; Can-Am Spyder F3 Limited trim, 1330 engine code (https://www.motofichas.com/marcas/can-am, accessed 2026-11-10)
+"Chrysler|Wrangler Unlimited": "Jeep|Wrangler Unlimited"   # 2026.11.11 junk-mint guard (release lane, 2026-11-17): the Wrangler Unlimited is a Jeep model (https://www.jeep.com/wrangler.html, accessed 2026-11-17), filed under the parent Chrysler (car: es 1, nl 1); the live target is car/jeep/wrangler-unlimited. Without this the two-source arm mints car/chrysler/wrangler-unlimited
+"Lexus|Land Cruiser": "Toyota|Land Cruiser"   # 2026.11.11 additions review (release lane, 2026-11-17): the Land Cruiser is a Toyota model (https://www.toyota.com/landcruiser/, accessed 2026-11-17); Lexus sells its derivative as the LX (https://www.lexus.com/models/LX). One es row 'LEXUS | LAND CRUISER' (M1G, 202608-10) beside 457 Toyota-filed "LAND CRUISER" rows in the same window; live target car/toyota/land-cruiser
+"Daimler Benz|230 E": "Mercedes-Benz|230 E"   # 2026.11.11 additions review: es_dgt writes the maker 'DAIMLER BENZ' (space) on one 230 E row; makes/aliases.yml already folds the hyphenated 'DAIMLER-BENZ' into Mercedes-Benz for the same reason (the AG's name, the cars are Mercedes-Benz). Narrow move for this nameplate only; live target car/mercedes-benz/230-e
+"Plandex|Sprinter/Z": "Mercedes-Benz|Sprinter"   # 2026.11.11 additions review: Plandex is a Dutch body builder (makes/aliases.yml 'VOLKSWAGEN/PLANDEX'; RDW merk PLANDEX carries bodies and trailers: 'SPRINTER/Z' gesloten opbouw / neerklapbare zijschotten / gecond. met temperatuurreg., 'PTL-1800' trailer, queried 2026-11-17). The vehicle is a Mercedes-Benz Sprinter (van: es 1, nl 40, no 1); live target van/mercedes-benz/sprinter
+"Mercedes-Benz|609D": "Mercedes-Benz|609"   # 2026-11-18, BUS ONLY by construction: renames.yml "609D": "609 D" no longer applies to bus (rename_kinds.yml), and a move key is POST-rename, so only the bus kind still produces "609D". The fused and spaced spellings are one T2 609 D bus fleet (nl_rdw voertuigsoort Bus: "609D" 1, "609 D" 1; ua_mvs bus: "609D" 18, "609" 4, "609 D-KA" 1) that the kind-blind rename split over bus/609 and bus/609-d; bus/609 is the heavy-kind designation record (truck ruling renames.yml "609D-Ka": "609"). Same-make use of a move: the only post-rename routing that a kind-scoped key allows
+"Sovab|Opel Movano": "Opel|Movano"   # 2026.11.15 additions review: SOVAB is Renault's Batilly plant (Société de Véhicules Automobiles de Batilly), which builds the Master and its Opel/Vauxhall Movano and Nissan twins; registers file the builder as the make. nl_rdw merk SOVAB handelsbenaming 'OPEL MOVANO' (5) and fi_traficom merkki SOVAB 'OPEL MOVANO' (1), queried 2026-11-26. Would otherwise mint van/sovab/opel-movano; live target van/opel/movano
+"Sovab|Movano": "Opel|Movano"        # same builder-as-make class: nl_rdw merk SOVAB 'MOVANO' (2, queried 2026-11-26); keyed now so it cannot mint a sibling. SOVAB 'F9' (12) is NOT folded: no nameplate is evidenced for it
+# ── 2026-12-01 make "CITROEN-DS" on Citroën C3 rows (S4W) ──
+"Citroen-DS|C3": "Citroën|C3"   # nl_rdw merk CITROEN-DS handelsbenaming 'C3' (13 vehicles, first registered 2021-11-05..2022-10-13) carries type approval e2*2007/46*0003*66, variant XHMR, wheelbase 254 cm, 928-955 kg: the same approval and variant as 689 rows of merk CITROEN 'C3', and no other handelsbenaming — https://opendata.rdw.nl/resource/m9d7-ebf2.json?$select=merk,handelsbenaming,variant,wielbasis,count(*)&$where=typegoedkeuringsnummer='e2*2007/46*0003*66'&$group=merk,handelsbenaming,variant,wielbasis (queried 2026-12-01) [register]. So it is the Citroën C3, not a DS 3 Crossback. es_dgt writes the same 'CITROEN-DS|C3' on 1 row. Live target car/citroen/c3; Citroen-DS publishes nothing else in any kind

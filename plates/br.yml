@@ -1,0 +1,1633 @@
+# plates/br.yml — Brazil (PRD-PLATES gate L3, DRAFT for human verification).
+#
+# PASS 2 (2026-08-02, second Opus researcher over the same jurisdiction). This
+# file supersedes a pass-1 draft, preserved beside it as `pass1/br.pass1.yml`
+# with its own dossier. Pass 1 established the instrument chain and is where
+# most of the research below comes from; pass 2 re-read every instrument text
+# and changed five things, each of which is argued at the point of change:
+#
+#   1. LLLNLNN IS A 2018 ARRANGEMENT, NOT A 2019 ONE. Res. CONTRAN 741/2018
+#      (17-09-2018) Anexo III item 1 spells it, together with the pre-Mercosul
+#      shape LLLNNNN and the whole 0→A…9→J conversion table. Pass 1 credited
+#      Res. 780/2019 with the first appearance. Corrected on the series and in
+#      the chain below.
+#   2. THE NATIVE-ALLOCATION `regex_strict` [K-Z] IS WITHDRAWN. It was an
+#      entailment from Res. 969/2022 Anexo II item 2, and Res. 741/2018 Anexo
+#      III item 3 contradicts it in terms. See fact 2.
+#   3. NEW SERIES `br-mercosul-uf-brasao-2018` — the nine-month 2018 design
+#      that carried the state flag, a coat of arms and the municipality name,
+#      created by Res. 729/2018 Anexo I items 1.7-1.8.1 and killed by
+#      Res. 748/2018 art. 4. The only entry here with an instrument at both
+#      ends of its period.
+#   4. PNU DIPLOMATIC STARTS 2008, NOT 1990. Res. 45/98's colour table has no
+#      diplomatic row at all; the blue rows and the CMD/CD/CC/OI/ADM/CI codes
+#      begin with Res. 231/2007, in force 1 January 2008. Draft id
+#      `br-pnu-diplomatic-1990` retired for `br-pnu-diplomatic-2008`.
+#   5. EVERY PNU COLOUR IS RAL-SOURCED, not observed. Res. 45/98 Anexo item 11
+#      publishes the full six-colour RAL table (7001/3000/6016/9010/5019/9011),
+#      which pass 1 read only in its truncated Res. 231/2007 form.
+#
+# VERIFICATION PASS (PRD-PLATES § 5.3, 2026-11-28; dossier
+# data/review/plates-verify/br.md). Every claim re-derived from the instruments,
+# most of them re-read in full. What changed:
+#
+#   V1. THE PNU INSTRUMENT IS NOW READ. Res. CONTRAN 754/1991 (DOU 10-06-1991),
+#       which pass 1 and 2 had only by title, is in SENATRAN's archive of pre-1998
+#       resolutions: three letters + four digits, the tarjeta, the per-character
+#       width tables, a rollout limited to states linked to RENAVAM (art. 4), and
+#       the revocation of Res. 742/1989 and 749/1990 (art. 10). Res. 742/1989
+#       itself is still not found. The 1986 legal root (Decreto 93.861, "7 (sete)
+#       caracteres") and the 1968/1970/1978 Regulamento texts are on Planalto.
+#   V2. THE THREE LETTERS STILL NAME A STATE, IN BOTH SYSTEMS. Pass 2 said the
+#       UF → letter-range table was "not found published" and the Mercosul
+#       combination is geography-free. SENATRAN releases three-letter blocks to
+#       each state Detran, and state Detrans announce them (Detran-PR 2022: "A
+#       continuação das placas liberadas é de SDP-0A01 à SFO-9J99"; 2024:
+#       "recebeu da Secretaria Nacional de Trânsito (Senatran) a liberação de uma
+#       nova sequência alfanumérica de placas veiculares que vão de TAI a TAZ e de
+#       TBA a TBZ"). The table is now `_decode/br-uf-letter-ranges.yml`, with a
+#       tier on every row (no federal table was found; most rows are secondary).
+#       It decodes the state of FIRST registration, not the current one.
+#   V3. NATIVE MERCOSUL ALLOCATIONS USE A-J TOO, NOW ON AN AUTHORITY'S WORD:
+#       the Detran-PR block "SDP-0A01 à SFO-9J99" is a native block running on
+#       A-J. Fact 2 below stands and is strengthened; no K-Z plate is known.
+#   V4. DIPLOMATIC BLUE PLATES DATE FROM 1997, NOT 2008. Res. CONTRAN 835/1997
+#       (DOU 30-05-1997) put foreign-mission vehicles on blue plates with white
+#       characters and the CMD/CD/CC/OI/ADM/CI codes in place of the municipality,
+#       on the states' ordinary combinations. Pass 2 read only Res. 45/98's colour
+#       table, which has no diplomatic row because 835/97 governed them separately.
+#       The id `br-pnu-diplomatic-2008` is kept (ids are append-only); its period
+#       now starts 1997.
+#   V5. "742 OR 745" IS TWO RESOLUTIONS of 12 November 2018 (742 restores 729/733
+#       after Deliberação 173's suspension; 745 adds the 15% reduction and rewrites
+#       the municipal-arms items). Both read.
+#   V6. TARJETA CHARACTER "HEIGHTS 5.5-7.0 mm" WERE WIDTHS. Heights: 14 mm (cars)
+#       and 12 mm (motorcycles), Res. 241/2007 item 6.
+#   V7. NEW ENDED SERIES for the two-letter plates of 1970-1999 (cars LL-9999,
+#       motorcycles LL-999), from Decreto 66.199/1970, 69.099/1971 and 82.925/1978
+#       (whose Anexo V strikes CU, KU and QU from the 676 pairs).
+#   V8. NEW DECODE TABLES: br-uf-letter-ranges, br-mercosul-conversion,
+#       br-plate-categories (categories and colours, 1968-2022), and
+#       br-licensing-calendar (Res. CONTRAN 110/2000, the federal limits by final
+#       digit). Render facts added from Res. 969/2022 Figuras 2-6 and Tabelas IV-V.
+#
+# EVERY format, dimension, colour, class and period claim in this file comes
+# from an instrument whose TEXT WAS FETCHED AND READ, in this order of
+# authority:
+#
+#   * Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro,
+#     CTB), art. 115 — the ENABLING STATUTE. It delegates the whole subject to
+#     CONTRAN in one sentence, verbatim: "O veículo será identificado
+#     externamente por meio de placas dianteira e traseira, sendo esta lacrada
+#     em sua estrutura, obedecidas as especificações e modelos estabelecidos
+#     pelo CONTRAN." (Planalto consolidated text, accessed 2026-08-02.)
+#   * MERCOSUL/GMC/RES. Nº 33/14, "Patente e Sistema de Consultas sobre
+#     Veículos do MERCOSUL" — the supranational instrument Brazil implements.
+#   * Resolução CONTRAN nº 969, de 20 de junho de 2022 (DOU 24/06/2022,
+#     Edição 118, Seção 1, p. 57; in force 1 July 2022) — THE CURRENT
+#     BRAZILIAN INSTRUMENT. Its art. 64 revoked BOTH the Mercosul resolution
+#     (nº 780/2019) AND the pre-Mercosul plate standard (nº 231/2007), so one
+#     instrument now governs both plate systems still on Brazilian roads.
+#   * Resolução CONTRAN nº 729, de 6 de março de 2018 (DOU 08/03/2018) and its
+#     amendment chain (733/2018, 741/2018, 745/2018, 748/2018, 770/2018) —
+#     where the Mercosul TRANSITION DATES live, and nowhere else.
+#   * Resolução CONTRAN nº 741, de 17 de setembro de 2018 — the FIRST
+#     instrument to spell the letter/number ARRANGEMENT "LLLNLNN" and to
+#     publish the PNU→PIV character-conversion table, both in its Anexo III
+#     ("REGRA DE TRANSIÇÃO PARA EMPLACAMENTOS").
+#   * Resolução CONTRAN nº 780, de 26 de junho de 2019 (DOU 28/06/2019) — the
+#     consolidation that re-enacted both, unchanged, as its Anexo I item 1.2
+#     and Anexo II.
+#   * Resolução CONTRAN nº 231, de 15 de março de 2007 (consolidated text with
+#     the amendments made by nº 241/07, 309/09 and 372/11) and Resolução
+#     CONTRAN nº 45/98 — the PRE-MERCOSUL standard, i.e. the one-series-back
+#     layer of this file.
+#
+# SIX STRUCTURAL FACTS THAT SHAPE THIS FILE
+#
+# 1. BRAZIL RUNS TWO PLATE SYSTEMS SIMULTANEOUSLY, AND WILL FOR DECADES.
+#    Res. 969/2022 art. 57, verbatim: "Os veículos em circulação que utilizem
+#    a PNU poderão circular até o seu sucateamento sem necessidade de
+#    substituição das placas e, a qualquer tempo, optar voluntariamente pelo
+#    novo modelo de PIV de que trata esta Resolução". PNU = "Placa Nacional
+#    Única", the 1990-generation plate, defined in the same Resolution
+#    (art. 2 § 3) as "uma sequência de três caracteres alfabéticos e quatro
+#    caracteres numéricos no padrão 'AAA-1111'". So the one-back series is
+#    not history: it is a large, legally current part of the fleet that is
+#    simply NOT ISSUED any more. `period.end` on those series is an ISSUANCE
+#    end, never a validity end; every such series says so in its notes.
+#
+# 2. THE FIFTH CHARACTER IS THE SINGLE BEST ERA SIGNAL IN THE AMERICAS.
+#    Res. 969/2022 Anexo II, item 1, prescribes the PNU→PIV conversion as a
+#    substitution of "o antepenúltimo caractere, de número para letra"
+#    (0→A, 1→B … 9→J), "Ex.: A placa anterior ABC1234 será substituída pela
+#    nova placa com o padrão alfanumérico ABC1C34." Item 2 then closes the
+#    loop, verbatim: "A faixa de letras de 'A' a 'J' será utilizada apenas
+#    para a conversão da PNU para o novo sistema de PIV constante desta
+#    Resolução, de forma a permitir a convivência entre ambos os modelos e
+#    possibilitar a consulta por ambos os critérios de placas."
+#    Consequence, and it is a strong one IN ONE DIRECTION ONLY: a CONVERTED
+#    plate necessarily carries A–J at position 5, because the table says so and
+#    leaves no other value; so from a converted plate the original PNU is
+#    mechanically recoverable as plate[0,4] + (letter − 'A') + plate[5,2].
+#    `br-mercosul-converted-2018` and `br-mercosul-motorcycle-converted-2018`
+#    carry that sourced grammar as their `regex_strict`.
+#
+#    THE CONVERSE IS *NOT* SOURCED, AND PASS 2 REMOVED IT. An earlier draft of
+#    this file asserted `regex_strict: \A[A-Z]{3}\d[K-Z]\d{2}\z` on the two
+#    NATIVE series, reading item 2's "apenas para a conversão" as reserving
+#    A–J away from native allocations. That reading is contradicted by the
+#    instrument that introduced the table. Res. CONTRAN 741/2018, Anexo III
+#    item 3, verbatim: "Durante todo o período de transição será utilizada
+#    apenas a faixa de letras de 'A' a 'J' para o antepenúltimo caractere, de
+#    forma a permitir a conversão dos emplacamentos e a convivência entre ambos
+#    os modelos" — i.e. from September 2018 EVERY Brazilian Mercosul plate,
+#    native or converted, took A–J at position 5. Res. 780/2019 and Res.
+#    969/2022 narrowed the sentence to conversions without ever enacting a K–Z
+#    rule for natives, and the observed per-UF allocation blocks still run
+#    0A01→9J99 (secondary). The two readings are reconciled by the ALLOCATION,
+#    not by the alphabet: native Mercosul combinations are issued out of FRESH
+#    three-letter blocks that the PNU never used, so no collision with a
+#    converted plate is possible even though both use A–J.
+#    PRD-PLATES § 5.3 forbids averaging a disagreement, so the native series
+#    carry NO `regex_strict` and the whole question is recorded here, in
+#    `common.fifth_character_rule`, and as verifier target #1 in the dossier.
+#    NET EFFECT FOR A CONSUMER: an A–J fifth character is NOT proof of
+#    conversion; a fifth character outside A–J, if one is ever observed, IS
+#    proof of a native allocation.
+#
+# 3. THE MERCOSUL PLATE DELETED THE ONLY NON-COLOUR CATEGORY MARKER, SO SIX
+#    LEGAL CATEGORIES COLLAPSED INTO COLOUR-ONLY VARIANTS. Under the PNU,
+#    Res. 231/2007 art. 1 § 1 required removable "tarjetas" carrying "a sigla
+#    identificadora da Unidade da Federação e o nome do Município de registro
+#    do veículo", with § 2 substituting BRASIL / the state name / the
+#    diplomatic codes (CMD, CD, CC, OI, ADM, CI) for official and diplomatic
+#    vehicles. The Mercosul plate has no tarjeta at all: Res. 969/2022
+#    Anexo I Tabela III distinguishes Particular, Comercial (Aluguel e
+#    Aprendizagem), Oficial e Representação, Diplomático/Consular, Especiais
+#    and Coleção by CHARACTER COLOUR ALONE, on an identical white plate with
+#    an identical LLLNLNN combination. PRD-PLATES § 2.3 is explicit that a
+#    colour-only variant of the same format+period is a SUB-ENTRY, so those
+#    six live in `variants:` with a `class:` flag each — while the PNU-era
+#    official and diplomatic plates, whose tarjeta content differed, are
+#    their own series. `common.class_map` below is the index of where each
+#    legal category lives, because a class-keyed consumer needs one.
+#
+# 4. THERE IS NO GEOGRAPHY IN A BRAZILIAN SERIAL — TODAY IT IS RANDOM BY
+#    INSTRUMENT. Res. 969/2022 Anexo I item 1.2, verbatim: "O padrão de
+#    estampagem é composto de 7 (sete) caracteres alfanuméricos, em alto
+#    relevo, na sequência LLLNLNN, com espaçamento equidistante e combinação
+#    aleatória, distribuída e controlada pelo órgão máximo executivo de
+#    trânsito da União." Two things follow. (a) "espaçamento equidistante" is
+#    why the current pattern carries NO separator: the seven characters are
+#    evenly spaced, there is no group. (b) "combinação aleatória" is why
+#    `region_encoding: none` is a sourced claim and not an omission.
+#    Under the PNU the three-letter group WAS allocated per state, but by
+#    delegation, not by instrument: Res. 231/2007 art. 4, verbatim, "O Órgão
+#    Maximo Executivo de Transito da União estabelecerá normas técnicas para
+#    a distribuição e controle das series alfanuméricas". What the pre-2018
+#    plate showed of geography, it showed IN WORDS on the tarjeta.
+#    VERIFICATION CORRECTION (V2 above): "aleatória" describes the combination
+#    inside a block, not the block. SENATRAN still releases three-letter blocks
+#    to each state, so the first three letters of BOTH systems identify the
+#    state of first registration; see `_decode/br-uf-letter-ranges.yml`.
+#
+# 5. PERIODS ARE INSTRUMENT-DATED, AND THE ONE SOFT YEAR IS NAMED AS SOFT.
+#    The Mercosul dates are primary and unambiguous: Res. 729/2018 art. 8 § 3
+#    ("até 1º de setembro de 2018", first registrations / transfers /
+#    replacements) → Res. 748/2018 art. 2, a per-state cronograma running from
+#    Rio de Janeiro ("Até 3 de dezembro de 2018") to the last thirteen states
+#    ("Até 31 de dezembro de 2018") → Res. 770/2018 art. 1 ("até 30 de junho
+#    de 2019") → Res. 780/2019 art. 21 ("deverá ser implementada pelos DETRAN
+#    até o dia 31 de janeiro de 2020, sendo exigida nos casos de primeiro
+#    emplacamento do veículo"). The PNU's 1990 start is NOT of that quality:
+#    the instrument is Resolução CONTRAN nº 742, de 31 de outubro de 1989
+#    ("Dispõe sobre sistema de placas de identificação de veículos", revoked
+#    by Res. 754/91), whose existence, date and title come from DENATRAN's own
+#    catalogue *100 anos de Legislação de Trânsito no Brasil* (2010) and whose
+#    TEXT COULD NOT BE RETRIEVED. It is recorded on the series, in terms.
+#
+# 6. TWO KINDS OF BRAZILIAN PLATE ARE DELIBERATELY NOT SERIES HERE, because
+#    they carry no alphanumeric combination at all and a series without a
+#    serial is not a series: the CTB art. 115 § 2 green-and-yellow plates of
+#    the President, Vice-President and the other named authorities, and the
+#    CTB art. 115 § 3 / Res. 969/2022 arts. 26-30 bronze representation
+#    plates (Anexo I figures 9 and 10: "Placa em Bronze / Letras em
+#    alto-relevo/dourada / Fundo Preto / Dimensões: 35 cm x 16 cm / Brasão",
+#    lettered with the office — GOVERNADOR DO ESTADO, COMANDANTE DA MARINHA,
+#    OFICIAL GENERAL). They are recorded in `special_plates:` instead.
+#
+# REGEX POLICY (identical to plates/gb.yml, plates/de.yml, plates/nl.yml):
+# `format.regex` is the LINT-ROUND-TRIPPABLE regex — the lint generates
+# serials from `format.pattern` (L → any A-Z, 9 → any 0-9) and requires the
+# regex to accept all of them, so `regex` can never be narrower than the
+# pattern's own alphabet. `format.regex_strict` carries the tighter, sourced
+# form, which here is only ever the fifth-character range of Anexo II item 2.
+#
+# SEPARATOR NOTE (PRD-PLATES § 2.6): the CURRENT plate prints no separator
+# ("espaçamento equidistante", above) and its pattern has none. The PNU does:
+# Res. 969/2022 art. 2 § 3 writes the old standard as "AAA-1111", while the
+# instrument that actually prescribed it (Res. 231/2007 art. 1) describes two
+# groups — "o primeiro grupo composto por 3 (três) ... e o segundo grupo
+# composto por 4 (quatro)" — and prescribes no separator GLYPH. The PNU
+# regexes therefore spell the gap as the sanctioned separator-only class
+# `[- ]?` (PRD-PLATES § 2.8, the es-consular-cc-1999 precedent), and
+# `pattern` shows the canonical printed form `LLL-9999`.
+jurisdiction: br
+authority:
+  name: SENATRAN (Secretaria Nacional de Trânsito), órgão máximo executivo de trânsito da União, Ministério dos Transportes; normative authority CONTRAN (Conselho Nacional de Trânsito)
+  url: "https://www.gov.br/transportes/pt-br/assuntos/transito"
+  contran_url: "https://www.gov.br/transportes/pt-br/assuntos/transito/contran"
+  note: >-
+    Plates are SPECIFIED nationally by CONTRAN, ISSUED by the 27 state/DF
+    DETRANs, and the combination pool is "distribuída e controlada pelo órgão
+    máximo executivo de trânsito da União" (Res. 969/2022 Anexo I 1.2).
+    Brazil is federated for issuance but NOT for format, which is why this is
+    one national file and not 27 (contrast us-*.yml, where each state legislates
+    its own format).
+binding: vehicle
+binding_note: >-
+  CTB art. 115 § 1, verbatim: "Os caracteres das placas serão individualizados
+  para cada veículo e o acompanharão até a baixa do registro, sendo vedado seu
+  reaproveitamento." The mark belongs to the vehicle for its whole life and may
+  never be recycled onto another — the strongest statutory statement of
+  vehicle-binding in this dataset. Res. 969/2022 art. 57 § 1 preserves it
+  across the Mercosul conversion: the old combination is kept in the record and
+  printed in the CRLV-e field "placa anterior", and both combinations remain
+  queryable.
+
+instrument:
+  current:
+    citation: "Resolução CONTRAN nº 969, de 20 de junho de 2022 — 'Dispõe sobre o sistema de Placas de Identificação de Veículos (PIV) registrados no território nacional'"
+    made: "2022-06-20"
+    published: "2022-06-24"          # DOU Edição 118, Seção 1, p. 57
+    in_force: "2022-07-01"           # art. 65
+    made_under: "Lei nº 9.503/1997 (CTB), art. 12, incisos I e X; art. 115"
+    revokes:
+      - "Resolução CONTRAN nº 231, de 15 de março de 2007 (the PNU standard)"
+      - "Resolução CONTRAN nº 780, de 26 de junho de 2019 (the Mercosul standard it replaces)"
+      - "Resoluções nº 493/1975, 793/1994, 32/1998, 60/1998, 88/1999, 241/2007, 275/2008, 286/2008, 309/2009, 342/2010, 372/2011, 527/2015, 670/2017, 742/2018, 786/2020, 792/2020, 887/2021; Deliberação CONTRAN nº 260/2022"
+    annexes: "Anexo I (specifications), Anexo II (conversion table), Anexo III (accreditation) — published separately per art. 63; fetched from the SENATRAN site"
+    sources:
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # DOU text: arts. 1-65, revocation list, in-force date"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf  # same text, SENATRAN PDF"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexos I-III: Tabelas I-VI, Figuras 1-10"
+  supranational:
+    citation: "MERCOSUL/GMC/RES. Nº 33/14 — 'Patente e Sistema de Consultas sobre Veículos do MERCOSUL'"
+    key_articles: >-
+      Art. 1: the Patente MERCOSUL is mandatory in all States Parties for
+      vehicles registered for the first time from 1 January 2016. Art. 2: the
+      distribution of the alphanumeric characters belongs to each State Party
+      and must not coincide with any other State Party's. Annex: seven
+      characters, white background, FE Engschrift at 65 mm (vehicles) /
+      53 mm (motorcycles), 400x130 and 200x170 mm, blue Pantone 286 band
+      30x390 / 30x196 mm, and the same six-row colour-by-use table Brazil
+      transposed verbatim.
+    amended_by: "MERCOSUL/GMC/RES. Nº 12/17"
+    text_status: >-
+      VERIFIED 2026-11-28 against the SPANISH text with a text layer, as
+      published in Argentina's Boletín Oficial nº 33086 (10-03-2015, p. 69):
+      every dimension, colour and font clause above matches. The Portuguese scans
+      cited below could not be re-fetched (Wayback HTTP 429); GMC 12/17 was read
+      in Spanish as reproduced in a Uruguayan decree dossier (OCR layer).
+    brazil_departs_from_gmc: >-
+      GMC 33/14 annex items 1 and 12 require a hot-stamp foil "con efecto
+      difractivo" and item 13 an "Onda Sinusoidal" inside the security film.
+      Brazil does the opposite on the first point — Res. 969/2022 Anexo I 2.2.3:
+      "filme térmico aplicado por calor (hot stamp), sem retrorrefletividade e sem
+      efeito difrativo" — and names no sine wave at all. GMC 12/17 art. 2 made the
+      colour-by-use table OPTIONAL ("serán de uso optativo"); Brazil kept it.
+    gmc_12_17: >-
+      Art. 1 adds to art. 1 of 33/14: "Sin perjuicio de las disposiciones
+      contenidas en el párrafo anterior, cualquier Estado Parte, en cumplimiento de
+      sus respectivas normas internas, podrá aplicar la Patente MERCOSUR respecto de
+      vehículos registrados." No later GMC amendment was found (Argentina's
+      'normas que modifican' list for 33/14; GAHPM 2019 Acta 01 records a reserved
+      amendment proposal and Brazil reporting about 1.6 million vehicles already on
+      the plate in AM, BA, ES, PR, RJ, RS and RN).
+    sources:
+      - "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto  # GMC 33/14, Spanish, Boletín Oficial 33086 p. 69; arts. 1-2 and the annex items 1-14; accessed 2026-11-28"
+      - "https://medios.presidencia.gub.uy/legal/2026/decretos/08/cons_min_405.pdf  # Uruguayan decree dossier reproducing GMC 12/17 (Spanish, OCR layer); accessed 2026-11-28"
+      - "https://calendario.mercosur.int/simfiles/docreuniones/72584_GAHPM_2019_ACTA01_ES_FINAL.pdf  # GAHPM 2019 Acta 01 items 1-3; accessed 2026-11-28"
+      - "https://web.archive.org/web/20220220015017/https://www.cartillaciudadania.mercosur.int/oldAssets/uploads/54478_RES_033-2014_PT_Patente%20MERCOSUL.pdf  # GMC 33/14 (PT), scanned"
+      - "https://web.archive.org/web/20220220015054/https://www.cartillaciudadania.mercosur.int/oldAssets/uploads/65491_RES_012-2017_PT_Placa%20MERCOSUL-ModifRes.33-14.pdf  # GMC 12/17 (PT), scanned"
+  transition_chain:
+    - { citation: "Resolução CONTRAN nº 510, de 27 de novembro de 2014", holds: "first Brazilian adoption of the Mercosul plate; art. 1 § 2 c) 'conter 7 (sete) caracteres alfanuméricos estampados em alto relevo, com combinação aleatória, a ser fornecida e controlada pelo DENATRAN' — SEVEN CHARACTERS BUT NO ARRANGEMENT; art. 6: all vehicles registered from 1 January 2016, states free to anticipate. The Anexo's sample combination is 'BRA0000', i.e. still the PNU shape.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao5102014.pdf" }
+    - { citation: "Resolução CONTRAN nº 527, de 29 de abril de 2015", holds: "VERIFICATION ADDITION (read in full): suspends art. 5 and Anexo II of 510/2014 and moves its start date to 1 January 2017.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao5272015.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 553, de 17 de setembro de 2015", holds: "VERIFICATION ADDITION (read in full): suspends Anexo I of 510/2014. (Res. 729/2018 art. 12 dates it '19 de setembro'; its own heading says 17.)", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao5532015.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 590, de 24 de maio de 2016 (consolidated with 620/2016)", holds: "VERIFICATION ADDITION (read in full): a new Mercosul plate model; art. 12 revokes 510/2014; art. 7 schedules it from 1 January 2017. Res. 620, de 6 de setembro de 2016, rewrites art. 7 so the periods run from a DENATRAN act attesting the consultation system. Never brought into issue; revoked by Res. 729/2018 art. 12.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao5902016.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 729, de 6 de março de 2018 (DOU 08/03/2018)", holds: "the operative Mercosul system; art. 1 § 3 III still gives only '7 (sete) caracteres alfanuméricos ... com o último caractere obrigatoriamente numeral'; art. 8 § 3 sets the first mandatory date, 1 September 2018; art. 8 caput sets full-fleet implementation by 31 December 2023.", source: "https://www.in.gov.br/en/web/dou/-/resolucao-n-729-de-6-de-marco-de-2018-5755402" }
+    - { citation: "Deliberação CONTRAN nº 169, de 22 de março de 2018", holds: "VERIFICATION ADDITION (read in full): suspends Res. 729/2018 for 60 days, sixteen days after it was made.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao1692018.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 733, de 10 de maio de 2018", holds: "stamping-company accreditation rules inserted into 729/2018.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7332018.pdf" }
+    - { citation: "Resolução CONTRAN nº 741, de 17 de setembro de 2018", holds: "PASS-2 CORRECTION — this is the FORMAT instrument, not merely a chip amendment. Arts. 1-2 insert the SINIAV chip / QR Code provisions into 729/2018 (art. 1 §§ 6-7); art. 3 inserts ANEXO III, 'REGRA DE TRANSIÇÃO PARA EMPLACAMENTOS', which is where the Brazilian Mercosul grammar first appears: item 1 'A placa MERCOSUL terá a seguinte disposição: LLLNLNN, onde L é letra e N é número'; item 2 names the old shape 'LLLNNNN'; item 3 puts every transition-period plate on A-J at the antepenultimate character; item 4 is the ten-row 0→A…9→J conversion table with the worked example 'um veículo com a placa ABC1234 tem equivalência no Padrão Mercosul de ABC1C34'. It carries NO DATES — the transition dates are in 729/2018 art. 8 as amended by 748/2018 and 770/2018 — which is what an earlier draft's note was reaching for, but the arrangement and the conversion table ARE here, ten months before Res. 780/2019.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7412018.pdf" }
+    - { citation: "Deliberações CONTRAN nº 173 (18 October 2018), 174 (29 October 2018) and 175 (30 October 2018)", holds: "VERIFICATION ADDITION (read in full): 173 suspends Res. 729 and 733 again; 174 restores them and revokes 173; 175 adds § 4-A and rewrites items 1.7.1 c) and 1.8.1 — referendados by Res. 742 and 745 of 12 November 2018.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao1732018.pdf  # also deliberacao1742018.pdf and deliberacao1752018.pdf; accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 742, de 12 de novembro de 2018", holds: "VERIFIED 2026-11-28 — read in full. NOT a numbering error: there are TWO resolutions of 12 November 2018. Nº 742 'Referenda a Deliberação nº 174, de 29 de outubro de 2018, que restabelece a vigência das Resoluções CONTRAN nº 729 ... e nº 733' — i.e. it confirms the end of the October 2018 suspension (Deliberação 173, 18 October 2018). Revoked by Res. 969/2022 art. 64 XV.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7422018.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 745, de 12 de novembro de 2018", holds: "VERIFIED 2026-11-28 — read in full. Referenda Deliberação nº 175 (30 October 2018). Art. 2 adds art. 1 § 4-A to 729/2018: '... redução de até 15% (quinze por cento) no seu comprimento, mantida a altura dos caracteres alfanuméricos e os espaços a eles destinados, podendo ser alteradas as posições onde estão estampados o QR Code, signo distintivo \"BR\", a Bandeira do Estado e Brasão ou Bandeira do Município'. Art. 3 rewrites item 1.7.1 c): 'Veículos oficiais dos Municípios: Bandeira do Estado e Brasão ou Bandeira do Município'; art. 4 rewrites 1.8.1: 'Brasão ou Bandeira do Município: deverá medir no máximo Ø 26mm e constar abaixo, o nome do Município (fonte Gill Sans)'; art. 5 replaces Figuras I and II. Revoked eighteen days later by Res. 748/2018 art. 12, which keeps § 4-A in its own art. 1.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7452018.pdf  # accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 748, de 30 de novembro de 2018", holds: "replaces art. 8 caput with a PER-STATE CRONOGRAMA: Rio de Janeiro by 3 December 2018; AM, ES, GO, PE, RO by 10 December; BA, RN, RS by 17 December; AC, AL, MA, PR, PI by 24 December; AP, CE, DF, MT, MS, MG, PA, PB, RR, SC, SP, SE, TO by 31 December 2018. This is the primary evidence that Rio de Janeiro was the first state. VERIFIED 2026-11-28: art. 4 revokes items 1.7, 1.7.1, 1.8 and 1.8.1 of 729/2018 Anexo I (state flag, arms, municipality); art. 12 revokes Res. 745/2018 while art. 1 keeps its § 4-A.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7482018.pdf" }
+    - { citation: "Resolução CONTRAN nº 770, de 20 de dezembro de 2018", holds: "replaces the cronograma with a single date, 30 June 2019.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7702018.pdf" }
+    - { citation: "Resolução CONTRAN nº 780, de 26 de junho de 2019 (DOU 28/06/2019)", holds: "re-enacts the arrangement as Anexo I 1.2, 'na sequência LLLNLNN', and the conversion table as Anexo II (VERIFICATION CORRECTION: both first appear in Res. 741/2018 Anexo III; this entry used to call 780 the first); art. 29 revokes 729, 733, 741, 748 and 770; art. 21 sets DETRAN implementation by 31 January 2020 for first registrations; art. 22 lets PNU plates run to scrapping.", source: "https://www.in.gov.br/en/web/dou/-/resolucao-n-780-de-26-de-junho-de-2019-179414765" }
+    - { citation: "Deliberação CONTRAN nº 176, de 4 de novembro de 2019 (referendada by Res. 792/2020)", holds: "VERIFICATION ADDITION (read in full): restores arts. 1-10 of Res. 231/2007 (with 241, 309, 372) and art. 1 § 2 of Res. 286/2008 so that states not yet issuing the PIV could keep plating in the old standard until the date in Res. 780/2019 art. 21 (31 January 2020) — the instrument behind the 2019-2020 overlap of the two systems.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao1762019.pdf  # accessed 2026-11-28" }
+    - { citation: "Resoluções CONTRAN nº 786 and 792, de 18 de junho de 2020 (DOU 24/06/2020)", holds: "VERIFICATION ADDITION: referendam Deliberações 183 and 176; deadlines and the restoration above; no format change.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7862020.pdf  # and resolucao7922020.pdf; accessed 2026-11-28" }
+    - { citation: "Resolução CONTRAN nº 887, de 13 de dezembro de 2021 (DOU 22/12/2021)", holds: "VERIFICATION ADDITION (read in full): adds art. 2 § 4 to Res. 780/2019 — collector vehicles may use a specific plate restricted to the national territory; in force 1 June 2022. Deliberação CONTRAN 260, de 2 de junho de 2022 (DOU 08/06/2022), rewrites it for collector vehicles classified as ORIGINALS only, changes Anexo I and revokes 887; Res. 969/2022 then revokes 260 and carries the rule as its art. 2 § 5 — the origin of br-mercosul-collection-national-2022.", source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8872021.pdf  # bytes at …/@@download/file; Deliberação 260 at https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/Deliberacao26022.pdf; accessed 2026-11-28" }
+  previous_standard:
+    citation: "Resolução CONTRAN nº 231, de 15 de março de 2007 (republished DOU 21/03/2007 Seção 1 p. 30), consolidated with Resoluções nº 241/2007, 309/2009 and 372/2011 — 'Estabelece o Sistema de Placas de Identificação de Veículos'"
+    in_force_from: "2008-01-01"      # art. 11, as amended by Res. 241/07
+    revoked_by: "Resolução CONTRAN nº 969/2022 art. 64, VI"
+    predecessors: "Res. 45/98 (21 May 1998, itself revoking Res. 754/91, 755/91, 813/96 and 09/98); Res. 09/98 (re-plating to end 31 July 1999) and Res. 99/99 (moved to 31 December 1999); and, before them, Res. 754/1991 — see `origin` below"
+    origin:
+      legal_root: >-
+        Decreto nº 93.861, de 22 de dezembro de 1986 (DOU 23-12-1986), rewrote art.
+        122 of the Regulamento do Código Nacional de Trânsito (Decreto 62.127/1968):
+        "Os veículos automotores serão registrados por um conjunto alfa-numérico
+        composto de 7 (sete) caracteres, na forma estabelecida pelo Conselho Nacional
+        de Trânsito." Art. 252 had CONTRAN set the rollout and its deadlines. Read in
+        full (Planalto).
+      first_instruments_not_read: >-
+        Res. CONTRAN 742, de 31 de outubro de 1989 ("Dispõe sobre sistema de placas
+        de identificação de veículos") and Res. 749, de 11 de maio de 1990 ("placas
+        de identificação de veículos de categoria oficial"), with DENATRAN Portarias
+        06/89 and 07/89. Their texts are still NOT found (not in either SENATRAN
+        pre-1998 archive, the DOU viewer returns "Página Inexistente" for November
+        1989, Senado legis 403). Known from the DENATRAN catalogue *100 anos* (p. 133,
+        135) and from Res. 754/91 arts. 9-10.
+      res_754_1991: >-
+        READ IN FULL (VERIFICATION 2026-11-28). Resolução CONTRAN nº 754/91 (meeting
+        of 3 June 1991; DOU 10-06-1991; Res. 755/91 calls it "de 3 de julho de 1991").
+        Art. 1: "I. O primeiro grupo composto por 3 (três) caracteres, resultante do
+        arranjo, com repetição, de 26 (vinte e seis) letras, tomadas três a três; II.
+        O segundo grupo composto por 4 (quatro) caracteres, resultante do arranjo, com
+        repetição, de 10 (dez) algarismos, tomados quatro a quatro." § 1 tarjetas with
+        "a sigla identificadora da Unidade da Federação e o nome do Município". Art. 4:
+        "A implantação do novo sistema de placas de identificação, só será iniciada
+        nas Unidades da Federação já informatizadas, ligadas à Central RENAVAM"; the
+        original § 4 ("O processo de substituição das placas deverá estar concluído em
+        31 de dezembro de 1995", Câmara republication) was struck by Res. 755/91. Art.
+        6 b) gives DENATRAN the "distribuição e controle das séries alfanuméricas".
+        Art. 9: the models of Res. 742/89 and 749/90 and Portarias 06 and 07/89 may be
+        issued only "até 30 de junho de 1991". Art. 10 revokes 742/89 and 749/90. The
+        Anexo carries the 400 x 130 mm plate's character table (h = 63, d = 10) and
+        the two-wheeler table (h = 42, d = 6), identical to the later Res. 45/98 and
+        231/2007 tables, and tarjeta characters h = 14, d = 1,5.
+      rollout: >-
+        State by state from February 1990 (Paraná first: Governo do Paraná / Detran-PR,
+        "Em 20 de fevereiro de 1990 foram concedidas as sequências de AAA-0001 a
+        BEZ-9999" — a state authority's statement) to the national deadline of 31
+        December 1999 (Res. 99/99). Per-state first-issue dates other than Paraná's
+        rest on pt.wikipedia only and are not carried here.
+    origin_sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/res_ant_1998_new.zip  # SENATRAN archive of CONTRAN resolutions to 1998 (bytes at …/@@download/file): R754-91, R755-91, R756-91, R835-97; accessed 2026-11-28"
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D93861.htm  # Decreto 93.861/1986 arts. 1-2; accessed 2026-11-28"
+      - "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=342817&filename=LegislacaoCitada+PL+5957%2F2005  # Câmara 'legislação citada' (PL 5957/2005) republishing Res. 754/91 in its original wording; accessed 2026-11-28"
+      - "https://www.parana.pr.gov.br/Audio/Detran-Parana-chega-aos-82-anos-como-o-mais-moderno-do-Pais  # Governo do Paraná: AAA-0001 a BEZ-9999 on 20 February 1990; accessed 2026-11-28"
+      - "https://www.sinaldetransito.com.br/artigos/100_anos_de_legislacao_de_transito.pdf  # DENATRAN, 100 anos de Legislação de Trânsito no Brasil (2010), pp. 133-136: titles and dates of 742/89, 749/90, 754/91, 755/91, 756/91; accessed 2026-11-28"
+    sources:
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # DENATRAN consolidated text of Res. 231/2007 with 241/07, 309/09, 372/11"
+      - "https://web.archive.org/web/20070421095524/http://www.denatran.gov.br/download/Resolucoes/RESOLUCAO_231.pdf  # original 2007 text as first published"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao045_98.zip  # Res. 45/98 (Word), art. 1 and the 1998-99 national re-plating"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao099_99.doc  # Res. 99/99: substitution deadline moved to 31 December 1999"
+  enabling_statute:
+    citation: "Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), art. 115"
+    source: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # art. 115 caput and §§ 1, 2, 3, 5, 6, 9; art. 12 I and X"
+    licence: >-
+      Brazilian official acts are outside copyright by statute — Lei nº 9.610/1998
+      art. 8º, IV excludes "os textos de tratados ou convenções, leis, decretos,
+      regulamentos, decisões judiciais e demais atos oficiais" from protection.
+      CONTRAN resolutions are atos oficiais. NOTE the one exception encountered:
+      DENATRAN's compilation *100 anos de Legislação de Trânsito no Brasil*
+      (2010) asserts "É totalmente proibida a reprodução total ou parcial deste
+      material" — only the official ACT titles and dates are taken from it here,
+      never its editorial text.
+
+# ---------------------------------------------------------------------------
+# Jurisdiction-wide facts, cited once and referenced per series.
+# ---------------------------------------------------------------------------
+common:
+  serial_grammar_current:
+    arrangement: LLLNLNN
+    quote: >-
+      "O padrão de estampagem é composto de 7 (sete) caracteres alfanuméricos,
+      em alto relevo, na sequência LLLNLNN, com espaçamento equidistante e
+      combinação aleatória, distribuída e controlada pelo órgão máximo
+      executivo de trânsito da União." / "1.2.1 O caracter 'L' refere-se à
+      letra, e o caracter 'N' refere-se ao numeral."
+    charset: "A-Z and 0-9; no letter is excluded by any instrument read — Brazil publishes no vowel/lookalike exclusion, unlike NL, GB and several US states"
+    source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I 1.2, 1.2.1"
+  fifth_character_rule:
+    sound_direction: >-
+      CONVERTED ⇒ A-J. Anexo II's table maps 0→A … 9→J and offers no other
+      value, so a plate that replaced a PNU registration always carries A-J at
+      position 5 and its original PNU is plate[0,4] + (letter − 'A') +
+      plate[5,2]. This is the direction `regex_strict` encodes, on
+      br-mercosul-converted-2018 and br-mercosul-motorcycle-converted-2018.
+    unsound_direction: >-
+      A-J ⇏ CONVERTED. Res. 741/2018 Anexo III item 3 put EVERY transition-period
+      plate on A-J; Res. 780/2019 and 969/2022 narrowed the sentence to
+      conversions but never enacted a range for native allocations; and the
+      observed per-UF blocks still run 0A01→9J99. Native and converted plates
+      are kept apart by the THREE-LETTER BLOCK (natives are issued out of blocks
+      the PNU never used), not by the fifth character. No K-Z claim is made
+      anywhere in this file — an earlier draft made one and pass 2 removed it.
+    quote_current: >-
+      Res. 969/2022 Anexo II item 2: "A faixa de letras de 'A' a 'J' será
+      utilizada apenas para a conversão da PNU para o novo sistema de PIV
+      constante desta Resolução, de forma a permitir a convivência entre ambos
+      os modelos e possibilitar a consulta por ambos os critérios de placas."
+    quote_2018: >-
+      Res. 741/2018 Anexo III item 3: "Durante todo o período de transição será
+      utilizada apenas a faixa de letras de 'A' a 'J' para o antepenúltimo
+      caractere, de forma a permitir a conversão dos emplacamentos e a
+      convivência entre ambos os modelos."
+    example: "ABC1234 (PNU) → ABC1C34 (PIV) — the worked example given by Res. 741/2018 Anexo III item 4.1 and repeated by Res. 969/2022 Anexo II item 1"
+    source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo II items 1 and 2, and the worked example"
+    source_2018: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7412018.pdf  # Anexo III items 1-4.1"
+    observed_blocks: "SECONDARY (pt.wikipedia 'Placas de identificação de veículos no Brasil', accessed 2026-08-02): per-UF Mercosul sequences 'todas as sequências se iniciam em 0A01 e terminam em 9J99', and the Rio de Janeiro commemorative block RIO0A01-RIO9J99 opened in September 2018. Tagged secondary; it corroborates the 741/2018 reading and is not itself relied on for any regex."
+    native_blocks_authority: >-
+      VERIFICATION 2026-11-28 — now stated by a state authority, not only by an
+      encyclopedia. Detran-PR, 11-03-2022: "A continuação das placas liberadas é de
+      SDP-0A01 à SFO-9J99, o que equivale a 519.948 unidades" — a NATIVE Mercosul
+      block (SDP-SFO was never a PNU range) running 0A01-9J99, i.e. on A-J at
+      position 5. 519,948 = 52 letter triples x 9,999 (0A01 … 9J99 is 10 x 10 x 100
+      − 1). So natives use A-J by practice, the A-J ⇏ converted direction is
+      confirmed, and no K-Z plate is known. A jurisdiction-wide `regex_strict` on
+      A-J would match every known plate but would rest on practice, not on an
+      instrument (Res. 969/2022 Anexo I 1.2 says only "LLLNLNN"); it is NOT added.
+    native_blocks_source: "https://www.detran.pr.gov.br/Noticia/Parana-inicia-nova-sequencia-alfanumerica-de-placas-veiculares  # Detran-PR, 11-03-2022; accessed 2026-11-28"
+  colour_by_use:
+    note: >-
+      Res. 969/2022 Anexo I Tabela III fixes the CHARACTER colour by the
+      vehicle's use, on an otherwise identical white plate. The hexes below are
+      nominal sRGB renderings of the Pantone Coated values the instrument
+      names; the instrument itself specifies Pantone and, for the retro-
+      reflective film, CIE 1964 chromaticity boxes (Tabela V) — never a hex.
+      Every `hex_basis: pantone-converted` in this file means exactly that.
+    table:
+      - { use: "Particular", colour: "Preta", spec: "-", hex: "#000000" }
+      - { use: "Comercial (Aluguel e Aprendizagem)", colour: "Vermelha", spec: "Pantone Fórmula Sólido Brilhante 186C", hex: "#C8102E" }
+      - { use: "Oficial e Representação", colour: "Azul", spec: "Sólido Brilhante 286C", hex: "#0033A0" }
+      - { use: "Diplomático/Consular (Missão Diplomática, Corpo Consular, Corpo Diplomático, Organismo Consular e/ou Internacional e Acordo Cooperação Internacional)", colour: "Dourada", spec: "Pantone Fórmula Sólido Brilhante 130C", hex: "#F2A900" }
+      - { use: "Especiais (Experiência / Fabricantes de veículos, peças e implementos)", colour: "Verde", spec: "Pantone Fórmula Sólido Brilhante 341C", hex: "#007A53" }
+      - { use: "Coleção (uso no âmbito do Mercosul)", colour: "Cinza Prata", spec: "Swop Pantone Grey", hex: "#8C8C8C" }
+      - { use: "Coleção (uso restrito em território nacional)", colour: "Branco", spec: "-", hex: "#FFFFFF" }
+    source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III"
+  security_elements_current:
+    band: "blue Pantone 286 strip on the upper margin, 30 mm high, 390 mm (vehicles) / 196 mm (two- and three-wheelers) long, carrying the MERCOSUL logo left, the Brazilian flag right and BRASIL voided in white at centre"
+    flag: "28x20 mm (vehicles) / 23x16 mm (two-wheelers), upper-right, 4 mm from the top and right edges, rounded corners, 1 mm white border"
+    emblem: "official MERCOSUL emblem, Pantone blue 286 + green 347, 32x22 mm (vehicles) / 25x20 mm (two-wheelers), left edge at 15 mm"
+    distinguishing_sign: "'BR' in Gill Sans, black, heat-applied or printed in the lower-left corner (white on the national-only collector plate)"
+    watermark: "MERCOSUL emblem in circular form inside the retroreflective film, repeating every 72 mm"
+    qr_code: "16-22 mm square, indelible, upper-left below the blue band; per art. 3 the QR Code IS the electronic seal and replaces the physical lacre of CTB art. 115"
+    microtext: "the words 'MERCOSUR BRASIL MERCOSUL' printed over the characters in Gill Sans at 5 mm, in the per-use Pantone of Tabela VI (447C particular, 187C comercial, 288C oficial, 131C diplomático, 342C especiais, Warm Grey 11C coleção)"
+    qr_content: >-
+      Anexo I 3.5.1: generated by an algorithm owned by SENATRAN, it "deverá conter
+      a identificação do fabricante e o número de série individual e acesso aos
+      dados dos eventos envolvendo as placas"; 3.5.2: only accredited manufacturers
+      obtain it. It does NOT encode the registration in clear: SENATRAN's public
+      service "Consultar Placa Veicular" takes the QR serial number plus the plate
+      and returns "Placa; Fabricante; Estampador; Marca e modelo; Ano de fabricação;
+      Dados atuais do veículo; e Número de série do QR Code" (gov.br service page,
+      last modified 01-09-2026). Art. 3: the QR Code "é o lacre eletrônico da placa
+      e substituirá o lacre previsto no art. 115 do CTB" (CTB art. 115 § 9, Lei
+      13.281/2016, allows exactly this).
+    qr_content_source: "https://www.gov.br/pt-br/servicos/consultar-online-os-dados-de-placa-veicular  # accessed 2026-11-28"
+    film_performance:
+      retroreflection_min_cd_lux_m2: "Tabela IV (ASTM E-810): observation 0.2° / entrance −4°: white 50, blue 3; 0.2°/30°: 24, 1; 0.5°/−4°: 24, 1.5; 0.5°/30°: 12, 0.6"
+      chromaticity: "Tabela V, CIE 1964, D65, 10° observer — WHITE corners (0.303, 0.300) (0.368, 0.366) (0.340, 0.393) (0.274, 0.329), luminance Y ≥ 32 %; BLUE (0.140, 0.035) (0.244, 0.210) (0.190, 0.255) (0.065, 0.216), Y 1-10 %"
+      tests: "ISO 7591:1982 items 8-14 (temperature, adhesion, impact, bending, water, washing, petrol), Anexo I 4.6"
+    print_colours:
+      note: "Figura 4 ('Padrões de cores') gives CMYK builds — the only process-colour values in any Brazilian plate instrument. Read from the page image."
+      mercosul_blue_286: "C100 M60 Y0 K6"
+      mercosul_green_347: "C100 M0 Y79 K9"
+      flag_green_356C: "C95 M24 Y100 K11"
+      flag_blue_286: "C100 M60 Y0 K6"
+      flag_yellow_3945C: "C10 M0 Y96 K0"
+      br_sign: "Preto"
+    geometry_400x130:
+      basis: "Res. 969/2022 Anexo I Figura 3 (dimensioned drawing, read from the page image; mm)"
+      character_field: "five dimension stations across the character row, left to right 18 | 46.5 | 59 | 46.5 | 18, symmetric about the plate's centre line; the sample combination drawn is BRA7S19"
+      fixing: "two slots above and two below the characters, 85 mm either side of the centre line (170 mm apart); lower slot centres 6 mm above the bottom edge"
+      band: "vertical chain at the left edge 3.7 | 23 | 5 (band top margin, emblem block, gap); horizontal chain 7 | 16 | 32 to the emblem; flag 28 wide and 20 high, 4.7 mm from the top and right edges"
+      br_sign: "20 mm high, 20 mm wide, 3 mm from the left and bottom edges"
+      corners: "outer radius R13, inner R8.6; an embossed rim along the edge (detail X 5:1)"
+      qr: "upper left, under the band (size from 3.5: 16-22 mm)"
+      watermark: "Figura 5: MERCOSUL emblem in a circle Ø 15 mm; repeat 72 mm (3.4)"
+    geometry_200x170:
+      basis: "Res. 969/2022 Anexo I Figura 2 (dimensioned drawing, read from the page image; mm)"
+      band: "30 mm high; emblem 25 wide at 11 mm from the left edge, 20 high at 11 mm from the top; BRASIL legend 70 mm wide; flag 23 x 16 at 11 mm from the right and top edges"
+      br_sign: "20 x 20 mm, lower left"
+      watermark: "circles on a 50 mm pitch"
+      rim: "section A:A 2:1 — rim 2.6 mm, 1.1 mm offset, 5 mm deep, sheet 1.6 mm"
+      character_field: "NOT drawn: the motorcycle figure leaves the character field empty, so the two-line split (3 + 4) remains photographic, as layout_basis says"
+    source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I 1.1, 2.3.2, 2.3.4, 3.1-3.5, Tabela II, Tabela VI, Figuras 2-6"
+  fonts:
+    current_serial: { name: "FE Engschrift", height_mm: { vehicles: 65, two_wheelers: 53 }, stroke: "proportional to the typeface standard", source: "Res. 969/2022 Anexo I 2.4.1" }
+    current_country_name: { name: "Gill Sans Standard Bold Condensed 50 Interletrado", source: "Res. 969/2022 Anexo I 2.4.2" }
+    pnu_serial: { name: "Mandatory", source: "Res. 231/2007 Anexo item 4 — 'A Tipologia dos caracteres das placas e tarjetas devem seguir o modelo abaixo especificado na fonte: Mandatory'" }
+    pnu_drawings: "Res. 754/91 Anexo and Res. 45/98 Anexo item 4: 'O DENATRAN fornecerá, mediante solicitação, o desenho dos caracteres das placas e tarjetas, em escala 1:1' — the statutory glyph drawings were supplied on request, not published; Res. 231/2007 then named the typeface Mandatory."
+    pnu_tarjeta: "tarjeta characters h = 14 mm on car plates and h = 12 mm on two-wheeler plates (Res. 241/2007 item 6, replacing 231/2007's item 6, which printed only per-letter WIDTHS: A 7.0, B 6.0 … I 1.5 … Z 6.5 mm); Res. 754/91: h = 14, d = 1,5"
+    two_letter_era: "Decreto 62.127/1968 Anexo III carries full-size character sheets ('LETRAS', digits) with scale marks; they belong to the 1968 one-letter plate (sample B-7A-857). Decreto 66.199/1970 art. 2 replaced Anexos III and V and that replacement annex was NOT obtained, so no glyph geometry is claimed for the two-letter plates."
+    licence_posture: >-
+      Both current fonts are NAMED third-party typefaces, which is unusual —
+      most surveyed jurisdictions prescribe a statutory drawing (PRD-PLATES
+      § 6). Neither instrument grants any licence. The render layer must
+      therefore derive glyphs from the instrument's own figures and the
+      published character-width tables (Res. 231/2007 Anexo item 2 gives a full
+      per-character advance-width table in mm for the PNU), never from a
+      third-party FE-Schrift or Gill Sans binary.
+  decode_tables:
+    note: "VERIFICATION ADDITION 2026-11-28 — the four tables a Brazilian plate question needs"
+    uf_letter_ranges: "plates/_decode/br-uf-letter-ranges.yml — which state a plate's three letters were released to (both systems; 239 ranges, tier per row)"
+    mercosul_conversion: "plates/_decode/br-mercosul-conversion.yml — old plate ⇄ Mercosul plate, fifth character 0-9 ⇄ A-J (Res. 969/2022 Anexo II)"
+    plate_categories: "plates/_decode/br-plate-categories.yml — categories and colours by instrument, 1968-2022"
+    licensing_calendar: "plates/_decode/br-licensing-calendar.yml — federal latest month for licensing by final digit (Res. CONTRAN 110/2000); state calendars not modelled"
+  class_map:
+    note: >-
+      Where each legal issuance category lives in this file. PRD-PLATES § 2.3
+      sends colour-only variants to `variants:`; Brazil's current system makes
+      six categories colour-only, so a class-keyed consumer must read variants.
+    current:
+      standard: "series br-mercosul-standard-2018 / br-mercosul-converted-2018 (black characters, Particular); br-mercosul-uf-brasao-2018 for the 2018-only design that additionally carried the state flag, arms and municipality name"
+      motorcycle: "series br-mercosul-motorcycle-2018 / br-mercosul-motorcycle-converted-2018"
+      taxi: "variant 'aluguel-aprendizagem' (red characters) on the standard and motorcycle series"
+      government: "variant 'oficial-representacao' (blue characters)"
+      diplomatic: "variant 'diplomatico-consular' (gold characters)"
+      consular: "variant 'diplomatico-consular' (gold characters) — Brazil issues one gold class for both"
+      dealer: "variant 'especiais-experiencia-fabricante' (green characters) — PIV-Exp, Res. 969/2022 arts. 39-49"
+      historic: "variant 'colecao-mercosul' (silver-grey characters) for Mercosul-wide circulation; series br-mercosul-collection-national-2022 for the black national-only plate"
+    previous:
+      standard: "series br-pnu-standard-1990 (grey plate) + its colour variants"
+      government: "series br-pnu-official-1990 (white plate, BRASIL / state / municipality tarjeta)"
+      diplomatic: "series br-pnu-diplomatic-2008 (blue plate, CMD/CD/CC/OI/ADM/CI tarjeta)"
+      motorcycle: "series br-pnu-motorcycle-1990 (187x136 mm) and br-pnu-motorcycle-2012 (200x170 mm)"
+    two_letter:
+      standard: "series br-two-letter-1970 (yellow) with colour variants aluguel, oficial, experiencia, aprendizagem, fabricante"
+      motorcycle: "series br-two-letter-motorcycle-1971"
+  history:
+    note: >-
+      VERIFICATION ADDITION 2026-11-28. Systems older than the two-letter plate,
+      recorded as history and not as series, because their issue cannot be dated or
+      their grammar is only partly read (the China and Korea precedent).
+    one_letter_1968:
+      basis: "Decreto 62.127, de 16 de janeiro de 1968 (Regulamento do Código Nacional de Trânsito), art. 122, original wording"
+      quote: >-
+        "A tôda licença corresponderá um registro composto de seis (6) caracteres,
+        divididos em três (3) grupos: I - Primeiro grupo: composto de uma (1) letra,
+        indicativa do Estado, Território ou Distrito Federal, de acôrdo com a
+        distribuição constante no Anexo V; II - Segundo grupo: composto de dois (2)
+        caracteres, indicativos do Município, resultante do arranjo, com repetição, de
+        vinte e três (23) letras e os nove (9) algarismos significativos, dois (2) a
+        dois (2); III - Terceiro grupo: composto de três (3) caracteres, indicativos
+        do registro individual ..."
+      example: "Anexo III drawing 'EXEMPLO B-7A-857' (0,40 m x 0,16 m)"
+      state_letters: >-
+        Anexo V as printed in Planalto's annex file (page image; whether the page is
+        the 1968 original is not certain): A Amazonas, B Bahia, C Ceará, D Acre, E
+        Espírito Santo, F Pará, G Guanabara, H Maranhão, I Piauí, J Rio Grande do
+        Norte, L Paraíba, M Minas Gerais, N Pernambuco, O Goiás, P Paraná, Q Sergipe,
+        R Rio Grande do Sul, S São Paulo, T Rio de Janeiro, U Santa Catarina, V
+        Alagoas, X Mato Grosso, Y Distrito Federal, Z the federal territories (Amapá
+        ZAA-ZH9, Fernando de Noronha ZIA-ZQ9, Rondônia, Roraima).
+      replaced: "Decreto 66.199, de 12 de fevereiro de 1970, before the 1971 licensing year. How widely the 1968 plate was actually issued is not known."
+      colours: "Anexo III: Particular amarelo/preta; Aluguel vermelha/branca; Oficial branca/preta; Experiência verde/branca; Aprendizagem branca/vermelha; Fabricante azul/branca; all 0,40 m x 0,16 m"
+      sources:
+        - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D62127.htm  # art. 122 (all wordings), arts. 93-100; accessed 2026-11-28"
+        - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III (colour table, plate drawings) and Anexo V (state letters), page images; accessed 2026-11-28"
+    before_1968: >-
+      Plates under Código Nacional de Trânsito predecessors and the CONTRAN
+      resolutions of 1942-1966 are known here only by title from DENATRAN's
+      catalogue (e.g. Res. 9/1942 on "chapas com iniciais CD"; Res. 66/1945 and
+      337/1958 on plates of the federal territories; Res. 348/1960 on Guanabara's
+      plates). No text read; nothing modelled.
+    diplomatic_before_1997: "Res. CONTRAN 457/1972, 518/1977 and 541/1978 set special plates for diplomatic, consular and international-organisation vehicles; revoked by Res. 835/1997; texts not found."
+
+special_plates:
+  note: >-
+    Brazilian plates that carry NO alphanumeric combination, and therefore no
+    `format.pattern`/`format.regex` and no series record. Recorded here so the
+    jurisdiction-completeness detector does not read their absence as a gap.
+  presidential_and_high_authority:
+    basis: "CTB art. 115 § 2"
+    quote: >-
+      "As placas com as cores verde e amarela da Bandeira Nacional serão usadas
+      somente pelos veículos de representação pessoal do Presidente e do
+      Vice-Presidente da República, dos Presidentes do Senado Federal e da
+      Câmara dos Deputados, do Presidente e dos Ministros do Supremo Tribunal
+      Federal, dos Ministros de Estado, do Advogado-Geral da União e do
+      Procurador-Geral da República."
+    source: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # art. 115 § 2"
+  representation_bronze:
+    basis: "CTB art. 115 § 3; Res. 969/2022 arts. 26-30 and Anexo I Figuras 9-10"
+    spec: "Placa em Bronze; letters in gold high relief; black ground; 350 x 160 mm; coat of arms in official colours or in bronze. Lettered with the office (e.g. GOVERNADOR DO ESTADO, COMANDANTE DA MARINHA, COMANDANTE DA AERONÁUTICA, OFICIAL GENERAL, and the Secretários de Estado do Governo Federal model of Figura 10). The vehicle is separately registered in RENAVAM (art. 28) and carries ordinary PIV as well."
+    source: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Figuras 9 and 10 + INFORMAÇÕES COMPLEMENTARES"
+  military:
+    basis: "CTB art. 115 § 5, verbatim: 'O disposto neste artigo não se aplica aos veículos de uso bélico.'"
+    note: "Armed-forces vehicles of war are excluded from the CTB plate regime altogether, so their identification (EB/FAB/MB registration systems) is set by the services, not by CONTRAN, and is out of scope for this file. Res. 969/2022 art. 30 covers only the bronze REPRESENTATION plates of the service Commanders and Oficiais Generais."
+    source: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # art. 115 § 5"
+  tractors_and_machines:
+    basis: "CTB art. 115 § 4 (Lei 13.154/2015) and § 4-A (Lei 14.599/2023); Res. CONTRAN 1.017, de 11 de dezembro de 2024 (DOU 13/12/2024; in force 1 January 2025)"
+    note: >-
+      VERIFICATION ADDITION. Construction and paving tractors are registered in
+      RENAVAM but "dispensados do licenciamento e do emplacamento"; agricultural
+      tractors and machines go to the Ministry of Agriculture's RENAGRO register,
+      also without a plate; Res. 1.017/2024 art. 11 § 1: "O sistema RENAVAM não deve
+      exigir, quando do registro do veículo, o lançamento de número de placa aos
+      veículos dispensados de emplacamento pelo CTB." So a Brazilian tractor
+      normally carries no plate at all.
+    source: "https://www.in.gov.br/web/dou/-/resolucao-contran-n-1.017-de-11-de-dezembro-de-2024-601429884  # arts. 10-11 (read from the SENATRAN copy of the DOU page); accessed 2026-11-28"
+  police_reserved:
+    basis: "CTB art. 116 as rewritten by Lei 14.599/2023"
+    note: "vehicles of public-security bodies in reserved service may carry ordinary (particular) plates linked to the requesting body; no CONTRAN regulation of their own was found"
+    source: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # art. 116; accessed 2026-11-28"
+  judicial_protected:
+    basis: "CTB art. 115 § 7 (Incluído pela Lei nº 12.694, de 2012)"
+    note: "Judges and prosecutors with criminal jurisdiction may TEMPORARILY carry special plates that defeat identification, under a joint CNJ/CNMP/CONTRAN regulation. VERIFICATION 2026-11-28: that joint regulation was not located. No format is published, by design; not modelled."
+    source: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # art. 115 § 7"
+
+series:
+
+  # =========================================================================
+  # CURRENT — PLACA DE IDENTIFICAÇÃO VEICULAR (PIV), MERCOSUL PATTERN.
+  # Res. 969/2022 (in force 1 July 2022), continuing the system created by
+  # Res. 729/2018 and specified as LLLNLNN by Res. 780/2019.
+  # =========================================================================
+  - id: br-mercosul-standard-2018
+    class: standard
+    categories: [car, van, truck, bus, trailer, semitrailer]
+    period: { start: 2018 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      charset:
+        letters: "A-Z, no exclusions published"
+        fifth_character: >-
+          NO NARROWING IS ASSERTED, and the absence is sourced. Res. 741/2018
+          Anexo III item 3 put EVERY transition-period plate on A-J at this
+          position; Res. 780/2019 and Res. 969/2022 Anexo II item 2 reserve A-J
+          "apenas para a conversão" without enacting any range for native
+          allocations. Natively-allocated blocks are observed running 0A01 to
+          9J99 (secondary), which is consistent with the 741/2018 reading and
+          inconsistent with a K-Z rule. See the file header, fact 2, and
+          `common.fifth_character_rule`. A `regex_strict` here would be an
+          inference, so there is none.
+      progression: >-
+        "combinação aleatória, distribuída e controlada pelo órgão máximo
+        executivo de trânsito da União" (Anexo I 1.2), inside three-letter blocks
+        SENATRAN releases to each state Detran (VERIFICATION 2026-11-28: Detran-PR
+        2020/2022/2024 releases), each running 0A01 → 9J99. So the letters give the
+        state of first registration (see region_encoding) and nothing finer: no
+        city, no date beyond the order in which blocks were opened.
+    design:
+      plate: { w: 400, h: 130, unit: mm, tolerance_mm: 2 }
+      plate_variants:
+        - { note: "up to 15% reduction permitted where the plate does not fit the vehicle's homologated receptacle (Anexo I 2.1.2)" }
+      background: { color: "#FFFFFF", finish: retroreflective, hex_basis: spec }
+      foreground: "#000000"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, w: 390, unit: mm, content: "MERCOSUL emblem (left) + BRASIL voided white (centre) + Brazilian flag (right)" }
+      emblem: { present: true, rendered: placeholder, note: "MERCOSUL emblem per DEC CMC nº 17/02 corporate identity manual; national flag; PRD-PLATES § 3 placeholder rule applies until the emblem licence is affirmatively cleared" }
+      characters: { height_mm: 65, font: "FE Engschrift", relief: "alto relevo", process: "hot stamp thermal film, non-retroreflective, non-diffractive, overprinted with the words MERCOSUR BRASIL MERCOSUL at 5 mm" }
+      material: { substrate: "non-galvanised aluminium 1 mm ± 0.2", film: "microprismatic or microspherical retroreflective, ISO 7591:1982 tested, ASTM E-810 measured" }
+      rear_differs: false
+      note: "front and rear plates are identical; trailers, semi-trailers, two- and three-wheelers, quadricycles and cranes carry the rear plate only (art. 2 § 1)"
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      note: >-
+        VERIFICATION CORRECTION (was `none`). The first three letters fall in a block
+        SENATRAN released to one state, so they name the state of FIRST registration
+        (and, for a converted plate, of the PNU's first registration). They do not
+        follow the vehicle: CTB art. 115 § 1 keeps the characters for life, so a car
+        that moved state keeps its original letters. The combination inside the block
+        is "aleatória" (Anexo I 1.2) and carries no city or date.
+    variants:
+      - class: taxi
+        name: aluguel-aprendizagem
+        design: { foreground: "#C8102E", hex_basis: pantone-converted, note: "Pantone Fórmula Sólido Brilhante 186C; micro-inscriptions Pantone 187C" }
+        note: >-
+          "Comercial (Aluguel e Aprendizagem)" — hire vehicles (taxis, ride-hail,
+          rental) AND driving-school vehicles share one red-character category.
+          Colour-only variant of this series per PRD-PLATES § 2.3: same plate,
+          same LLLNLNN combination, same period. Under the PNU these were two
+          DIFFERENT designs (red ground / white ground, see br-pnu-standard-1990
+          variants) — the Mercosul plate merged them.
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III row 2, Tabela VI row 2"
+      - class: government
+        name: oficial-representacao
+        design: { foreground: "#0033A0", hex_basis: pantone-converted, note: "Sólido Brilhante 286C; micro-inscriptions Pantone 288C" }
+        note: >-
+          "Oficial e Representação" — federal, state and municipal fleets, and
+          the ordinary plates of representation vehicles. Colour-only variant.
+          The BRONZE representation plate of CTB art. 115 § 3 is a different
+          object entirely and is recorded in `special_plates`.
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III row 3"
+      - class: diplomatic
+        name: diplomatico-consular
+        design: { foreground: "#F2A900", hex_basis: pantone-converted, note: "Pantone Fórmula Sólido Brilhante 130C; micro-inscriptions Pantone 131C" }
+        note: >-
+          One gold-character category covers Missão Diplomática, Corpo Consular,
+          Corpo Diplomático, Organismo Consular e/ou Internacional and Acordo de
+          Cooperação Internacional (Res. 969/2022 art. 6º VIII and art. 31).
+          Registration requires an authorisation from the Cerimonial do
+          Ministério das Relações Exteriores (art. 32). DECODE LOSS WORTH
+          RECORDING: the PNU carried a two- or three-letter tarjeta code
+          (CMD/CD/CC/OI/ADM/CI) that told you WHICH corps; the Mercosul plate
+          does not, so the sub-category is no longer readable off the plate.
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III row 4"
+          - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # arts. 6º VIII, 31-34 (who qualifies, MRE authorisation, annual licensing)"
+      - class: dealer
+        name: especiais-experiencia-fabricante
+        design: { foreground: "#007A53", hex_basis: pantone-converted, note: "Pantone Fórmula Sólido Brilhante 341C; micro-inscriptions Pantone 342C" }
+        note: >-
+          Green characters cover BOTH special plates: PIV-Exp (trade plates for
+          establishments that repair, buy, sell or dismantle vehicles, CTB
+          art. 330; circulation restricted to the issuing state, art. 42) and
+          PIV-Fab (manufacturer/bodybuilder test plates, arts. 35-38, valid
+          without geographic or time restriction). Class `dealer` is the closest
+          entry in _meta/classes.yml; the manufacturer half has no exact class.
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III row 5"
+          - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # arts. 6º III-IV, 35-49"
+      - class: historic
+        name: colecao-mercosul
+        design: { foreground: "#8C8C8C", hex_basis: observed, note: "the instrument says only 'Cinza Prata / Swop Pantone Grey', which has no single sRGB definition — hex is an observation, flagged" }
+        note: >-
+          Collector vehicles circulating Mercosul-wide keep the white plate with
+          silver-grey characters. Collector vehicles "classificados como
+          originais" may instead take the BLACK national-only plate, which is a
+          different design and therefore its own series
+          (br-mercosul-collection-national-2022).
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III row 6, Tabela VI row 6"
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I 1.1, 1.2 (LLLNLNN), 2.1 Tabela I (400x130), 2.3 (white ground, Pantone 286 band), 2.4 (FE Engschrift 65 mm), 3.1-3.5 (security elements)"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # arts. 2 (front+rear, rear-only categories), 3 (QR Code replaces the lacre), 56 (when the PIV is required)"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-n-729-de-6-de-marco-de-2018-5755402  # art. 8 § 3: PIV required for new registrations, transfers and replacements from 1 September 2018 — the period.start evidence"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7412018.pdf  # Res. CONTRAN 741/2018 of 17-09-2018, Anexo III item 1 — the FIRST instrument to spell LLLNLNN (pass-2 correction; an earlier draft credited Res. 780/2019)"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-n-780-de-26-de-junho-de-2019-179414765  # Res. 780/2019 Anexo I 1.2, which re-enacts LLLNLNN unchanged; art. 21 (31 January 2020 deadline)"
+    notes: >-
+      The current Brazilian standard-issue plate, black characters on white with
+      the Mercosul blue band. period.start 2018 is the year the plate became
+      MANDATORY for new registrations under Res. 729/2018 art. 8 § 3 ("até 1º de
+      setembro de 2018"), and the year the first states issued it: the per-state
+      cronograma of Res. 748/2018 art. 2 gave Rio de Janeiro until 3 December
+      2018 and every other state until 31 December 2018, which is the primary
+      evidence for the widely repeated "Rio de Janeiro first, 2018" claim. The
+      deadline then moved twice (30 June 2019 by Res. 770/2018; 31 January 2020
+      by Res. 780/2019 art. 21), so 2018-2020 is a genuine transition window in
+      which BOTH systems were being issued, state by state — modelled here as
+      the deliberate overlap with br-pnu-standard-1990. THE ARRANGEMENT LLLNLNN
+      WAS FIRST SPELLED BY RES. CONTRAN 741/2018 (17 September 2018), Anexo III
+      item 1, verbatim: "A placa MERCOSUL terá a seguinte disposição: LLLNLNN,
+      onde L é letra e N é número", with item 2 naming the old shape in the same
+      breath — "os demais DETRANs continuarão a emplacar no padrão pré-Mercosul,
+      ou seja, LLLNNNN". (PASS-2 CORRECTION: an earlier draft of this file
+      credited Res. 780/2019 with the first appearance of LLLNLNN. It is
+      741/2018, ten months earlier, and the difference matters because 741/2018
+      also carries the A-J rule — see the file header, fact 2.) Before
+      September 2018 the instruments were genuinely looser: Res. 510/2014
+      required only seven characters and Res. 729/2018 art. 1 § 3 III added only
+      "com o último caractere obrigatoriamente numeral", which is why the
+      2014-2018 pre-production samples in circulation show other shapes and why
+      no series in this file claims a pre-2018 Mercosul format for Brazil.
+
+  - id: br-mercosul-converted-2018
+    class: standard
+    categories: [car, van, truck, bus, trailer, semitrailer]
+    period: { start: 2018 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      regex_strict: '\A[A-Z]{3}\d[A-J]\d{2}\z'
+      charset:
+        fifth_character: "A-J only — the letter is the ENCODED FORM of the PNU's second numeral (A=0 … J=9)"
+      decode:
+        note: "invert the fifth character to recover the vehicle's pre-Mercosul PNU registration"
+        map: { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5, G: 6, H: 7, I: 8, J: 9 }
+        worked_example: "ABC1C34 (PIV) ⇄ ABC-1234 (PNU)"
+      progression: "not an allocation at all — the combination is DERIVED from the vehicle's existing PNU by a fixed one-character substitution"
+    design:
+      plate: { w: 400, h: 130, unit: mm, tolerance_mm: 2 }
+      background: { color: "#FFFFFF", finish: retroreflective, hex_basis: spec }
+      foreground: "#000000"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, w: 390, unit: mm, content: "MERCOSUL emblem + BRASIL + Brazilian flag" }
+      characters: { height_mm: 65, font: "FE Engschrift" }
+      rear_differs: false
+      note: "physically identical to br-mercosul-standard-2018 — the difference is the origin of the combination, and it is readable in the fifth character"
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      note: >-
+        VERIFICATION CORRECTION (was `none`). The first three letters fall in a block
+        SENATRAN released to one state, so they name the state of FIRST registration
+        (and, for a converted plate, of the PNU's first registration). They do not
+        follow the vehicle: CTB art. 115 § 1 keeps the characters for life, so a car
+        that moved state keeps its original letters. The combination inside the block
+        is "aleatória" (Anexo I 1.2) and carries no city or date.
+    variants:
+      - class: taxi
+        name: aluguel-aprendizagem
+        design: { foreground: "#C8102E", hex_basis: pantone-converted }
+        note: "the six colour categories of Tabela III apply to converted plates exactly as to native ones; enumerated in full on br-mercosul-standard-2018"
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III"
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo II items 1 and 2: the 0→A…9→J table, the ABC1234→ABC1C34 example, and the reservation of A-J to conversion"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # art. 2 § 4 (automatic substitution of the second numeral) and art. 57 § 1 (old combination kept in the record as 'placa anterior', both queryable)"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7412018.pdf  # Res. CONTRAN 741/2018 of 17-09-2018, Anexo III items 1, 3 and 4: LLLNLNN, the A-J rule and the 0→A…9→J conversion table with the worked example 'um veículo com a placa ABC1234 tem equivalência no Padrão Mercosul de ABC1C34' — the table's FIRST appearance, which is this series' period.start"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-n-780-de-26-de-junho-de-2019-179414765  # Res. 780/2019 art. 2 § 3 and Anexo II, which re-enact the same table"
+    notes: >-
+      Mercosul plates that REPLACED a PNU registration rather than being newly
+      allocated. THE SOURCED CLAIM IS ONE-WAY: every converted plate carries
+      A-J at position 5, because Anexo II's table produces nothing else, so
+      `regex_strict` here is the authority's own grammar. It does NOT follow
+      that an A-J plate is converted (file header, fact 2), so this series is a
+      PROPER SUBSET of br-mercosul-standard-2018 and not an alternative to it —
+      a string alone cannot decide between them, and only the letter block's
+      allocation history can. PASS-2 CORRECTION: an earlier draft dated this
+      series 2019 on the belief that the conversion table first appeared in
+      Res. 780/2019. It first appears in Res. CONTRAN 741/2018 Anexo III item 4
+      (17 September 2018), with the same ten rows and the same worked example,
+      so period.start is 2018 and the draft id `br-mercosul-converted-2018` is
+      retired in favour of `br-mercosul-converted-2018`. Conversion is compulsory
+      only on a category change, on plate theft/loss/damage, on a change of
+      municipality or state, or when a second rear plate must be fitted
+      (Res. 969/2022 art. 56 § 1); otherwise it is the owner's option, at any
+      time, for the life of the vehicle — so this series will keep receiving
+      new members for as long as pre-2018 vehicles survive.
+
+  - id: br-mercosul-motorcycle-2018
+    class: motorcycle
+    categories: [motorcycle, moped, tricycle, quadricycle]
+    period: { start: 2018 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      charset:
+        fifth_character: "no narrowing asserted — the same reasoning as br-mercosul-standard-2018; see the file header, fact 2"
+      progression: "random, allocated and controlled by SENATRAN (Anexo I 1.2)"
+    design:
+      plate: { w: 200, h: 170, unit: mm, tolerance_mm: 2 }
+      background: { color: "#FFFFFF", finish: retroreflective, hex_basis: spec }
+      foreground: "#000000"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, w: 196, unit: mm, content: "MERCOSUL emblem + BRASIL + Brazilian flag" }
+      characters: { height_mm: 53, font: "FE Engschrift" }
+      emblem: { present: true, rendered: placeholder, note: "on the motorcycle plate the MERCOSUL emblem's angle bisector coincides with the plate corner's bisector (Anexo I 3.1); flag 23x16 mm" }
+      layout: two-line
+      layout_basis: photographic-observed
+      layout_note: >-
+        The instrument fixes the plate at 200 x 170 mm and the characters at
+        53 mm but does NOT spell the line arrangement, and Figura 2 is a
+        dimensioned drawing with an empty character field. Seven 53 mm
+        characters cannot fit on a 200 mm line, so the combination is printed
+        on two lines. UPGRADED (wave-1 render pass) from "observed, not
+        sourced" to photographically confirmed: an issued motorcycle plate
+        reads "RJJ" on the upper row and "2J41" on the lower — Commons
+        File:License plate of Brazil 04.jpg (CC BY 4.0, photographer
+        Dickelbers), serial RJJ2J41. The 3+4 split this note already named
+        now has a citable photograph.
+      rear_differs: false
+      note: "rear plate only — CTB art. 115 § 6 ('Os veículos de duas ou três rodas são dispensados da placa dianteira') and Res. 969/2022 art. 2 § 1"
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      note: >-
+        VERIFICATION CORRECTION (was `none`). The first three letters fall in a block
+        SENATRAN released to one state, so they name the state of FIRST registration
+        (and, for a converted plate, of the PNU's first registration). They do not
+        follow the vehicle: CTB art. 115 § 1 keeps the characters for life, so a car
+        that moved state keeps its original letters. The combination inside the block
+        is "aleatória" (Anexo I 1.2) and carries no city or date.
+    variants:
+      - class: taxi
+        name: aluguel-aprendizagem
+        design: { foreground: "#C8102E", hex_basis: pantone-converted }
+        note: "moto-taxi and moto-boy hire registrations, and driving-school motorcycles, take the red characters of Tabela III; full colour table on br-mercosul-standard-2018"
+        sources:
+          - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela III"
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I Tabela I (200x170), Tabela II (band 30x196), 2.4.1.2 (53 mm), 3.1-3.2, Figura 2"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # art. 2 § 1: motocicletas, motonetas, ciclomotores, cicloelétricos, triciclos and quadriciclos carry the rear plate only"
+      - "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm  # CTB art. 115 § 6"
+    notes: >-
+      The Mercosul plate for two-, three- and four-wheeled light vehicles:
+      same seven-character combination and same colour rules as the car plate,
+      on a near-square 200 x 170 mm plate. Note the category breadth — the same
+      plate serves motorcycles, motonetas, ciclomotores, cicloelétricos,
+      triciclos and quadriciclos, so a Brazilian moped is NOT separately
+      formatted (contrast NL and IT, where moped plates are their own grammar).
+      period.start follows the same instrument chain as the car series; a
+      converted motorcycle plate carries the A-J fifth character exactly as
+      br-mercosul-converted-2018 does.
+
+  - id: br-mercosul-motorcycle-converted-2018
+    class: motorcycle
+    categories: [motorcycle, moped, tricycle, quadricycle]
+    period: { start: 2018 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      regex_strict: '\A[A-Z]{3}\d[A-J]\d{2}\z'
+      charset: { fifth_character: "A-J only — the encoded second numeral of the vehicle's PNU" }
+      decode:
+        map: { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5, G: 6, H: 7, I: 8, J: 9 }
+        worked_example: "XYZ9H88 (PIV) ⇄ XYZ-9788 (PNU)"
+    design:
+      plate: { w: 200, h: 170, unit: mm, tolerance_mm: 2 }
+      background: { color: "#FFFFFF", finish: retroreflective, hex_basis: spec }
+      foreground: "#000000"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, w: 196, unit: mm }
+      characters: { height_mm: 53, font: "FE Engschrift" }
+      layout: two-line
+      layout_basis: observed
+      rear_differs: false
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      note: >-
+        VERIFICATION CORRECTION (was `none`). The first three letters fall in a block
+        SENATRAN released to one state, so they name the state of FIRST registration
+        (and, for a converted plate, of the PNU's first registration). They do not
+        follow the vehicle: CTB art. 115 § 1 keeps the characters for life, so a car
+        that moved state keeps its original letters. The combination inside the block
+        is "aleatória" (Anexo I 1.2) and carries no city or date.
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo II items 1-2 (conversion table and the A-J reservation) + Anexo I Tabela I for the two-wheeler dimensions"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # art. 2 § 4"
+    notes: >-
+      The motorcycle half of the PNU→PIV conversion, kept as its own series for
+      the same reason as br-mercosul-converted-2018: the fifth-character
+      alphabet is a sourced grammar for THIS subset. Same one-way reading as the
+      car conversion — a converted plate necessarily carries A-J, but an A-J
+      plate is not necessarily converted (file header, fact 2). Draft id
+      `br-mercosul-motorcycle-converted-2018` retired with its period, for the
+      same Res. 741/2018 reason. No
+      stronger inference is available: Brazilian motorcycles have been
+      registered throughout the PNU era, and Res. 231/2007 art. 6's 2008/2012
+      dates concern REFLECTIVE FILM, not registration (see
+      br-pnu-motorcycle-1990).
+
+  # -------------------------------------------------------------------------
+  # THE NINE-MONTH MERCOSUL PLATE. Pass-2 addition: the assignment brief asks
+  # for "state/municipality shown on plate pre-2018 (mechanism note)", and the
+  # research turned up the fact that the MERCOSUL plate ALSO showed them, for
+  # nine months, and lost them by a dated instrument. That is a design regime
+  # with an instrument at both ends, so PRD-PLATES § 2.3 makes it a series.
+  # -------------------------------------------------------------------------
+  - id: br-mercosul-uf-brasao-2018
+    class: standard
+    categories: [car, van, truck, bus]
+    period: { start: 2018, end: 2018 }
+    period_evidence: instrument-dated-both-ends
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      charset: { letters: "A-Z, no exclusions published", fifth_character: "as br-mercosul-standard-2018" }
+    design:
+      plate: { w: 400, h: 130, unit: mm, tolerance_mm: 2 }
+      background: { color: "#FFFFFF", finish: retroreflective, hex_basis: spec }
+      foreground: "#000000"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, w: 390, unit: mm, content: "MERCOSUL emblem + BRASIL + Brazilian flag" }
+      characters: { height_mm: 65, font: "FE Engschrift" }
+      uf_flag:
+        w: 26
+        h: 21
+        unit: mm
+        position: "right edge, below the blue band"
+        border_mm: 0.5
+        note: >-
+          Res. 729/2018 Anexo I item 1.7, verbatim: "Bandeira da Unidade da
+          Federação (Figuras I e II): deverá ser inserida nas cores originais e
+          aplicada por estampagem por calor com medidas de 26mm por 21mm e para
+          motocicletas, motonetas, triciclos, ciclo elétricos, quadriciclos e
+          ciclomotores, 21mm por 14mm, ao lado da borda direita da placa com uma
+          borda preta de 0,5mm (±0,1mm) de largura."
+      emblem:
+        present: true
+        rendered: placeholder
+        max_diameter_mm: 26
+        note: >-
+          Item 1.8: a coat of arms, Ø 26 mm maximum, in its original colours,
+          heat-applied, at the right edge below the UF flag. Item 1.7.1 assigns
+          it: federal fleets the Brasão de Armas Federal; state fleets the state
+          flag and state arms; municipal fleets the state flag and the MUNICIPAL
+          arms. PRD-PLATES § 3 placeholder rule applies.
+      municipality_legend:
+        font: "Gill Sans"
+        note: >-
+          Item 1.8.1, verbatim: "Brasão do Município: deverá medir no máximo
+          Ø 26mm e constar abaixo, o nome do Município (fonte Gill Sans),
+          identificando o domicílio do registro do veículo."
+      diplomatic_sigla:
+        note: >-
+          Item 1.7.1 d) also placed, on the plates of foreign-entity vehicles, a
+          VERTICAL GOLD SIGLA in Gill Sans at 15 mm — CMD, CD, CC, OI, ADM or
+          CI, the same six codes the PNU tarjeta carried. It died with the rest
+          of item 1.7.1, which is why a Brazilian diplomatic plate has carried
+          no textual marking of corps since December 2018.
+      rear_differs: false
+    region_encoding: inline
+    region_encoding_note: >-
+      THE ONLY BRAZILIAN PLATE SINCE 2018 THAT DECODES GEOGRAPHICALLY, and it
+      does so by printing the answer rather than by encoding it: the state flag
+      identified the Unidade da Federação and the legend under the arms named
+      the municipality of registration in words. There is no code table to ship.
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7292018_nova.pdf  # Res. CONTRAN 729/2018 of 06-03-2018, Anexo I items 1.7 (UF flag 26x21 mm), 1.7.1 a)-d) (federal arms / state flag+arms / state flag+municipal arms / the gold CMD-CD-CC-OI-ADM-CI sigla), 1.8 (arms Ø 26 mm), 1.8.1 (municipality name in Gill Sans); accessed 2026-08-02"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7482018.pdf  # Res. CONTRAN 748/2018 of 30-11-2018 art. 4, verbatim: 'Revogar os itens 1.7, 1.7.1, 1.8 e 1.8.1 do Anexo I da Resolução CONTRAN nº 729, de 6 de março de 2018.' — the instrument that closes this series' period"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7482018.pdf  # art. 2, the per-state December 2018 cronograma these plates were issued across, Rio de Janeiro first"
+    notes: >-
+      VERIFICATION 2026-11-28. The window had two holes: Deliberação CONTRAN 169
+      (22 March 2018) suspended Res. 729 for 60 days, and Deliberação 173 (18
+      October 2018) suspended it again until Deliberação 174 (29 October) restored
+      it. Deliberação 175 / Res. 745/2018 then let municipal fleets carry the
+      municipal FLAG instead of the arms ("Brasão ou Bandeira do Município") — a
+      variant that lived for eighteen days before Res. 748/2018 art. 4 removed the
+      whole item. The flag and arms dimensions below are 729/2018 Anexo I's, read
+      again in the original text.
+      THE NINE-MONTH PLATE. Between Res. CONTRAN 729/2018 (6 March 2018) and
+      Res. CONTRAN 748/2018 (30 November 2018) the Brazilian Mercosul plate
+      carried, at its right edge below the blue band, the flag of the state of
+      registration, a coat of arms, and beneath the arms the NAME OF THE
+      MUNICIPALITY of registration. Rio de Janeiro — the first state to issue,
+      from September 2018 — issued these, and so did the states that started
+      before the 748/2018 timetable ran out. Res. 748/2018 art. 4 revoked all
+      four Anexo I items in a single line and Brazilian plates have shown no
+      geography at all since. THE PERIOD IS CLOSED BY INSTRUMENTS AT BOTH ENDS,
+      which is why this is the only entry in the file carrying
+      `instrument-dated-both-ends`; the calendar window inside 2018 is
+      2018-03-06 to 2018-11-30, and neither boundary is inferred. Modelled as
+      its own series and not as a variant because the difference is structural
+      (three printed elements added and removed), not a colour swap, and because
+      a consumer dating a photograph needs it: a Mercosul plate with a state
+      flag on it is a 2018 artefact and nothing else. Distinct from
+      br-mercosul-standard-2018, which is the design as it has stood since
+      December 2018.
+
+  - id: br-mercosul-collection-national-2022
+    class: historic
+    categories: [car, van, truck, bus, motorcycle]
+    period: { start: 2022 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL9L99"
+      regex: '\A[A-Z]{3}\d[A-Z]\d{2}\z'
+      charset: { fifth_character: "both ranges occur — a collector vehicle is by definition old, so most carry the A-J converted form, but the resolution imposes no restriction" }
+    design:
+      plate: { w: 400, h: 130, unit: mm, tolerance_mm: 2 }
+      plate_variants:
+        - { w: 200, h: 170, unit: mm, note: "motorcycles, motonetas, ciclomotores, cicloelétricos, triciclos and quadriciclos — Anexo I Figura 7" }
+      background: { color: "#000000", finish: non-retroreflective, hex_basis: spec }
+      foreground: "#FFFFFF"
+      band: { side: top, color: "#0033A0", hex_basis: pantone-converted, h: 30, unit: mm, content: "Brazilian flag (right) + BRASIL voided white (centre) — NO MERCOSUL emblem" }
+      emblem: { present: true, rendered: placeholder, note: "national flag only; Anexo I 3.1 expressly forbids the MERCOSUL emblem on this plate" }
+      distinguishing_sign: { text: "BR", color: "#FFFFFF", note: "white here, black on every other Brazilian plate (Anexo I 3.3)" }
+      characters: { height_mm: 65, font: "FE Engschrift", note: "WITHOUT the 'MERCOSUR BRASIL MERCOSUL' micro-inscriptions, which Anexo I 2.2.3 excludes for this plate" }
+      watermark: { present: false, note: "Anexo I 3.4 excludes the MERCOSUL watermark from this plate" }
+      qr_code: { side_mm: "17-23", note: "slightly larger than the standard 16-22 mm, permitted by Anexo I 3.5.3 for contrast on the black ground" }
+      rear_differs: false
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      note: >-
+        VERIFICATION CORRECTION (was `none`). The first three letters fall in a block
+        SENATRAN released to one state, so they name the state of FIRST registration
+        (and, for a converted plate, of the PNU's first registration). They do not
+        follow the vehicle: CTB art. 115 § 1 keeps the characters for life, so a car
+        that moved state keeps its original letters. The combination inside the block
+        is "aleatória" (Anexo I 1.2) and carries no city or date.
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022anexos.pdf  # Anexo I 1.1.1 (black film, blue band, flag right, BRASIL centre), 2.2.3, 2.3.1, 2.3.3 Tabela III last row ('Coleção (uso restrito em território nacional)' — Branco), 3.1, 3.3, 3.4, 3.5.3, Figuras 7-8"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # art. 2 § 5: collector vehicles classified as ORIGINAL may take a plate 'para uso restrito ao território nacional'"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9572022n.pdf  # Res. CONTRAN 957/2022 arts. 2, 4, 11, 22, 26, 28 (collector-vehicle definition, CVCOL); accessed 2026-11-28"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8872021.pdf  # Res. CONTRAN 887/2021, the first national-only collector plate (bytes at …/@@download/file); accessed 2026-11-28"
+    notes: >-
+      VERIFICATION 2026-11-28. Origin chain: Res. CONTRAN 887/2021 (in force 1 June
+      2022) first allowed collector vehicles a national-only plate; Deliberação
+      260/2022 restricted it to vehicles classified as ORIGINALS; Res. 969/2022 art.
+      2 § 5 carries it. Who qualifies is Res. CONTRAN 957, de 17 de maio de 2022
+      (DOU 25/05/2022; in force 1 June 2022), which revoked Res. 56/1998 and
+      127/2001: art. 2 "Veículo de coleção é aquele fabricado há mais de trinta
+      anos, original ou modificado, que possui valor histórico próprio"; § 4 I
+      "original: veículo que atingiu oitenta pontos ou mais das características
+      originais de fabricação de um total de cem pontos"; the CVCOL certificate
+      (valid 60 months, art. 11) replaces the Certificado de Originalidade.
+      Brazil's black plate — white characters on a black ground, blue band, no
+      MERCOSUL emblem, no watermark, no micro-inscriptions, white BR — created
+      by Res. 969/2022 and NOT present in Res. 780/2019, which is why
+      period.start is 2022 and the evidence is the enabling instrument itself.
+      It is available only to collector vehicles "classificados como originais"
+      under separate CONTRAN collector rules, and the trade-off is explicit in
+      the plate: dropping the Mercosul identity means the vehicle may not use
+      it outside Brazil ("uso restrito ao território nacional"). Collector
+      vehicles that want Mercosul-wide circulation keep the white plate with
+      silver-grey characters (variant `colecao-mercosul` on
+      br-mercosul-standard-2018). NOTE for the render layer: this is the only
+      Brazilian plate whose background is non-retroreflective by specification.
+
+  # =========================================================================
+  # ONE SERIES BACK — PLACA NACIONAL ÚNICA (PNU), the 1990-generation plate.
+  # Grammar and design from Res. 231/2007 (consolidated) and Res. 45/98;
+  # still legally current on the road, no longer issued.
+  # =========================================================================
+  - id: br-pnu-standard-1990
+    class: standard
+    categories: [car, van, truck, bus, trailer, semitrailer]
+    period: { start: 1990, end: 2020 }
+    period_evidence: agency-stated-date
+    matching: strict
+    format:
+      pattern: "LLL-9999"
+      regex: '\A[A-Z]{3}[- ]?\d{4}\z'
+      charset:
+        letters: "A-Z, no exclusions — Res. 231/2007 art. 1 defines the first group as 'o arranjo, com repetição de 26 (vinte e seis) letras, tomadas três a três', i.e. all 17,576 triples are legal"
+        digits: "0-9, all 10,000 combinations — 'o arranjo, com repetição, de 10 (dez) algarismos, tomados quatro a quatro'"
+      separator_note: >-
+        Res. 231/2007 art. 1 prescribes two GROUPS and no separator glyph;
+        Res. 969/2022 art. 2 § 3, describing the same plate 15 years later,
+        writes it "AAA-1111". The regex therefore accepts hyphen, space or
+        nothing at the group boundary (PRD-PLATES § 2.8 separator-only class),
+        and `pattern` shows the canonical printed hyphen.
+      separator_printed_form: >-
+        SETTLED PHOTOGRAPHICALLY (wave-1 render pass): issued plates print a
+        small SQUARE DOT between the letter and digit groups — not a hyphen,
+        and not a bare gap. Close-up: Commons File:Placa de veículo Brasil
+        Pernambuco-Jaboatão dos Guararapes KLV-8465 atrás.jpg (public domain,
+        photographer Ralf1963) reads "KLV·8465" with the square dot clearly
+        resolved. The canonical hyphen above stays the PARSE form; this field
+        records the DEPICTION form, exactly as Portugal's square-dot
+        settlement did (pt.yml). Evidence: photographic-observed, single
+        close-up witness for the standard series; whether the official and
+        diplomatic PNU faces print the same glyph is unconfirmed.
+      progression: >-
+        Sequential inside a three-letter block allocated to each state.
+        Res. 231/2007 art. 4, verbatim: "O Órgão Maximo Executivo de Transito da
+        União estabelecerá normas técnicas para a distribuição e controle das
+        series alfanuméricas" — the allocation is delegated to DENATRAN (already in
+        Res. 754/91 art. 6 b). VERIFICATION 2026-11-28: no federal table was found,
+        but the blocks are now tabled from state-authority, press and encyclopedic
+        sources with a tier per row — `_decode/br-uf-letter-ranges.yml`.
+    design:
+      plate: { w: 400, h: 130, unit: mm }
+      plate_variants:
+        - { note: "up to 15% length reduction where the plate does not fit the receptacle, DENATRAN-authorised (Anexo item 1 c), as amended by Res. 309/09)" }
+      background: { color: "#8F999F", finish: retroreflective, hex_basis: ral-converted, spec_note: "CINZA = RAL 7001 (Silbergrau), Res. 45/98 Anexo item 11" }
+      foreground: "#1C1C1C"
+      band: { side: none }
+      characters: { height_mm: 63, stroke_mm: 10, font: "Mandatory", relief: "alto relevo", note: "Res. 231/2007 Anexo item 2 also publishes a per-character advance-width table in mm (A=54, B=44, … I=10, … 1=18, 0=36) — a directly renderable metric set" }
+      tarjeta:
+        present: true
+        content: "sigla da Unidade da Federação + nome do Município de registro"
+        note: "removable strips riveted to both plates, sealed together with the rear plate; geography in words (the serial's letters also point to the state of first registration — see region_encoding). State DETRANs set municipality abbreviations (Res. 231/2007 art. 5 § 4; Res. 45/98 art. 6 § 4). VERIFICATION CORRECTION: tarjeta characters are h = 14 mm (h = 12 on two-wheeler plates) per Res. 241/2007 item 6; the '5.5-7.0 mm' this note used to give are the per-letter WIDTHS of Res. 231/2007's original item 6."
+      manufacturer_code: { note: "three digits + UF sigla + last two digits of the year of manufacture, stamped in the plate colour: 8 x 30 mm on the plate, 3 x 15 mm on the tarjeta (Anexo item 7)" }
+      seal: { note: "physical lacre (polyethylene or lead, min 15x15x4 mm) through braided galvanised wire, identifying the issuing DETRAN — the element the Mercosul QR Code replaced" }
+      rear_differs: false
+      hex_note: >-
+        PASS-2 UPGRADE, from `observed` to `ral-converted` on every PNU colour.
+        Res. 231/2007 Anexo item 11, as amended by Res. 372/2011, publishes RAL
+        codes for the CHARACTERS only (BRANCA = RAL 9010, PRETA = RAL 9011) and
+        specifies the grounds as CIE 1931 chromaticity boxes (Tabela 2) plus
+        retroreflectivity minima (Tabela 1) — which is what an earlier draft of
+        this file recorded. But its PREDECESSOR instrument, Res. CONTRAN 45/98,
+        publishes the FULL six-colour RAL table at Anexo item 11 — CINZA 7001,
+        VERMELHO 3000, VERDE 6016, BRANCA 9010, AZUL 5019, PRETA 9011 — and
+        Res. 231/2007 changed none of those colour NAMES, only the instrument
+        that carries them. Every PNU hex in this file is therefore a
+        conventional sRGB rendering of a NAMED RAL STANDARD, and the RAL number
+        is the citable fact (the sm.yml precedent: RAL publishes physical
+        standards, not sRGB values). The one colour with no RAL and no Pantone
+        anywhere in the chain is the Representação GOLD, which stays unsourced
+        and says so. VERIFICATION NOTE: the six-row RAL table is headed "para placas
+        pintadas" in Res. 231/2007 as amended by 241/2007 (painted plates); film
+        plates are specified by CIE 1931 boxes (Tabela 2). Res. 372/2011 cut item 11
+        to the two character colours.
+    region_encoding:
+      type: first-registration-state-block
+      decode: ["plates/_decode/br-uf-letter-ranges.yml"]
+      mechanism: >-
+        Geography appeared on the tarjeta in words (UF + municipality). The letter
+        group falls in a block DENATRAN released to one state (Res. 754/91 art. 6 b;
+        Res. 231/2007 art. 4), so it gives the state of FIRST registration.
+        VERIFICATION 2026-11-28: pass 2 declined to table the blocks because no
+        federal act publishes them. None was found this time either; the table now
+        exists with a tier on every row (a handful official-state, the bulk
+        secondary-wikipedia, flagged for reversal per PRD-PLATES § 4).
+    variants:
+      - class: taxi
+        name: aluguel
+        design: { background: { color: "#AF2B1E", hex_basis: ral-converted, spec_note: "VERMELHO = RAL 3000 (Feuerrot), Res. 45/98 Anexo item 11" }, foreground: "#F6F6F6" }
+        note: "'Aluguel' — hire vehicles (taxis, buses, rental): RED ground, WHITE characters. Colour-only variant of the same format and period per PRD-PLATES § 2.3."
+        sources:
+          - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo 5.1 colour table, row 'Aluguel'"
+      - class: dealer
+        name: aprendizagem
+        design: { background: { color: "#F6F6F6", hex_basis: ral-converted, spec_note: "BRANCA = RAL 9010" }, foreground: "#AF2B1E" }
+        note: "'Aprendizagem' — driving-school vehicles: WHITE ground, RED characters, i.e. the exact inverse of the hire plate. The Mercosul plate merged the two into one red-character category."
+        sources:
+          - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo 5.1, row 'Aprendizagem'"
+      - class: dealer
+        name: experiencia-fabricante
+        design: { background: { color: "#007243", hex_basis: ral-converted, spec_note: "VERDE = RAL 6016 (Tuerkisgruen) — a TURQUOISE green, not the grass green a renderer would guess; Res. 45/98 Anexo item 11" }, foreground: "#F6F6F6" }
+        note: "'Experiência/Fabricante' — trade and manufacturer test plates: GREEN ground, WHITE characters. VERIFICATION NOTE: the merged row is Res. 231/2007's. Under Decreto 62.127/1968 Anexo III and Res. 45/98 item 5 the FABRICANTE plate was BLUE with white characters and only EXPERIÊNCIA was green (see _decode/br-plate-categories.yml)."
+        sources:
+          - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo 5.1, row 'Experiência/Fabricante'"
+      - class: historic
+        name: colecao
+        design: { background: { color: "#1C1C1C", hex_basis: ral-converted, spec_note: "PRETA = RAL 9011 (Graphitschwarz) ground, CINZA = RAL 7001 characters" }, foreground: "#8F999F" }
+        note: "'Coleção' — collector vehicles: BLACK ground, GREY characters. The direct ancestor of br-mercosul-collection-national-2022, which inverts the character colour to white and adds the blue band."
+        sources:
+          - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo 5.1, row 'Coleção'"
+      - class: government
+        name: representacao
+        design: { background: { color: "#1C1C1C", hex_basis: ral-converted, spec_note: "PRETA = RAL 9011 ground; NO RAL OR PANTONE is published anywhere in the chain for the gold characters — that hex stays unsourced" }, foreground: "#C9A227", foreground_hex_basis: unsourced }
+        note: "'Representação' — BLACK ground, GOLD characters, for representation vehicles carrying an ordinary alphanumeric combination (distinct from the bronze title plates of `special_plates`)."
+        sources:
+          - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo 5.1, row 'Representação'"
+    sources:
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Res. 231/2007 consolidated: art. 1 (3 letters + 4 digits), art. 1 § 1 (tarjeta), art. 3 (colour follows category, combination does not change), art. 4 (series allocation delegated), Anexo items 1, 2, 4, 5.1, 6, 7, 8, 10, 11"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao045_98.zip  # Res. 45/98 art. 1: the same grammar, seven years earlier, in the first CTB-era plate resolution"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-969-de-20-de-junho-de-2022-410033795  # art. 2 § 3 names it the 'Placa Nacional Única (PNU)' and gives the printed form 'AAA-1111'; art. 57: PNU plates run to scrapping"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-n-780-de-26-de-junho-de-2019-179414765  # art. 21: PIV required for first registration from 31 January 2020 — the period.end evidence"
+    notes: >-
+      The PNU — three letters, four digits, grey plate, black characters, a
+      tarjeta naming the state and municipality — is the plate Brazil issued
+      for a generation, and it is still lawfully on the road in quantity — no
+      fleet share is claimed here because none was sourced. TWO PERIOD
+      CAVEATS, both material. (1) period.end 2020 is an ISSUANCE end, not a
+      validity end: Res. 969/2022 art. 57 lets these plates run "até o seu
+      sucateamento", so a 2026 PNU sighting is entirely lawful; the end year is
+      Res. 780/2019 art. 21's 31 January 2020 deadline, by which every DETRAN
+      had to demand the Mercosul plate at first registration. (2) period.start
+      1990 is the SOFTEST claim in this file and is flagged as such: the
+      enabling instrument is Resolução CONTRAN nº 742, de 31 de outubro de 1989
+      ("Dispõe sobre sistema de placas de identificação de veículos", revoked by
+      Res. 754/91), whose existence, date and official title come from
+      DENATRAN's own catalogue *100 anos de Legislação de Trânsito no Brasil*
+      (2010) — its TEXT was not retrieved, so the file cannot show that 742/89
+      is where LLL-9999 was written down. What IS held verbatim is Res. 45/98
+      art. 1 (1998) and Res. 231/2007 art. 1 (2007), both prescribing exactly
+      this grammar, plus Res. 45/98 art. 8 and Res. 99/99 art. 1, which ordered
+      the national plate SUBSTITUTION completed by 31 December 1999 — evidence
+      that the rollout ran through the whole decade rather than landing in one
+      year. A verifier who pins the text of Res. 742/1989 (or of Res. 754/91)
+      closes the single largest evidence gap in this jurisdiction.
+      VERIFICATION 2026-11-28: Res. 754/1991 is now read in full (see
+      instrument.previous_standard.origin) and prescribes exactly this grammar;
+      the 1990 start rests on the Paraná state government's statement that the
+      first block (AAA-0001 to BEZ-9999) was granted on 20 February 1990, and on
+      754/91 art. 9, which shows the plate models of Res. 742/1989 and DENATRAN
+      Portarias 06 and 07/1989 were being issued before 754/91. Res. 742/1989's
+      own text is still not found. period_evidence moves to
+      `agency-stated-date` accordingly.
+
+  - id: br-pnu-official-1990
+    class: government
+    categories: [car, van, truck, bus]
+    period: { start: 1990, end: 2020 }
+    period_evidence: enabling-instrument
+    matching: strict
+    format:
+      pattern: "LLL-9999"
+      regex: '\A[A-Z]{3}[- ]?\d{4}\z'
+      charset: { note: "same grammar as the private series — the category is carried by colour and by tarjeta content, never by the combination" }
+    design:
+      plate: { w: 400, h: 130, unit: mm }
+      background: { color: "#F6F6F6", finish: retroreflective, hex_basis: ral-converted, spec_note: "BRANCA = RAL 9010 (Reinweiss), Res. 45/98 Anexo item 11 and Res. 231/2007 Anexo item 11" }
+      foreground: "#1C1C1C"
+      band: { side: none }
+      characters: { height_mm: 63, stroke_mm: 10, font: "Mandatory" }
+      tarjeta:
+        present: true
+        content_rule: "federal fleet: the word BRASIL; state fleet: the name of the Unidade da Federação; municipal fleet: the UF sigla + the municipality name"
+        note: "Res. 231/2007 art. 1 § 2, I-III. Official vehicles are the § 1 exception: they do NOT carry the ordinary UF+município tarjeta."
+      rear_differs: false
+    region_encoding:
+      mechanism: "the tarjeta names the level of government and, for state and municipal fleets, the state or municipality — in words"
+    sources:
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # art. 1 § 1 (official plates excepted from the ordinary tarjeta), art. 1 § 2 I-III (BRASIL / state name / UF + municipality), Anexo 5.1 row 'Oficial' (white ground, black characters)"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao045_98.zip  # Res. 45/98 art. 1 § 1-§ 2: the identical rule a decade earlier"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/res_ant_1998_new.zip  # R754-91 art. 1 § 2 a)-c) (BRASIL / UF name / UF + município, 'gravados nas tarjetas ou, em espaço correspondente, na própria placa') and R756-91 (Res. 756, de 23 de julho de 1991, DOU 23/07/91): autarchies and public foundations take official plates, public companies and mixed-capital companies take PRIVATE plates; VERIFICATION 2026-11-28"
+    notes: >-
+      Government fleets under the PNU: a WHITE plate with black characters —
+      visually the same colour pair as a private plate but on white rather than
+      grey — distinguished in the field by the tarjeta, which read BRASIL for
+      federal vehicles, the state's name for state vehicles, and UF + municipality
+      for municipal ones. Modelled as its own series rather than a colour variant
+      of br-pnu-standard-1990 because the DESIGN differs beyond colour: the
+      tarjeta carries different content by instrument. CTB art. 116 separately
+      allows police and public-security vehicles in reserved service to wear
+      ordinary private plates, which is why an official-looking Brazilian
+      vehicle may lawfully carry a grey plate. VERIFICATION ADDITION: Res. 756/91
+      art. 1 § 2 — vehicles of empresas públicas and sociedades de economia mista
+      carry PRIVATE (grey) plates even though state-owned; only the União, states,
+      municipalities and their autarchies and public foundations take the white
+      official plate. Res. 749/1990 ("placas ... de categoria oficial") preceded
+      754/91 and was not found. Same period caveats as
+      br-pnu-standard-1990: issuance ended by 31 January 2020, validity did not.
+
+  - id: br-pnu-diplomatic-2008
+    class: diplomatic
+    categories: [car, van]
+    period: { start: 1997, end: 2020 }
+    period_evidence: enabling-instrument   # Res. 835/97 art. 1 § 2 (DOU 30-05-1997); VERIFICATION CORRECTION from 2008
+    matching: strict
+    format:
+      pattern: "LLL-9999"
+      regex: '\A[A-Z]{3}[- ]?\d{4}\z'
+      charset: { note: "the ordinary grammar; the corps is encoded on the tarjeta, not in the combination" }
+    design:
+      plate: { w: 400, h: 130, unit: mm }
+      background: { color: "#1D5B8C", finish: retroreflective, hex_basis: ral-converted, spec_note: "AZUL = RAL 5019 (Capriblau), Res. 45/98 Anexo item 11" }
+      foreground: "#FFFFFF"
+      band: { side: none }
+      characters: { height_mm: 63, stroke_mm: 10, font: "Mandatory" }
+      tarjeta:
+        present: true
+        content_rule: "a corps code stamped in the upper-central part of the plate (tarjeta), REPLACING the municipality"
+        codes:
+          CMD: "veículos de uso dos Chefes de Missão Diplomática"
+          CD: "veículos pertencentes ao Corpo Diplomático"
+          CC: "veículos pertencentes ao Corpo Consular"
+          OI: "veículos pertencentes a Organismos Internacionais"
+          ADM: "funcionários administrativos de carreira estrangeiros de Missões Diplomáticas, Repartições Consulares e Representações de Organismos Internacionais"
+          CI: "peritos estrangeiros sem residência permanente, no âmbito de Acordo de Cooperação Internacional"
+        note: "closed, small, primary list — inlined per PRD-PLATES § 2.4 rather than given a _decode file"
+      rear_differs: false
+    region_encoding:
+      mechanism: "no geography; the tarjeta encodes the CORPS instead of the municipality"
+    sources:
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/res_ant_1998_new.zip  # R835-97: Res. CONTRAN 835, de 30 de maio de 1997 (DOU 30/05/97), art. 1 § 2, verbatim: 'As placas de identificação dos veículos de que trata esta Resolução são as previstas na Resolução CONTRAN nº 754/91, terão o fundo na cor azul e os caracteres na cor branca, as combinações alfanuméricas serão as adotadas em cada unidade de federação, e deverão conter as seguintes gravações estampadas na parte central superior da placa, substituindo-se a identificação do Município/UF: a) CMD ... b) CD ... c) CC ... d) OI ... e) ADM ... f) CI'; art. 6: all such vehicles in RENAVAM by 31 December 1997, revoking Res. 457/72, 518/77 and 541/78 — the period.start evidence (VERIFICATION 2026-11-28)"
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # art. 1 § 2 IV a)-f): the CMD/CD/CC/OI/ADM/CI codes verbatim; Anexo 5.1 rows 'Missão Diplomática', 'Corpo Consular', 'Organismo Internacional', 'Corpo Diplomático', 'Organismo Consular/Internacional', 'Acordo Cooperação Internacional' — all blue ground, white characters; art. 11 (in force 01-01-2008)"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/cons286.pdf  # Res. CONTRAN 286/2008 of 29-07-2008 (consolidated with 342/10) art. 1 § 2, verbatim: 'As placas de identificação dos veículos de que trata esta Resolução são as previstas na Resolução do CONTRAN nº 231/07, alterada pela Resolução nº 241/07, terão o fundo na cor azul e os caracteres na cor branca e as combinações alfanuméricas obedecerão a faixas específicas do RENAVAM distribuídas para cada unidade de federação' — the instrument that put foreign missions onto the ordinary three-letter numbering; accessed 2026-08-02"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao045_98.zip  # Res. 45/98 Anexo item 5: the 1998 colour table has FIVE rows (Particular, Aluguel, Experiência, Aprendizagem, Fabricante) and NO diplomatic row — the negative evidence for period.start 2008"
+    notes: >-
+      VERIFICATION CORRECTION (2026-11-28): period.start is 1997, not 2008. Res.
+      CONTRAN 835/1997 already prescribed the blue plate, white characters and the
+      six tarjeta codes, on the 754/91 plate and the states' ordinary combinations;
+      Res. 231/2007 and 286/2008 re-enacted it. Pass 2's negative evidence (no
+      diplomatic row in Res. 45/98's colour table) was real but beside the point:
+      835/97 governed these plates separately and 45/98 did not revoke it. The id
+      keeps "2008" because ids are append-only. Before 1997: Res. 457/72 (heads of
+      mission and diplomatic corps), 518/77 (consular) and 541/78 (international
+      organisations) set "placas especiais" under Decreto 62.127/1968 art. 96;
+      their texts were not found (DENATRAN catalogue titles only), so the pre-1997
+      format is not modelled. Res. 286/2008 art. 1 § 2 switched to "faixas
+      específicas do RENAVAM distribuídas para cada unidade de federação", and its
+      art. 6 (as amended by 342/2010) set 31 January 2010 for re-plating. The
+      paragraph below is pass 2's reasoning, kept for the record.
+      PASS-2 CORRECTION TO period.start, and it is the one period this file
+      moved. An earlier draft carried this series from 1990 on the assumption
+      that diplomatic vehicles entered the three-letter system with everyone
+      else. They did not: Res. 45/98's colour table (Anexo item 5) has five rows
+      and no diplomatic row at all, and the six blue rows plus the
+      CMD/CD/CC/OI/ADM/CI tarjeta codes appear for the first time in
+      Res. 231/2007 art. 1 § 2 IV, in force 1 January 2008, with Res. 286/2008
+      giving foreign missions their own procedural instrument six months later.
+      Before that these vehicles carried a SEPARATE format — the corps letters
+      CC, CD or CMD followed by four digits — which this file does NOT model
+      because no instrument for it was secured; that is a recorded gap and an
+      L4 target, and the secondary account (pt.wikipedia) dates the completion
+      of the migration to December 2009. The blue diplomatic plate of the PNU
+      era: six colour-table rows in
+      Res. 231/2007 (Missão Diplomática, Corpo Consular, Organismo
+      Internacional, Corpo Diplomático, Organismo Consular/Internacional, Acordo
+      Cooperação Internacional) share one design — blue ground, white characters
+      — and are distinguished by the tarjeta code, which is why they are one
+      series here and not six. Its own series rather than a variant of
+      br-pnu-standard-1990 for the same reason as the official series: the
+      tarjeta content is prescribed differently. The Mercosul plate abolished
+      the tarjeta, so from 2018 the corps is no longer readable off the plate —
+      the single largest decode LOSS in the Brazilian transition, recorded again
+      on the `diplomatico-consular` variant of br-mercosul-standard-2018.
+
+  - id: br-pnu-motorcycle-1990
+    class: motorcycle
+    categories: [motorcycle, moped, tricycle]
+    period: { start: 1990, end: 2012 }
+    period_evidence: instrument-in-force-upper-bound
+    matching: strict
+    format:
+      pattern: "LLL-9999"
+      regex: '\A[A-Z]{3}[- ]?\d{4}\z'
+    design:
+      plate: { w: 187, h: 136, unit: mm }
+      background: { color: "#8F999F", finish: retroreflective, hex_basis: ral-converted, spec_note: "CINZA = RAL 7001 (Silbergrau), Res. 45/98 Anexo item 11" }
+      foreground: "#1C1C1C"
+      band: { side: none }
+      characters: { height_mm: 42, stroke_mm: 6, font: "Mandatory", note: "Anexo item 3 b) also publishes the reduced per-character width table (A=36, B=30, … I=6, … 1=12, 0=24)" }
+      layout: two-line
+      layout_basis: observed
+      rear_differs: false
+      note: "rear plate only (CTB art. 115 § 6)"
+    region_encoding:
+      mechanism: "tarjeta with UF + municipality, as on the four-wheeled plate"
+    sources:
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo item 3: 'motocicleta, motoneta, ciclomotor e triciclos motorizados ... a) dimensões da placa em milímetros: h = 136; c= 187; b) dimensões dos caracteres da placa em milímetros: h = 42; d = 6'"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao045_98.zip  # Res. 45/98 Anexo item 3: the same 187 x 136 mm plate for 'biciclos, triciclos e similares motorizados' in 1998"
+    notes: >-
+      The small pre-2012 Brazilian motorcycle plate, 187 x 136 mm with 42 mm
+      characters — a size unique to this era; every later Brazilian two-wheeler
+      plate is 200 x 170 mm. period.end 2012 is an instrument boundary, not an
+      observation: Res. 372/2011 inserted Anexo item 3.1 requiring motorcycles
+      "fabricados ou quando da mudança de município, a partir de 1º de janeiro de
+      2012" to use the larger plate, so the small plate stopped being fitted to
+      new machines at that date while remaining lawful on those already carrying
+      it. Reflective film became compulsory for motorcycle plates in stages —
+      hire category from 1 January 2008, other categories for machines registered
+      or transferred from 1 January 2008, all remaining vehicles built from
+      1 January 2012 (art. 6 and its parágrafo único, as amended by Res. 241/07
+      and 372/11) — so motorcycle plates fitted before those dates were under no
+      reflective-film obligation at all.
+
+  - id: br-pnu-motorcycle-2012
+    class: motorcycle
+    categories: [motorcycle, moped, tricycle]
+    period: { start: 2012, end: 2020 }
+    period_evidence: instrument-dated-both-ends
+    matching: strict
+    format:
+      pattern: "LLL-9999"
+      regex: '\A[A-Z]{3}[- ]?\d{4}\z'
+    design:
+      plate: { w: 200, h: 170, unit: mm }
+      background: { color: "#8F999F", finish: retroreflective, hex_basis: ral-converted, spec_note: "CINZA = RAL 7001 (Silbergrau), Res. 45/98 Anexo item 11" }
+      foreground: "#1C1C1C"
+      band: { side: none }
+      characters: { height_mm: 53, font: "Mandatory" }
+      layout: two-line
+      layout_basis: observed
+      rear_differs: false
+      note: "rear plate only; this is the plate SIZE the Mercosul two-wheeler plate inherited unchanged"
+    region_encoding:
+      mechanism: "tarjeta with UF + municipality"
+    sources:
+      - "https://web.archive.org/web/20140815083608/http://www.denatran.gov.br/download/Consolidadas/cons231.pdf  # Anexo item 3.1 (acrescentado pela Resolução nº 372/11): 'a partir de 1º de janeiro de 2012 ... a) dimensões da placa em milímetros: h = 170; c = 200; b) Altura do corpo dos caracteres da placa em milímetros: h = 53'"
+      - "https://www.in.gov.br/en/web/dou/-/resolucao-n-780-de-26-de-junho-de-2019-179414765  # art. 21: PIV required at first registration from 31 January 2020 — the period.end evidence"
+    notes: >-
+      The larger PNU motorcycle plate, mandatory for machines built (or moved to
+      another municipality) from 1 January 2012 under Res. 372/2011. Both ends of
+      this period are instrument dates: 1 January 2012 in Res. 231/2007 Anexo 3.1
+      as amended, and 31 January 2020 in Res. 780/2019 art. 21. Its dimensions —
+      200 x 170 mm, 53 mm characters — are exactly those the Mercosul two-wheeler
+      plate then adopted, so the Brazilian motorcycle plate changed its colours,
+      band and grammar in 2018-2020 without changing its size. Overlaps
+      br-pnu-motorcycle-1990 at 2012 and br-mercosul-motorcycle-2018 from 2018,
+      both deliberately: old stock and slow state rollouts kept all three in
+      simultaneous issue.
+
+  # =========================================================================
+  # TWO SERIES BACK — THE TWO-LETTER PLATES (1970-1999). VERIFICATION ADDITION
+  # 2026-11-28. Grammar from the Regulamento do Código Nacional de Trânsito
+  # (Decreto 62.127/1968) art. 122 as rewritten by Decreto 66.199/1970 and
+  # Decreto 69.099/1971, alphabet from Decreto 82.925/1978 Anexo V; all read on
+  # Planalto. Ended: the national re-plating to the three-letter system closed on
+  # 31 December 1999 (Res. CONTRAN 99/99).
+  # =========================================================================
+  - id: br-two-letter-1970
+    class: standard
+    categories: [car, van, truck, bus, trailer]
+    period: { start: 1970, end: 1999 }
+    period_evidence: instrument-dated-both-ends
+    matching: strict
+    format:
+      pattern: "LL-9999"
+      regex: '\A[A-Z]{2}[- ]?\d{4}\z'
+      regex_strict: '\A(?:[ABD-JL-PR-Z][A-Z]|[CKQ][A-TV-Z])[- ]?\d{4}\z'
+      grammar_quote: >-
+        Decreto 62.127/1968 art. 122 as rewritten by Decreto 66.199/1970: "Os
+        veículos automotores serão registrados, nos Órgãos de Trânsito
+        identificadores, por um registro composto de seis caracteres divididos em
+        dois grupos: I - Primeiro grupo: composto de dois (2) caracteres, resultantes
+        do arranjo, com repetição, de vinte e cinco (25) letras, duas a duas; II -
+        Segundo grupo: composto de um número de quatro algarismos. § 1º O conjunto
+        dos arranjos do primeiro grupo é o constante do Anexo V do presente
+        Regulamento."
+      charset:
+        letters: >-
+          25 letters from 1970 (which letter was left out is in the 1970 Anexo V,
+          which was not obtained); 26 from Decreto 82.925/1978, whose Anexo V
+          ("CONJUNTO DOS ARRANJOS DE LETRAS (ART. 122)", page image read) prints all
+          676 pairs AA … ZZ with three struck out: CU, KU and QU. `regex_strict`
+          encodes the 1978 set; it is therefore slightly too wide for 1970-1978
+          plates, by one unknown letter.
+        digits: "'um número de quatro algarismos'; whether 0000 or leading zeros were issued is not stated"
+      separator_note: "No instrument read prescribes a separator glyph; the 1968 drawing printed hyphens between groups ('B-7A-857'). The regex accepts hyphen, space or nothing (PRD-PLATES § 2.8)."
+    design:
+      plate: { w: 400, h: 160, unit: mm, basis: "Decreto 62.127/1968 Anexo III ('0,40m x 0,16m'); Decreto 66.199/1970 art. 2 replaced Anexo III and that replacement was not obtained, so the size is carried forward, not confirmed" }
+      background: { color: "#F2C200", finish: painted, hex_basis: nominal }
+      foreground: "#000000"
+      colour_basis: >-
+        Yellow ground, black characters for private vehicles: Decreto 62.127/1968
+        Anexo III ("PARTICULAR Amarelo Preta", page image read), and the Paraná state
+        government on the change of system in 1990 ("após a substituição das antigas
+        placas amarelas pelas placas cinzas"). The hex is a nominal rendering; no
+        colour standard is named.
+      band: { side: none }
+      rear_differs: false
+      note: "a removable plaqueta on the rear plate, renewed every licensing year, existed until Decreto 88.686/1983 revoked it (Decreto 62.127/1968 art. 94)"
+    region_encoding:
+      type: none-decoded
+      note: >-
+        Decreto 66.199/1970 dropped the 1968 state letter and municipality group.
+        The instruments read do not say how the two-letter pairs were shared out
+        among states or municipalities (the 1978 Anexo V only lists the pairs), so
+        no decode is offered.
+    variants:
+      - class: taxi
+        name: aluguel
+        design: { background: { color: "#C8102E", hex_basis: nominal }, foreground: "#FFFFFF" }
+        note: "'ALUGUEL Vermelha Branca' — Decreto 62.127/1968 Anexo III"
+        sources:
+          - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III table (annex scan linked from this page); accessed 2026-11-28"
+      - class: government
+        name: oficial
+        design: { background: { color: "#FFFFFF", hex_basis: nominal }, foreground: "#000000" }
+        note: "'OFICIAL Branca Preta' — Decreto 62.127/1968 Anexo III"
+        sources:
+          - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III; accessed 2026-11-28"
+      - class: dealer
+        name: experiencia
+        design: { background: { color: "#007A53", hex_basis: nominal }, foreground: "#FFFFFF" }
+        note: "'EXPERIÊNCIA Verde Branca' — Decreto 62.127/1968 Anexo III; use regulated by Res. CONTRAN 493/1975"
+        sources:
+          - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III; accessed 2026-11-28"
+      - class: dealer
+        name: aprendizagem
+        design: { background: { color: "#FFFFFF", hex_basis: nominal }, foreground: "#C8102E" }
+        note: "'APRENDIZAGEM Branca Vermelha' — Decreto 62.127/1968 Anexo III"
+        sources:
+          - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III; accessed 2026-11-28"
+      - class: dealer
+        name: fabricante
+        design: { background: { color: "#1D5B8C", hex_basis: nominal }, foreground: "#FFFFFF" }
+        note: "'FABRICANTE Azul Branca' — Decreto 62.127/1968 Anexo III; use regulated by Res. CONTRAN 793/1994"
+        sources:
+          - "https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/anexo/and62127-68.pdf  # Anexo III; accessed 2026-11-28"
+    sources:
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D62127.htm  # Decreto 62.127/1968 compiled: art. 122 in its 1968, 1970 (66.199), 1971 (69.099), 1978 (82.925) and 1986 (93.861) wordings; arts. 93-100; accessed 2026-11-28"
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D66199.htm  # Decreto 66.199, de 12 de fevereiro de 1970: art. 1 (two letters + four digits), art. 2 (Anexos III and V replaced), art. 3 (from the 1971 licensing year, optionally 1970) — period.start; accessed 2026-11-28"
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D82925.htm  # Decreto 82.925, de 21 de dezembro de 1978: 26 letters; Anexo V page image at https://www.planalto.gov.br/ccivil_03/decreto/1970-1979/anexo/and82925-78.pdf (all pairs, CU/KU/QU struck); accessed 2026-11-28"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao099_99.doc  # Res. CONTRAN 99/99: the substitution deadline moved to 31 December 1999 — period.end; accessed 2026-11-28"
+      - "https://www.parana.pr.gov.br/Audio/Detran-Parana-chega-aos-82-anos-como-o-mais-moderno-do-Pais  # Governo do Paraná: 'antigas placas amarelas' replaced by grey plates from 20 February 1990; accessed 2026-11-28"
+    notes: >-
+      The yellow two-letter plate, e.g. a shape like AB-1234: two letters and a
+      four-digit number, created by Decreto 66.199 of 12 February 1970 (in force
+      for the 1971 licensing year, at the authority's option in 1970), replacing the
+      1968 one-letter-plus-municipality system after barely two years (see
+      common.history). The legal basis for replacing it was Decreto 93.861/1986's
+      seven characters; the replacement ran state by state from February 1990
+      (Paraná) under Res. 754/91 and was to be complete by 31 December 1999 (Res.
+      45/98 art. 8 → Res. 09/98 → Res. 99/99), so unlike the PNU this period.end is
+      a VALIDITY end too: a two-letter plate on the road after 1999 was out of
+      date. On re-plating the vehicle received a new three-letter combination; no
+      instrument read maps old pairs to new letters.
+
+  - id: br-two-letter-motorcycle-1971
+    class: motorcycle
+    categories: [motorcycle, moped, tricycle]
+    period: { start: 1971, end: 1999 }
+    period_evidence: instrument-dated-both-ends
+    matching: strict
+    format:
+      pattern: "LL-999"
+      regex: '\A[A-Z]{2}[- ]?\d{3}\z'
+      regex_strict: '\A(?:[ABD-JL-PR-Z][A-Z]|[CKQ][A-TV-Z])[- ]?\d{3}\z'
+      grammar_quote: >-
+        Decreto 62.127/1968 art. 122 § 2 as rewritten by Decreto 69.099/1971: "O
+        registro de biciclos e triciclos motorizados far-se-á, em cada município, com
+        a composição de cinco caracteres divididos em dois grupos, a saber: I –
+        Primeiro grupo: composto de dois caracteres, resultantes de arranjo, com
+        repetição de vinte e cinco letras, duas a duas, conforme anexo V do presente
+        Regulamento; II- Segundo grupo: composto de um número de três algarismos."
+        Decreto 82.925/1978 raised the letters to "vinte e seis".
+      charset: { letters: "as br-two-letter-1970 (1978 Anexo V: CU, KU, QU struck)" }
+    design:
+      plate: { note: "dimensions not in the texts read (the replacement Anexo III of 1970 was not obtained)" }
+      background: { color: "#F2C200", finish: painted, hex_basis: nominal }
+      foreground: "#000000"
+      band: { side: none }
+      rear_differs: false
+      note: "rear plate only for two- and three-wheelers is the rule from Res. 754/91 on; for this era it is not confirmed"
+    region_encoding:
+      type: none-decoded
+      note: "registered 'em cada município'; the pairs' allocation is not in the texts read"
+    sources:
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D69099.htm  # Decreto 69.099, de 19 de agosto de 1971 (DOU 20-08-1971): art. 122 § 2 — period.start; accessed 2026-11-28"
+      - "https://www.planalto.gov.br/ccivil_03/decreto/antigos/D82925.htm  # Decreto 82.925/1978: 26 letters, Anexo V; accessed 2026-11-28"
+      - "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao099_99.doc  # Res. 99/99: re-plating deadline 31 December 1999 — period.end; accessed 2026-11-28"
+    notes: >-
+      Motorcycles, scooters and motor tricycles from 1971: two letters and a
+      three-digit number. From 1970 to 1971 the same vehicles were registered by a
+      bare four-digit number in each municipality (Decreto 66.199/1970 art. 122
+      § 2), which is not modelled as a series (four digits alone carry no
+      Brazil-specific shape). Ended with the two-letter car plates.

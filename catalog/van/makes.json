@@ -1,0 +1,2159 @@
+[
+  {
+    "id": "aixam",
+    "slug": "aixam",
+    "name": "Aixam",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "alke",
+    "slug": "alke",
+    "name": "Alke",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "am-general",
+    "slug": "am-general",
+    "name": "Am General",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "ameline",
+    "slug": "ameline",
+    "name": "Ameline",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi"
+    ]
+  },
+  {
+    "id": "atm",
+    "slug": "atm",
+    "name": "Atm",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "austin",
+    "slug": "austin",
+    "name": "Austin",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "austin-morris",
+    "slug": "austin-morris",
+    "name": "Austin-Morris",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "barkas",
+    "slug": "barkas",
+    "name": "Barkas",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "de",
+    "country_tier": "archive"
+  },
+  {
+    "id": "bedford",
+    "slug": "bedford",
+    "name": "Bedford",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "bloomfields",
+    "slug": "bloomfields",
+    "name": "Bloomfields",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "bremach",
+    "slug": "bremach",
+    "name": "Bremach",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "byd",
+    "slug": "byd",
+    "name": "BYD",
+    "aliases": [
+      "比亚迪"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "cn",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "cadillac",
+    "slug": "cadillac",
+    "name": "Cadillac",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "can-am",
+    "slug": "can-am",
+    "name": "Can-Am",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "carrocerias-minda",
+    "slug": "carrocerias-minda",
+    "name": "Carrocerias Minda",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "caselani",
+    "slug": "caselani",
+    "name": "Caselani",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "cela",
+    "slug": "cela",
+    "name": "Cela",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "cenntro",
+    "slug": "cenntro",
+    "name": "Cenntro",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "chevrolet",
+    "slug": "chevrolet",
+    "name": "Chevrolet",
+    "aliases": [
+      "Chevy"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "citroen",
+    "slug": "citroen",
+    "name": "Citroën",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "citroen-ds"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "cte",
+    "slug": "cte",
+    "name": "Cte",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "dacia",
+    "slug": "dacia",
+    "name": "Dacia",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "ro",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "daewoo",
+    "slug": "daewoo",
+    "name": "Daewoo",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ],
+    "former_slugs": [
+      "gm-daewoo"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "daf",
+    "slug": "daf",
+    "name": "DAF",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ],
+    "country": "nl",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "daihatsu",
+    "slug": "daihatsu",
+    "name": "Daihatsu",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "daimler",
+    "slug": "daimler",
+    "name": "Daimler",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "daimlerchrysler",
+    "slug": "daimlerchrysler",
+    "name": "Daimlerchrysler",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "dangel",
+    "slug": "dangel",
+    "name": "Dangel",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "datsun",
+    "slug": "datsun",
+    "name": "Datsun",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "dfsk",
+    "slug": "dfsk",
+    "name": "DFSK",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "dodge",
+    "slug": "dodge",
+    "name": "Dodge",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "dr",
+    "slug": "dr",
+    "name": "DR",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "edward-davies",
+    "slug": "edward-davies",
+    "name": "Edward Davies",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "edward-davies-commercials",
+    "slug": "edward-davies-commercials",
+    "name": "Edward Davies Commercials",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "equi-trek",
+    "slug": "equi-trek",
+    "name": "Equi-Trek",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "esagono-energia",
+    "slug": "esagono-energia",
+    "name": "Esagono Energia",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "lu",
+      "nl"
+    ]
+  },
+  {
+    "id": "etesia",
+    "slug": "etesia",
+    "name": "Etesia",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "gb",
+      "lu"
+    ]
+  },
+  {
+    "id": "evo",
+    "slug": "evo",
+    "name": "Evo",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "evum-motors",
+    "slug": "evum-motors",
+    "name": "Evum Motors",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "farizon",
+    "slug": "farizon",
+    "name": "Farizon",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "il",
+      "nl",
+      "th"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "fiat",
+    "slug": "fiat",
+    "name": "Fiat",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "fiat-dethleffs",
+      "fiat-partner"
+    ],
+    "country": "it",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "fleur-de-lys",
+    "slug": "fleur-de-lys",
+    "name": "Fleur De Lys",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "ford",
+    "slug": "ford",
+    "name": "Ford",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "former_slugs": [
+      "westfalen-mobil-gmbh",
+      "westfalia-mobil-gmbh"
+    ],
+    "country": "us",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "foton",
+    "slug": "foton",
+    "name": "Foton",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "es",
+      "il",
+      "lu",
+      "th"
+    ]
+  },
+  {
+    "id": "freight-rover",
+    "slug": "freight-rover",
+    "name": "Freight Rover",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "furcar",
+    "slug": "furcar",
+    "name": "Furcar",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "garia",
+    "slug": "garia",
+    "name": "Garia",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "dk",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "giotti-victoria",
+    "slug": "giotti-victoria",
+    "name": "Giotti Victoria",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "lu",
+      "nl"
+    ],
+    "former_slugs": [
+      "giotti-victoria-s-r-l"
+    ]
+  },
+  {
+    "id": "gmc",
+    "slug": "gmc",
+    "name": "GMC",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "archive"
+  },
+  {
+    "id": "goupil",
+    "slug": "goupil",
+    "name": "Goupil",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "fr",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "great-wall",
+    "slug": "great-wall",
+    "name": "Great Wall",
+    "aliases": [
+      "长城"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "gb",
+      "il"
+    ],
+    "country": "cn",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "holden",
+    "slug": "holden",
+    "name": "Holden",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au"
+    ],
+    "country": "au",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "honda",
+    "slug": "honda",
+    "name": "Honda",
+    "aliases": [
+      "ホンダ"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "hsv",
+    "slug": "hsv",
+    "name": "HSV",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "humbaur",
+    "slug": "humbaur",
+    "name": "Humbaur",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "hummer",
+    "slug": "hummer",
+    "name": "Hummer",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "hvm",
+    "slug": "hvm",
+    "name": "Hvm",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "hyundai",
+    "slug": "hyundai",
+    "name": "Hyundai",
+    "aliases": [
+      "현대"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "iav",
+    "slug": "iav",
+    "name": "Iav",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "ineos",
+    "slug": "ineos",
+    "name": "INEOS",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "international",
+    "slug": "international",
+    "name": "International",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "nl"
+    ],
+    "country": "us",
+    "country_tier": "archive"
+  },
+  {
+    "id": "isuzu",
+    "slug": "isuzu",
+    "name": "Isuzu",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "its-system",
+    "slug": "its-system",
+    "name": "Its System",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "iveco",
+    "slug": "iveco",
+    "name": "Iveco",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "jac",
+    "slug": "jac",
+    "name": "JAC",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "jcb",
+    "slug": "jcb",
+    "name": "JCB",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "jeep",
+    "slug": "jeep",
+    "name": "Jeep",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kawasaki",
+    "slug": "kawasaki",
+    "name": "Kawasaki",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kerstner",
+    "slug": "kerstner",
+    "name": "Kerstner",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "kgm",
+    "slug": "kgm",
+    "name": "KGM",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "kia",
+    "slug": "kia",
+    "name": "Kia",
+    "aliases": [
+      "기아"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "klubb-france",
+    "slug": "klubb-france",
+    "name": "Klubb France",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "kubota",
+    "slug": "kubota",
+    "name": "Kubota",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "lamar",
+    "slug": "lamar",
+    "name": "Lamar",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "land-rover",
+    "slug": "land-rover",
+    "name": "Land Rover",
+    "aliases": [
+      "Landrover"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "ldv",
+    "slug": "ldv",
+    "name": "LDV",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "es",
+      "gb",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "levc",
+    "slug": "levc",
+    "name": "LEVC",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "gb",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "leyland-cars",
+    "slug": "leyland-cars",
+    "name": "Leyland Cars",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "leyland-daf",
+    "slug": "leyland-daf",
+    "name": "Leyland Daf",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country_disputed": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "mahindra",
+    "slug": "mahindra",
+    "name": "Mahindra",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au"
+    ],
+    "country": "in",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "man",
+    "slug": "man",
+    "name": "MAN",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "maxus",
+    "slug": "maxus",
+    "name": "Maxus",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "cn",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mazda",
+    "slug": "mazda",
+    "name": "Mazda",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "fi",
+      "gb",
+      "il",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mercedes-benz",
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "aliases": [
+      "Merc",
+      "Benz",
+      "MB",
+      "Mercedes"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "former_slugs": [
+      "junge-fahrzeugbau",
+      "mercedes-benz-mrauto"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mg",
+    "slug": "mg",
+    "name": "MG",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "th"
+    ],
+    "former_slugs": [
+      "mg-roewe"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mini",
+    "slug": "mini",
+    "name": "Mini",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "lu",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mitsubishi",
+    "slug": "mitsubishi",
+    "name": "Mitsubishi",
+    "aliases": [
+      "三菱"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "mitsubishi-fuso",
+    "slug": "mitsubishi-fuso",
+    "name": "Mitsubishi Fuso",
+    "aliases": [
+      "Fuso"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "morris",
+    "slug": "morris",
+    "name": "Morris",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "movex",
+    "slug": "movex",
+    "name": "Movex",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "nextem",
+    "slug": "nextem",
+    "name": "Nextem",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "th"
+    ]
+  },
+  {
+    "id": "nilsson",
+    "slug": "nilsson",
+    "name": "Nilsson",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "nissan",
+    "slug": "nissan",
+    "name": "Nissan",
+    "aliases": [
+      "日産"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "officine-cucini",
+    "slug": "officine-cucini",
+    "name": "Officine Cucini",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "oil-steel",
+    "slug": "oil-steel",
+    "name": "Oil & Steel",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "opel",
+    "slug": "opel",
+    "name": "Opel",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "opel-vauxhall"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "palfinger",
+    "slug": "palfinger",
+    "name": "Palfinger",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "paragan",
+    "slug": "paragan",
+    "name": "Paragan",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "peugeot",
+    "slug": "peugeot",
+    "name": "Peugeot",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "peugeot-lamar"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "piaggio",
+    "slug": "piaggio",
+    "name": "Piaggio",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "it",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "polaris",
+    "slug": "polaris",
+    "name": "Polaris",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "proton",
+    "slug": "proton",
+    "name": "Proton",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "gb"
+    ],
+    "country": "my",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "ram",
+    "slug": "ram",
+    "name": "Ram",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "us",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "reliant",
+    "slug": "reliant",
+    "name": "Reliant",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "renault",
+    "slug": "renault",
+    "name": "Renault",
+    "aliases": [
+      "Renault Trucks"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "renault-trucks"
+    ],
+    "country": "fr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "roelofsen",
+    "slug": "roelofsen",
+    "name": "Roelofsen",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "rover",
+    "slug": "rover",
+    "name": "Rover",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "gb",
+    "country_tier": "archive"
+  },
+  {
+    "id": "saab",
+    "slug": "saab",
+    "name": "Saab",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "se",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "santana",
+    "slug": "santana",
+    "name": "Santana",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "saxas",
+    "slug": "saxas",
+    "name": "Saxas",
+    "aliases": [
+      "Saxas Nutzfahrzeuge Werdau"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "saxas-nutzfahrzeuge-werdau"
+    ]
+  },
+  {
+    "id": "scattolini",
+    "slug": "scattolini",
+    "name": "Scattolini",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "seat",
+    "slug": "seat",
+    "name": "SEAT",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "es",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "simca",
+    "slug": "simca",
+    "name": "Simca",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb",
+      "nl"
+    ]
+  },
+  {
+    "id": "skoda",
+    "slug": "skoda",
+    "name": "Škoda",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ch",
+      "fi",
+      "gb",
+      "nl"
+    ],
+    "country": "cz",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "socage",
+    "slug": "socage",
+    "name": "Socage",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "nl"
+    ]
+  },
+  {
+    "id": "sommer-gmbh",
+    "slug": "sommer-gmbh",
+    "name": "Sommer Gmbh",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "spier",
+    "slug": "spier",
+    "name": "Spier",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "ssangyong",
+    "slug": "ssangyong",
+    "name": "SsangYong",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "country": "kr",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "streetscooter",
+    "slug": "streetscooter",
+    "name": "Streetscooter",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "studebaker",
+    "slug": "studebaker",
+    "name": "Studebaker",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ],
+    "country": "us",
+    "country_tier": "archive"
+  },
+  {
+    "id": "stx",
+    "slug": "stx",
+    "name": "Stx",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "es",
+      "fi",
+      "lu",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "subaru",
+    "slug": "subaru",
+    "name": "Subaru",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "fi",
+      "gb",
+      "nl",
+      "no"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "suzuki",
+    "slug": "suzuki",
+    "name": "Suzuki",
+    "aliases": [
+      "スズキ"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "country": "jp",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "talbot",
+    "slug": "talbot",
+    "name": "Talbot",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ]
+  },
+  {
+    "id": "tata",
+    "slug": "tata",
+    "name": "Tata",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "gb",
+      "th"
+    ],
+    "country": "in",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "teijo",
+    "slug": "teijo",
+    "name": "Teijo",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ]
+  },
+  {
+    "id": "theault",
+    "slug": "theault",
+    "name": "Theault",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl",
+      "no"
+    ]
+  },
+  {
+    "id": "toyota",
+    "slug": "toyota",
+    "name": "Toyota",
+    "aliases": [
+      "丰田",
+      "トヨタ"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no",
+      "th"
+    ],
+    "former_slugs": [
+      "mebauto"
+    ],
+    "country": "jp",
+    "country_tier": "regulator"
+  },
+  {
+    "id": "van-blitterswijk",
+    "slug": "van-blitterswijk",
+    "name": "Van Blitterswijk",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "nl"
+    ]
+  },
+  {
+    "id": "vauxhall",
+    "slug": "vauxhall",
+    "name": "Vauxhall",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "au",
+      "es",
+      "fi",
+      "gb",
+      "nl"
+    ],
+    "country": "gb",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "volkswagen",
+    "slug": "volkswagen",
+    "name": "Volkswagen",
+    "aliases": [
+      "VW",
+      "Vdub"
+    ],
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "ar",
+      "au",
+      "ch",
+      "de",
+      "es",
+      "fi",
+      "gb",
+      "il",
+      "lu",
+      "nl",
+      "no"
+    ],
+    "former_slugs": [
+      "zago-automotive"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "wacker-neuson",
+    "slug": "wacker-neuson",
+    "name": "Wacker Neuson",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "gb"
+    ],
+    "country": "de",
+    "country_tier": "manufacturer"
+  },
+  {
+    "id": "willys",
+    "slug": "willys",
+    "name": "Willys",
+    "kinds": [
+      "van"
+    ],
+    "countries": [
+      "fi",
+      "nl"
+    ],
+    "former_slugs": [
+      "jeep-viasa"
+    ],
+    "country": "us",
+    "country_tier": "manufacturer"
+  }
+]

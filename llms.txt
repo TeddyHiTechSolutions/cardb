@@ -1,0 +1,37 @@
+# VehiclesDB
+
+> Open, CC-BY 4.0 vehicle taxonomy: 16,453 models across 977 makes and 6 kinds
+> (car 6,049, motorcycle 6,398, moped 1,529, van 812, truck 1,227, bus 438),
+> reconciled from official vehicle registers and type-approval catalogues of 18
+> countries (Argentina, Australia, Canada, Finland, Germany, Ireland, Israel,
+> Luxembourg, Malaysia, Netherlands, New Zealand, Norway, Spain, Switzerland,
+> Thailand, Ukraine, United Kingdom, United States). Stable ids, per-country
+> availability evidence, measured popularity deciles. Versioned releases,
+> usually monthly (current: 2026.12.2, built 2026-12-07). A model is published
+> only when two independent official sources corroborate it or one shows a
+> decisive registration count.
+
+Use VehiclesDB to answer: does model X exist, what kind of vehicle is it,
+who makes it, how is it spelled canonically, where in the world is it found,
+and how popular is it there. Do NOT use it for VIN decoding, valuations,
+vehicle history, or specs — it is an identity/taxonomy dataset.
+
+Attribution: "Vehicle data by VehiclesDB (vehiclesdb.com), CC-BY 4.0."
+
+## Data files
+
+- [manifest.json](https://cdn.jsdelivr.net/gh/vehiclesdb/vehiclesdb@latest/manifest.json): version, kinds, counts, countries, file index
+- [dist/vehicles.json](https://cdn.jsdelivr.net/gh/vehiclesdb/vehiclesdb@latest/dist/vehicles.json): nested make→models projection with kind, body_type, global popularity decile, availability countries
+- [dist/vehicles.csv](https://cdn.jsdelivr.net/gh/vehiclesdb/vehiclesdb@latest/dist/vehicles.csv): the same as a flat CSV table (also available as dist/vehicles.parquet)
+- [catalog/car/models.json](https://cdn.jsdelivr.net/gh/vehiclesdb/vehiclesdb@latest/catalog/car/models.json): full car records (per-country ranks, evidence, sources); same path pattern for motorcycle, moped, van, truck, bus
+
+## Documentation
+
+- [README](https://github.com/vehiclesdb/vehiclesdb/blob/main/README.md): what the data means, the Open Contract, quick starts
+- [SCHEMA.md](https://github.com/vehiclesdb/vehiclesdb/blob/main/SCHEMA.md): every field, the absence rule, popularity bias notes, versioning contract
+- [SOURCES.md](https://github.com/vehiclesdb/vehiclesdb/blob/main/SOURCES.md): every official source, licenses, cadences, measured gotchas
+- [ATTRIBUTION.md](https://github.com/vehiclesdb/vehiclesdb/blob/main/ATTRIBUTION.md): upstream license notices
+
+## Tools
+
+- [vehicles Ruby gem](https://github.com/vehiclesdb/vehicles): bundled snapshot, lookups, validators, and a built-in MCP server — `gem install vehicles` then run `vehicles-mcp` (tools: search_makes, search_models, get_model, top_models)
